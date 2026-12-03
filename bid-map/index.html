@@ -82,6 +82,14 @@ h1 span{display:block;font-weight:700;background:linear-gradient(90deg,var(--go)
 .bar i{display:block;height:100%;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.9s}
 @keyframes grow{from{transform:scaleX(0)}}
 .memo{grid-column:2/4;font-size:13px;color:#c5d2ec;margin-top:8px;line-height:1.55}
+.fit{grid-column:3;grid-row:2;text-align:right;font:500 12px "Space Grotesk";color:var(--mut)}
+.fit b{font-size:15px;color:var(--fc)}
+.tm{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line);color:#c5d2ec;margin-right:6px}
+.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.sc div{font-size:11.5px;color:var(--mut)}
+.sc i{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}
+.sc i s{display:block;height:100%;background:var(--go)}
+.sortbtn{margin-left:auto}
 .memo a{color:var(--go);font-weight:600;text-decoration:none}
 .tl{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .tlh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -117,6 +125,7 @@ h1 span{display:block;font-weight:700;background:linear-gradient(90deg,var(--go)
     <div class="side">
       <div class="chips" id="grades"></div>
       <div class="chips" id="cats"></div>
+      <div class="chips" id="teams"></div>
       <div class="where" id="where"></div>
       <div class="list" id="list"></div>
     </div>
@@ -134,23 +143,23 @@ h1 span{display:block;font-weight:700;background:linear-gradient(90deg,var(--go)
 {
 const UPDATED='2026-12-03';
 const D=[
-["B","2027-01-06 10:00","국가유산 방문코스 방문자 여권 투어 운영","국가유산진흥원","seoul","전국",127.06,37.50,"국가유산·관광",29,"규모는 10억+지만 보수적 사업이라 우리 톤과 거리 있음(락원). 9901 충족, 공동수급 불허","R26BK01857660"],
-["B+","2026-12-15 10:00","서울도시건축전시관 운영대행","서울특별시","seoul","서울 중구",126.976,37.566,"공간운영",6.4,"서울·공간운영, 공동수급 허용. 12/4까지 Go 결정","R26BK01874141"],
-["C","2027-01-12","국가유산 방문코스 활성화 프로그램","국가유산진흥원","seoul","전국",127.06,37.50,"국가유산·관광",8.9,"보수적 사업, 우리 톤과 맞지 않음(락원)","R26BK01873477"],
-["B","2027-01-11","연천 구석기 축제 대행","경기 연천군","gyeonggi","경기 연천군",127.07,38.06,"지역축제",15,"10억+ 대안. 분담이행 공동수급 허용, 지방축제 내정 리스크","R26BK01867035"],
-["C","2027-01-13 10:00","수문장 교대의식 행사 운영","국가유산진흥원","seoul","서울 종로구",126.977,37.579,"국가유산·관광",13.1,"전통의식 재현 전문 영역, 기존 수행사 우위","R26BK01872194"],
-["C","2026-12-15 17:00","보성읍 도시재생 역량강화 2차","전남 보성군","south-jeolla","전남 보성군",127.08,34.77,"도시재생",7.6,"전남 현장 12개월, 1169 학술연구","R26BK01851965"],
-["C","2026-12-20","성주참외생명문화축제 주관대행","경북 성주군","north-gyeongsang","경북 성주군",128.28,35.92,"지역축제",7,"대구·경북 업체 가산점, 단일행사 3억 실적","R26BK01866671"],
-["X","2026-12-14","괴산군 도시재생지원센터 운영","충북 괴산군","north-chungcheong","충북 괴산군",127.79,36.81,"도시재생",6,"센터 상주 운영, 현지 인력 사업","R26BK01877488"],
-["X","2026-12-07 16:00","영해 이웃사촌마을 상권 공동마케팅","경북 영덕군","north-gyeongsang","경북 영덕군",129.37,36.53,"상권·로컬",5,"준비기간 부족, 1월부터 현장 상주","R26BK01849588"],
-["X","2026-12-14 17:00","의성 관광교통 촉진사업 운영","경북 의성군","north-gyeongsang","경북 의성군",128.70,36.35,"국가유산·관광",5.2,"종합여행업 등록 필요(미보유)","R26BK01876644"],
-["미검토","2026-12-22","2027 MyK FESTA","확인 필요","seoul","서울",127.0,37.53,"지역축제",48,"그룹 단위 규모, 공간콘텐츠와 협업 여부 판단","R26BK01809314"],
-["미검토","2026-12-14","영양 별의별 어드벤처","경북 영양군","north-gyeongsang","경북 영양군",129.11,36.67,"국가유산·관광",4,"","R26BK01868583"],
-["미검토","2026-12-07 16:00","경주 황리단길 관광서비스·홍보 통합운영","(주)핀연구소","north-gyeongsang","경북 경주시",129.21,35.84,"상권·로컬",4.3,"민간 위탁 발주, 내정 여부 확인","R26BK01832657"],
-["미검토","","제1회 섬비엔날레 전시·프로그램","섬비엔날레조직위원회","south-jeolla","전남(시군 확인 필요)",126.95,34.95,"전시·문화",4.9,"섬 유형 후순위","R26BK01860485"],
-["미검토","","산동읍 농촌중심지 활성화","확인 필요","north-gyeongsang","경북 구미시(확인 필요)",128.42,36.18,"농촌개발",19.7,"10억+ 후보지만 사업 성격 확인 필요","R26BK01840135"],
-["미검토","","덕진면 기초생활거점 역량강화","확인 필요","south-jeolla","전남 영암군(확인 필요)",126.65,34.80,"농촌개발",8,"","R26BK01859043"]
-].map((r,i)=>({id:i,g:r[0],dl:r[1],nm:r[2],org:r[3],prov:r[4],area:r[5],lon:r[6],lat:r[7],cat:r[8],amt:r[9],memo:r[10],no:r[11]}));
+["B","2027-01-06 10:00","국가유산 방문코스 방문자 여권 투어 운영","국가유산진흥원","seoul","전국",127.06,37.50,"국가유산·관광",29,"규모는 10억+지만 보수적 사업이라 우리 톤과 거리 있음(락원). 9901 충족, 공동수급 불허","R26BK01857660","2팀",[25, 6, 16, 9]],
+["B+","2026-12-15 10:00","서울도시건축전시관 운영대행","서울특별시","seoul","서울 중구",126.976,37.566,"공간운영",6.4,"서울·공간운영, 공동수급 허용. 12/4까지 Go 결정","R26BK01874141","2팀",[34, 16, 14, 12]],
+["C","2027-01-12","국가유산 방문코스 활성화 프로그램","국가유산진흥원","seoul","전국",127.06,37.50,"국가유산·관광",8.9,"보수적 사업, 우리 톤과 맞지 않음(락원)","R26BK01873477","2팀",[24, 7, 15, 9]],
+["B","2027-01-11","연천 구석기 축제 대행","경기 연천군","gyeonggi","경기 연천군",127.07,38.06,"지역축제",15,"10억+ 대안. 분담이행 공동수급 허용, 지방축제 내정 리스크","R26BK01867035","2팀",[28, 11, 15, 8]],
+["C","2027-01-13 10:00","수문장 교대의식 행사 운영","국가유산진흥원","seoul","서울 종로구",126.977,37.579,"국가유산·관광",13.1,"전통의식 재현 전문 영역, 기존 수행사 우위","R26BK01872194","해당 없음",[12, 3, 12, 5]],
+["C","2026-12-15 17:00","보성읍 도시재생 역량강화 2차","전남 보성군","south-jeolla","전남 보성군",127.08,34.77,"도시재생",7.6,"전남 현장 12개월, 1169 학술연구","R26BK01851965","1팀",[26, 12, 14, 8]],
+["C","2026-12-20","성주참외생명문화축제 주관대행","경북 성주군","north-gyeongsang","경북 성주군",128.28,35.92,"지역축제",7,"대구·경북 업체 가산점, 단일행사 3억 실적","R26BK01866671","2팀",[22, 9, 12, 5]],
+["X","2026-12-14","괴산군 도시재생지원센터 운영","충북 괴산군","north-chungcheong","충북 괴산군",127.79,36.81,"도시재생",6,"센터 상주 운영, 현지 인력 사업","R26BK01877488","2팀",[22, 10, 12, 4]],
+["X","2026-12-07 16:00","영해 이웃사촌마을 상권 공동마케팅","경북 영덕군","north-gyeongsang","경북 영덕군",129.37,36.53,"상권·로컬",5,"준비기간 부족, 1월부터 현장 상주","R26BK01849588","2팀",[32, 14, 15, 4]],
+["X","2026-12-14 17:00","의성 관광교통 촉진사업 운영","경북 의성군","north-gyeongsang","경북 의성군",128.70,36.35,"국가유산·관광",5.2,"종합여행업 등록 필요(미보유)","R26BK01876644","해당 없음",[20, 8, 0, 5]],
+["미검토","2026-12-22","2027 MyK FESTA","확인 필요","seoul","서울",127.0,37.53,"지역축제",48,"그룹 단위 규모, 공간콘텐츠와 협업 여부 판단","R26BK01809314","그룹 공동",[26, 14, 12, 8]],
+["미검토","2026-12-14","영양 별의별 어드벤처","경북 영양군","north-gyeongsang","경북 영양군",129.11,36.67,"국가유산·관광",4,"","R26BK01868583","2팀",[24, 12, 12, 7]],
+["미검토","2026-12-07 16:00","경주 황리단길 관광서비스·홍보 통합운영","(주)핀연구소","north-gyeongsang","경북 경주시",129.21,35.84,"상권·로컬",4.3,"민간 위탁 발주, 내정 여부 확인","R26BK01832657","2팀",[36, 16, 15, 8]],
+["미검토","","제1회 섬비엔날레 전시·프로그램","섬비엔날레조직위원회","south-jeolla","전남(시군 확인 필요)",126.95,34.95,"전시·문화",4.9,"섬 유형 후순위","R26BK01860485","2팀",[24, 14, 12, 9]],
+["미검토","","산동읍 농촌중심지 활성화","확인 필요","north-gyeongsang","경북 구미시(확인 필요)",128.42,36.18,"농촌개발",19.7,"10억+ 후보지만 사업 성격 확인 필요","R26BK01840135","1팀",[20, 9, 10, 7]],
+["미검토","","덕진면 기초생활거점 역량강화","확인 필요","south-jeolla","전남 영암군(확인 필요)",126.65,34.80,"농촌개발",8,"","R26BK01859043","1팀",[18, 9, 12, 7]]
+].map((r,i)=>({id:i,g:r[0],dl:r[1],nm:r[2],org:r[3],prov:r[4],area:r[5],lon:r[6],lat:r[7],cat:r[8],amt:r[9],memo:r[10],no:r[11],team:r[12],sc:r[13],fit:r[13].reduce((a,b)=>a+b,0)}));
 
 const PN={seoul:"서울",busan:"부산",daegu:"대구",incheon:"인천",gwangju:"광주",daejeon:"대전",ulsan:"울산",sejong:"세종",gyeonggi:"경기",gangwon:"강원","north-chungcheong":"충북","south-chungcheong":"충남","north-jeolla":"전북","south-jeolla":"전남","north-gyeongsang":"경북","south-gyeongsang":"경남",jeju:"제주"};
 const GC={"A":"var(--go)","B+":"var(--rev)","B":"var(--rev)","C":"var(--low)","X":"var(--pass)","미검토":"transparent"};
@@ -163,13 +172,15 @@ const dday=s=>{const d=day(s);return d?Math.round((d-today)/864e5):null};
 const link=no=>'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo='+encodeURIComponent(no)+'&bidPbancOrd=000';
 const rr=a=>Math.max(4.5,Math.min(15,2.5+Math.sqrt(a)*2));
 
-let grade='전체',cat='전체',prov=null,sel=null;
+let grade='전체',cat='전체',team='전체',sortBy='fit',prov=null,sel=null;
+const FC=f=>f>=70?'var(--go)':f>=55?'var(--rev)':f>=45?'var(--low)':'var(--hot)';
+const SCN=[['강점 유형',40],['톤',20],['자격·실적',20],['승산',20]];
 const live=D.filter(d=>{const n=dday(d.dl);return n===null||n>=0});
 const go=live.filter(d=>d.g==='A'||d.g==='B+');
 const soon=live.filter(d=>{const n=dday(d.dl);return n!==null&&n<=7});
 
 document.getElementById('headline').textContent=`Go 후보 ${go.length}건, ${go.reduce((a,d)=>a+d.amt,0).toFixed(1)}억`;
-document.getElementById('sub').textContent=`배정예산 3억 이상 공고 ${live.length}건을 기획2팀 기준으로 등급을 매겼습니다. 갱신 ${UPDATED}`;
+document.getElementById('sub').textContent=`배정예산 3억 이상 공고 ${live.length}건. 팀 추천과 그룹 적합도(100점: 강점 유형 40·톤 20·자격 20·승산 20)를 붙였습니다. 갱신 ${UPDATED}`;
 document.getElementById('kpis').innerHTML=[[live.length,'진행 중','' ],[go.length,'Go 후보','go'],[soon.length,'7일 내 마감','hot'],[Math.round(live.reduce((a,d)=>a+d.amt,0))+'억','예산 합계','']].map(k=>`<div class="kpi ${k[2]}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
 document.getElementById('legend').innerHTML=['A','B','C','X','미검토'].map(g=>`<span><i style="background:${GC[g]};${g==='미검토'?'border:1.5px dashed var(--mut)':''}"></i>${esc(g==='B'?'B·B+ 검토':GL[g])}</span>`).join('');
 
@@ -184,12 +195,12 @@ const OFF={gyeonggi:[-14,26],'south-jeolla':[10,-30],'north-gyeongsang':[-6,40],
 requestAnimationFrame(()=>{const pins=document.getElementById('pins');let s='';provEls.forEach(p=>{const k=p.dataset.p;if(!BIG.includes(k))return;const b=p.getBBox();const o=OFF[k]||[0,0];s+=`<text class="pname" x="${b.x+b.width/2+o[0]}" y="${b.y+b.height/2+o[1]}" text-anchor="middle">${PN[k]}</text>`});pins.insertAdjacentHTML('beforebegin',`<g>${s}</g>`)});
 const tip=document.getElementById('tip'),mapbox=document.querySelector('.mapbox');
 function showTip(id,el){const d=D[id];const n=dday(d.dl);const r=el.getBoundingClientRect(),m=mapbox.getBoundingClientRect();
- tip.innerHTML=`<small>${esc(GL[d.g])} · ${esc(d.cat)}</small><b>${esc(d.nm)}</b><small>${esc(d.org)}</small><div class="row2"><span>${esc(d.amt)}억</span><span style="color:${n!==null&&n<=7&&n>=0?'var(--hot)':'var(--ink)'}">${n===null?'마감 확인':n<0?'마감':'D-'+n}</span></div>`;
+ tip.innerHTML=`<small>${esc(GL[d.g])} · ${esc(d.cat)}</small><b>${esc(d.nm)}</b><small>${esc(d.org)}</small><div class="row2"><span>${esc(d.amt)}억 · ${esc(d.team)} · 적합도 ${d.fit}</span><span style="color:${n!==null&&n<=7&&n>=0?'var(--hot)':'var(--ink)'}">${n===null?'마감 확인':n<0?'마감':'D-'+n}</span></div>`;
  let x=r.left-m.left+r.width/2+14,y=r.top-m.top-10;if(x+260>m.width)x=r.left-m.left-264;if(y+130>m.height)y=m.height-140;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';tip.classList.add('show')}
 document.getElementById('pins').addEventListener('mouseover',e=>{const g=e.target.closest('.pin');if(g)showTip(+g.dataset.id,g.querySelector('.dot'))});
 document.getElementById('pins').addEventListener('mouseout',e=>{if(e.target.closest('.pin'))tip.classList.remove('show')});
 
-const shown=()=>D.filter(d=>(grade==='전체'||d.g===grade||(grade==='B'&&d.g==='B+'))&&(cat==='전체'||d.cat===cat)&&(!prov||d.prov===prov));
+const shown=()=>D.filter(d=>(grade==='전체'||d.g===grade||(grade==='B'&&d.g==='B+'))&&(cat==='전체'||d.cat===cat)&&(team==='전체'||d.team===team)&&(!prov||d.prov===prov));
 const isHub=d=>d.prov==='seoul';
 
 function drawMap(){
@@ -215,17 +226,18 @@ document.getElementById('pins').addEventListener('click',e=>{const g=e.target.cl
 function pick(id){sel=sel===id?null:id;render();const c=document.querySelector(`.card[data-id="${sel}"]`);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 function drawList(){
- const L=shown().slice().sort((a,b)=>(dday(a.dl)??999)-(dday(b.dl)??999));
- document.getElementById('where').innerHTML=prov?`${esc(PN[prov])} 공고 ${L.length}건<button id="clr">전체 보기</button>`:`공고 ${L.length}건 · 마감 가까운 순`;
- const c=document.getElementById('clr');if(c)c.onclick=()=>{prov=null;render()};
+ const L=shown().slice().sort(sortBy==='fit'?(a,b)=>b.fit-a.fit:(a,b)=>(dday(a.dl)??999)-(dday(b.dl)??999));
+ document.getElementById('where').innerHTML=prov?`${esc(PN[prov])} 공고 ${L.length}건<button id="clr">전체 보기</button>`:`공고 ${L.length}건 · <button id="srt">${sortBy==='fit'?'적합도 높은 순 ↓':'마감 가까운 순 ↓'}</button>`;
+ const c=document.getElementById('clr');if(c)c.onclick=()=>{prov=null;render()};const so=document.getElementById('srt');if(so)so.onclick=()=>{sortBy=sortBy==='fit'?'dl':'fit';render()};
  document.getElementById('list').innerHTML=L.length?L.map((d,i)=>{const n=dday(d.dl);const past=n!==null&&n<0;const pct=n===null?0:Math.max(4,Math.min(100,100-n/42*100));
   return `<div class="card${sel===d.id?' on':''}${past?' past':''}" data-id="${d.id}" tabindex="0" style="--i:${i};--c:${GC[d.g]==='transparent'?'var(--mut)':GC[d.g]}">
    <span class="g" style="background:${GC[d.g]};${d.g==='미검토'?'color:var(--mut);border:1.5px dashed var(--mut);font-size:10.5px':''}${d.g==='X'?';color:var(--ink)':''}">${esc(d.g==='미검토'?'미검':d.g)}</span>
    <span class="nm">${esc(d.nm)}</span>
    <span class="dd${n!==null&&n>=0&&n<=7?' hot':''}">${n===null?'?':past?'마감':'D-'+n}<small>${esc(d.dl?d.dl.slice(5).replace('-','/'):'마감 확인')}</small></span>
-   <span class="meta">${esc(d.org)}${d.org.includes(d.area)?'':' · '+esc(d.area)} · ${esc(d.cat)} · <b>${esc(d.amt)}억</b></span>
+   <span class="meta"><span class="tm">${esc(d.team)}</span>${esc(d.org)}${d.org.includes(d.area)?'':' · '+esc(d.area)} · ${esc(d.cat)} · <b>${esc(d.amt)}억</b></span>
+   <span class="fit" style="--fc:${FC(d.fit)}">적합도 <b>${d.fit}</b></span>
    <span class="bar"><i style="width:${pct}%;background:${n!==null&&n<=7?'var(--hot)':GC[d.g]==='transparent'?'var(--mut)':GC[d.g]}"></i></span>
-   ${sel===d.id?`<span class="memo">${esc(d.memo||'메모 없음')}<br><a href="${link(d.no)}">나라장터 공고 열기 →</a></span>`:''}
+   ${sel===d.id?`<span class="memo"><span class="sc">${SCN.map((s,j)=>`<div>${s[0]} ${d.sc[j]}/${s[1]}<i><s style="width:${d.sc[j]/s[1]*100}%"></s></i></div>`).join('')}</span>${esc(d.memo||'메모 없음')}<br><a href="${link(d.no)}">나라장터 공고 열기 →</a></span>`:''}
   </div>`}).join(''):'<p class="where">조건에 맞는 공고가 없습니다.</p>';
 }
 document.getElementById('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)pick(+c.dataset.id)});
@@ -249,6 +261,7 @@ function chips(id,arr,get,set,lab){const el=document.getElementById(id);el.inner
 function render(){
  chips('grades',['전체','A','B','C','X','미검토'],()=>grade,v=>grade=v,v=>v==='전체'?'전체 등급':v==='B'?'B·B+':v);
  chips('cats',['전체',...new Set(D.map(d=>d.cat))],()=>cat,v=>cat=v,v=>v==='전체'?'전체 분류':v);
+ chips('teams',['전체','1팀','2팀','3팀','그룹 공동'],()=>team,v=>team=v,v=>({'전체':'전체 팀','1팀':'1팀 사람·교육','2팀':'2팀 장소·상권·관광','3팀':'3팀 기업 상생','그룹 공동':'그룹 공동'})[v]);
  drawMap();drawList();drawTL();
 }
 const ro=new ResizeObserver(()=>drawTL());ro.observe(tl);
