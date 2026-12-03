@@ -379,7 +379,7 @@ document.body.classList.toggle('light',light);
 const STY={dark:'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',light:'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json'};
 let remote=true,ready=false;
 const fallback=()=>({version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':light?'#d4dadc':'#151515'}}]});
-const KB=[[124.6,33.0],[130.95,38.65]];
+const KB=[[125.1,33.15],[129.6,38.6]];
 const pad=()=>{const dOpen=$('drawer').classList.contains('open');if(!desk())return{left:20,right:20,top:20,bottom:20};return{left:354,right:tool?326:24,top:24,bottom:dOpen?Math.min(innerHeight*.44,420)+30:56}};
 let map;
 try{map=new maplibregl.Map({container:'map',style:STY[light?'light':'dark'],bounds:KB,fitBoundsOptions:{padding:pad()},attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxZoom:17,minZoom:5,localIdeographFontFamily:"'Noto Sans KR','Apple SD Gothic Neo',sans-serif",fadeDuration:150});
@@ -409,7 +409,7 @@ function addLayers(){
  if(!map.getSource('ucg-prov'))map.addSource('ucg-prov',{type:'geojson',data:PROV,promoteId:'p'});
  const before=remote?firstSymbol():undefined;
  if(!remote)map.addLayer({id:'ucg-land',type:'fill',source:'ucg-prov',paint:{'fill-color':light?'#f2f0ea':'#262626'}});
- map.addLayer({id:'ucg-prov-fill',type:'fill',source:'ucg-prov',paint:{'fill-color':['coalesce',['feature-state','c'],'rgba(0,0,0,0)'],'fill-opacity':['interpolate',['linear'],['zoom'],6,['case',['boolean',['feature-state','h'],false],.75,.55],9,['case',['boolean',['feature-state','h'],false],.3,.15],11,0.04]}},before);
+ map.addLayer({id:'ucg-prov-fill',type:'fill',source:'ucg-prov',paint:{'fill-color':['coalesce',['feature-state','c'],'rgba(0,0,0,0)'],'fill-opacity':['interpolate',['linear'],['zoom'],5.5,['case',['boolean',['feature-state','h'],false],.8,.6],7.5,['case',['boolean',['feature-state','h'],false],.35,.22],9,['case',['boolean',['feature-state','h'],false],.12,0]]}},before);
  map.addLayer({id:'ucg-prov-line',type:'line',source:'ucg-prov',paint:{'line-color':['case',['boolean',['feature-state','on'],false],light?'#1c1b18':'#ffffff',light?'#a89f8c':'#4a4a4a'],'line-width':['case',['boolean',['feature-state','on'],false],2,['interpolate',['linear'],['zoom'],6,.8,10,1.2]],'line-opacity':['interpolate',['linear'],['zoom'],6,1,11,.5]}},before);
  map.addSource('ucg-buf',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'ucg-buf-fill',type:'fill',source:'ucg-buf',paint:{'fill-color':'#ee3f76','fill-opacity':.1}});
@@ -459,7 +459,7 @@ function place(){if(!map)return;const z=map.getZoom();const W=ov.clientWidth,H=o
  const boxes=[];const labs=[];
  items.forEach(it=>{const a=map.project(it.anchor);let x=a.x,y=a.y,show=true;
   if(it.n>1){const collapsed=it.seoul?z<9:z<10;if(it.clu){it.clu.style.transform=`translate(${a.x-18}px,${a.y-18}px)`;it.clu.style.display=collapsed?'':'none'}
-   if(collapsed)show=false;else{const R=Math.max(24,it.n*8)+(z-10)*2;const ang=-Math.PI/2+it.i*2*Math.PI/it.n;x=a.x+Math.cos(ang)*R;y=a.y+Math.sin(ang)*R;const len=Math.hypot(x-a.x,y-a.y);it.leg.style.cssText=`transform:translate(${a.x}px,${a.y}px) rotate(${Math.atan2(y-a.y,x-a.x)}rad);width:${len}px`}
+   if(collapsed)show=false;else{const R=Math.max(36,it.n*12)+Math.max(0,z-10)*6;const ang=-Math.PI/2+it.i*2*Math.PI/it.n;x=a.x+Math.cos(ang)*R;y=a.y+Math.sin(ang)*R;const len=Math.hypot(x-a.x,y-a.y);it.leg.style.cssText=`transform:translate(${a.x}px,${a.y}px) rotate(${Math.atan2(y-a.y,x-a.x)}rad);width:${len}px`}
    if(it.leg)it.leg.style.display=show?'':'none'}
   else{const p=map.project([it.d.lon,it.d.lat]);x=p.x;y=p.y}
   it.x=x;it.y=y;it.show=show&&x>-40&&y>-40&&x<W+40&&y<H+40;
