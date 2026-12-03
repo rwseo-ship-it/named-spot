@@ -407,6 +407,7 @@ attr();
 
 /* ---------- 점·라벨 (지도 위 HTML) ---------- */
 const ov=$('ov');let items=[],firstDraw=true;
+ov.addEventListener('wheel',e=>{if(!map)return;e.preventDefault();map.getCanvas().dispatchEvent(new WheelEvent('wheel',{deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode,clientX:e.clientX,clientY:e.clientY,ctrlKey:e.ctrlKey,bubbles:true,cancelable:true}))},{passive:false});
 const rr=a=>Math.max(11,Math.min(30,6+Math.sqrt(a)*4));
 function buildPins(){
  ov.querySelectorAll('.pin,.ringfx,.lab,.clu,.leg,.plbl').forEach(e=>e.remove());items=[];
