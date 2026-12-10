@@ -42,7 +42,8 @@ nav small{color:var(--sub);font-weight:400;margin-left:6px;font-size:12px}
 .strip button[aria-current=true]{border-color:var(--blue)}
 .strip button span{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:0 4px;border-radius:3px}
 .strip button.done::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
-.strip .tot{width:96px;height:68px;font-size:13px}
+.strip .tot{width:96px;height:68px;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:4px}
+.strip .tot[aria-current=true]{border:2px solid var(--blue)}
 .panel{padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
 .ph{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .ph b{font-size:22px;line-height:1.2}
@@ -50,14 +51,14 @@ nav small{color:var(--sub);font-weight:400;margin-left:6px;font-size:12px}
 label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
 label small{color:var(--sub);font-weight:400;margin-left:4px}
 input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff;font-size:15px}
-.grow{flex:1 1 0;display:flex;flex-direction:column;min-height:110px}
+.grow{flex:1 1 0;display:flex;flex-direction:column;min-height:110px;max-height:280px}
 .grow textarea{flex:1;resize:none;min-height:80px}
 .score{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .score button{padding:6px 0;display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .score button small{font-size:11px;color:var(--sub)}
 .score button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .score button[aria-pressed=true] small{color:#fff}
-.navrow{display:flex;gap:8px;align-items:center;padding-top:4px}
+.navrow{display:flex;gap:8px;align-items:center;padding-top:4px;margin-top:auto}
 .navrow .st{flex:1;font-size:12px;color:var(--sub)}
 .err{color:var(--red)!important}
 kbd{font:11px/1 inherit;border:1px solid var(--line);border-radius:3px;padding:1px 4px;color:var(--sub)}
@@ -176,7 +177,7 @@ function render(){
       <div><label>점수</label><div class="score" id="score">${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-pressed="${r.s===n}">${n}<small>${SC[n]}</small></button>`).join('')}</div></div>
       <div class="grow"><label for="prob">${isT?'기획자로서 평가':'문제'}</label><textarea id="prob">${esc(r.prob)}</textarea></div>
       <div class="grow"><label for="fix">${isT?'가장 먼저 고칠 것':'고칠 방향'}</label><textarea id="fix">${esc(r.fix)}</textarea></div>
-      <div class="navrow"><button id="prev" ${idx<=0?'disabled':''}>이전</button><span class="st" id="st">${r.at?'저장됨':'입력하면 바로 저장됩니다'}</span><button class="pri" id="next" ${isT?'disabled':''}>다음</button></div>
+      <div class="navrow"><button id="prev" ${idx<=0?'disabled':''}>이전</button><span class="st" id="st">${r.at?'저장됨':'쓰면 바로 저장 · ←→ 키로 넘김'}</span><button class="pri" id="next" ${isT?'disabled':''}>다음</button></div>
     </section></div>`;
   const cur = $('#strip button[aria-current=true]'); if (cur) cur.scrollIntoView({block:'nearest',inline:'center'});
   if (!isT && ps[idx+1]) (new Image()).src = `p/${k}-${ps[idx+1]}.jpg`;
