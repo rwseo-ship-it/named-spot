@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>제안서 쪽별 평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#151515;--sub:#6b6b6b;--line:#e4e4e4;--soft:#f3f3f1;--blue:#1f5fd6;--red:#c62f2f;--hh:56px;--panel:380px}
+@media(min-width:1700px){:root{--panel:430px}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px}
+button:hover{border-color:#9a9a9a}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+header{height:var(--hh);display:flex;align-items:center;gap:16px;padding:0 max(1.6vw,14px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+header h1{font-size:16px;font-weight:700;margin:0;white-space:nowrap}
+#who{color:var(--sub);font-size:13px;white-space:nowrap}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;height:100%}
+nav button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 12px;height:100%;white-space:nowrap;background:none}
+nav button[aria-current=true]{border-bottom-color:var(--blue);font-weight:700}
+nav small{color:var(--sub);font-weight:400;margin-left:6px;font-size:12px}
+.msg{padding:80px 20px;text-align:center;color:var(--sub)}
+/* 평가 화면 */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);height:calc(100dvh - var(--hh))}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;border-right:1px solid var(--line);background:var(--soft)}
+.imgwrap{position:relative}
+.imgwrap img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
+.imgwrap .totalcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sub);text-align:center;padding:20px}
+.imgwrap .totalcard b{font-size:22px;color:var(--ink);margin-bottom:6px}
+.pager{position:absolute;bottom:22px;right:22px;background:rgba(21,21,21,.72);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
+.strip button{flex:none;padding:0;border:2px solid transparent;border-radius:4px;position:relative;min-height:0;background:none}
+.strip button img{display:block;width:92px;height:64px;object-fit:cover;border-radius:2px;border:1px solid var(--line)}
+.strip button[aria-current=true]{border-color:var(--blue)}
+.strip button span{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:0 4px;border-radius:3px}
+.strip button.done::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
+.strip .tot{width:96px;height:68px;font-size:13px}
+.panel{padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.ph{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ph b{font-size:22px;line-height:1.2}
+.ph span{color:var(--sub);font-size:13px}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+label small{color:var(--sub);font-weight:400;margin-left:4px}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff;font-size:15px}
+.grow{flex:1 1 0;display:flex;flex-direction:column;min-height:110px}
+.grow textarea{flex:1;resize:none;min-height:80px}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.score button{padding:6px 0;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.score button small{font-size:11px;color:var(--sub)}
+.score button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.score button[aria-pressed=true] small{color:#fff}
+.navrow{display:flex;gap:8px;align-items:center;padding-top:4px}
+.navrow .st{flex:1;font-size:12px;color:var(--sub)}
+.err{color:var(--red)!important}
+kbd{font:11px/1 inherit;border:1px solid var(--line);border-radius:3px;padding:1px 4px;color:var(--sub)}
+/* 관리 화면 */
+.ad{max-width:1240px;margin:0 auto;padding:22px max(2vw,14px) 80px}
+.ad h2{font-size:18px;margin:34px 0 8px}
+.ad h2:first-child{margin-top:4px}
+.note{color:var(--sub);font-size:13px;margin:4px 0 12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.row .sp{flex:1}
+.seg button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;font-size:14px}
+th{font-size:12px;color:var(--sub);font-weight:500;border-bottom-color:var(--ink);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hot td{background:#fff4f4}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.flag{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:0;border:2px solid transparent;position:relative;min-height:0;background:none}
+.chips button img{display:block;width:120px;height:83px;object-fit:cover;opacity:.4;border:1px solid var(--line)}
+.chips button[aria-pressed=true]{border-color:var(--blue)}
+.chips button[aria-pressed=true] img{opacity:1}
+.chips button span{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.66);color:#fff;padding:0 4px;border-radius:3px}
+.detail{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;padding:10px 0}
+.detail img{width:100%;border:1px solid var(--line)}
+.cm{border-bottom:1px solid var(--line);padding:8px 0}.cm:last-child{border-bottom:0}
+.cm .meta{color:var(--sub);font-size:12px}
+.cm p{margin:3px 0;white-space:pre-wrap}
+.link{font-size:12px;color:var(--sub);word-break:break-all}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;display:none;z-index:20}
+@media(max-width:1100px){:root{--panel:340px}}
+@media(max-width:860px){
+  .ev{grid-template-columns:1fr;height:auto}
+  .stage{border-right:0}
+  .imgwrap{aspect-ratio:780/540}
+  .imgwrap img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+  .panel{border-top:1px solid var(--line)}
+  .grow{min-height:0;flex:none}.grow textarea{min-height:110px}
+  header{gap:10px}#who{display:none}
+  .detail{grid-template-columns:1fr}
+}
+@media(max-width:600px){nav small{display:none}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>제안서 쪽별 평가</h1>
+  <span id="who"></span>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><div class="msg">불러오는 중입니다.</div></main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbz-AWvIfWeKU5yvyrTS6rfNMAOgx1IpoolPLYFtYulWCIVx5Tn0pdiGfb7jfkpqShGtBQ/exec';
+const SHEET = 'https://docs.google.com/spreadsheets/d/1DqJblcGY_gXT-w0itKHmXiYe3UYBd19TraB08FPbWaQ/edit';
+const LABELS = {"an": ["표지", "목차", "제안 목적 및 배경 \"방문객은 모였지만, 지역으로 떠난 사람은", "사업환경 및 추진방향 서울에 온 손님이 지역으로 넘어가는 문턱", "사업환경 및 추진방향 다녀간 사람은 많은데, 무엇을 하는 곳인", "사업환경 및 추진방향 시 사 점 \"손님은모였지만, 지역으로보낸", "사업환경 및 추진방향 추 진 방 향 지역대사관 Embassy", "제안사 특징 및 장점 공간을 열고, 팔고, 정산해 온 운영사", "제안사 특징 및 장점 이번 과업의 세 층에서 할 일을 이미 따", "과업내용별 세부전략 타당성 지역대사관이 손님에게 하는 네 가지", "추진목표 및 추진계획 타당성 \"떠난 사람 수로 보고합니다\" 추", "과업내용별 세부전략 타당성 서울에 온 한 사람이 지역대사관을", "과업내용별 세부전략 타당성 참여 지자체가 내년에도 남을 근거를", "공간 개선 아이디어의 참신성 닫지 않고 고치는 새 단장 세층의", "공간 개선 아이디어의 참신성 문을 열면 판매대 대신 묻는 사람", "공간 개선 아이디어의 참신성 보는 것과 사는 것이 같은 칸에", "공간 개선 아이디어의 참신성 여덟 지역이 같은 크기로 하나씩", "전시관·굿즈숍 운영 방안의 체계성 매일 같은 순서로 열고, 같", "전시관·굿즈숍 운영 방안의 체계성 여덟 지역 모두 한 해 세", "체험 프로그램 개발 및 운영의 적절성 지역 관을 돌며 도장을", "체험 프로그램 개발 및 운영의 적절성 지자체 8곳에 6세션씩", "전시관·굿즈숍 운영 방안의 체계성 짐을 맡기러 온 손님이 상담", "인력 운영 및 교육 계획의 체계성 보내는 사람이 먼저 아는 그", "판매 및 재고 관리 방안의 효율성 지역이 맡긴 물건은 팔린 그", "상담 및 예약연계 서비스 운영의 체계성 '서울 다음은 어디로", "상담 및 예약연계 서비스 운영의 체계성 한 사람은 카드 번호로", "상품 프로모션 계획의 실효성 사게 하는 행사에서, 다녀올 이유", "내외국인 타깃 홍보마케팅의 적절성 부류마다 다른 보낼 지역과", "온라인 마케팅 방안의 효율성 찾아오는 첫걸음은 지도에서 같은", "온라인 마케팅 방안의 효율성 여덟 지역이 계절마다 예약 화면", "오프라인 홍보마케팅 및 이벤트의 실효성 옥상에 지역이 올라오는", "오프라인 홍보마케팅 및 이벤트의 실효성 큰 행사가 없는 달에도", "오프라인 홍보마케팅 및 이벤트의 실효성 지역을 먼저 겪고 서울", "오프라인 홍보마케팅 및 이벤트의 실효성 외국인은 호텔에서, 지", "온라인·오프라인 공통(홍보전략과 측정) 분기 말에 방문 1명당", "프로젝트 관리방안 보고는 화요일 12시, 숫자는 같은 표로 매", "프로젝트 관리방안 문제가 생기기 전에 정해 두는 판단 숫자와", "세부 추진 일정 계획 문 닫는 달 없는 열두 달 세부추진일정계", "수행조직 및 업무분장(조직도), 투입인력 재단과 이야기하는 창", "추진목표 및 추진계획 타당성(맺음) 지역이 서울 한복판에서 손"], "ft": ["표지", "목차", "제안 요약 ① 이 사업을 한 문장으로 컨셉 Seoul is t", "제안 요약 ② 사업의 필요와 우리 강점 이사업이필요로하는일넷중", "01 제안개요 관심은 이미 크다. 비어 있는 것은 식탁까지의", "사업의 이해 · 사업 목표 2027 VK Food를 1월부터", "방한 관광시장 이해 수요는 이미 커졌고, 공사는 그 관심을 지", "디지털마케팅 이해 가장 먼저 손댈 곳은 외국인이 처음 보는 화", "사업 특성 이해 2027년 VK Food를 둘러싼 세 가지 변", "시사점 06~09쪽을 한 문장으로 관심은이미크다. 비어있는것은", "C O N C E P T Seoulis theAppetizer", "추진전략 장치 이름은 실행 쪽에 같은 이름으로 나옴 전략셋,장", "추진전략 장치 여섯을 한 사람의 길로 이으면 베를린의여행자한사", "과업 파악 MPR 10, SER 17, QUR 4, COR 4", "사업의 효과성 컨셉이 말하는 변화(식탁까지 감)를 재는 지표를", "02 사업수행부문 매일 열려 있는 식탁, 1년 동안 하루도 닫", "서비스의 안정화 데이터·응용 S/W 유지 운영 가. VK 음식", "서비스 운영 디자인 리뉴얼 외국인이 처음 보는 첫 화면부터 날", "DB 관리 콘텐츠 운영 많이 본 곳보다 지금 열린 곳 영업을확", "모바일 콘텐츠 서비스 전문성 언어마다 따로 관리하지 않음 독일", "사용자 분석 결과 활용 민원은 고칠 곳 목록 어권별민원은접수당", "대내외 연동 협업 VK Food 밖에서도 같은 식탁 정보가 보", "DB 관리 연동·이관 VK Admin 음식 콘텐츠(DB)의 콘", "DB 관리 콘텐츠 운영 계획 나. 활성화 수행방안 · 모든 콘", "DB 관리 K-푸드 홍보 콘텐츠 확산 한 건이 등재되기까지 여", "K-푸드 홍보 콘텐츠 확산 \"동선을 짤 수 있는 구체 콘텐츠\"", "콘텐츠 운영 계획 K-로컬 미식여행 33선 확충 33선을50선", "개인화/맞춤형 정보제공 8개 언어 × 조건 넷 언어마다첫화면이", "디지털마케팅 사용자 분석 검색엔진 최적화(SEO)와 생성형 A", "사용자 분석 결과 활용 고객데이터(CDP)와 GA를 식탁 기준", "보안 요구사항 설계~검증 단계 다. 보안 및 제약사항 준수 방", "보안 요구사항 개인정보 요구마다 대응과 산출물 보안요구17개를", "음식관광 홍보·마케팅 이벤트 계획 라. 이벤트 기획 및 운영", "소비자 이벤트 계획 구체적 목표 온라인 이벤트 15회 전체 이", "오프라인 이벤트 인지도 제고 능력 지역축제 × 외래객 대상 행", "오프라인 이벤트 운영 가능성 오프라인 5회 중 7월 회차 대표", "오프라인 이벤트 인지도 제고 능력 오프라인 5회 중 11월 회", "사업의 효과성 클릭이 방문이냐는 질문에 대한 답 식탁메뉴카드:", "서비스의 안정화 운영 가능성 비, 폐업, 배송, 개인정보, 알", "수행조직 근무 조건 가. 수행조직 및 인력 운영 7명이짝을지어", "투입인력 자격요건 가. 수행조직 및 인력 운영 투입7명,PM은", "일정계획 진행관리 나. 일정 계획 13개활동을네단계로:1월인수", "서비스의 안정화 품질관리 다. 품질 및 장애 관리 4시간도착,", "성과관리 위험관리 라. 성과 및 위험 관리 주간보고한장:식탁클", "인수인계 하도급 마. 인수인계 및 하도급 관리 1월4주동안주단", "회사 소개 일반현황 Ⅱ. 회사 소개 지역의가게와사람을콘텐츠로잇", "회사 소개 유사 사업 실적 관광공사와3년,완료네건과홍보마케팅한", "회사 소개 지역 현장 운영 가게까지사람을보낸경험:곳곳목포3,4", "기타 제안"], "hr": ["표지", "목차", "Ⅰ 과업이해 거점 밖의 하루를 읽는 장 과업 이해도·기획력 2", "과업 이해도·기획력 사업 구조 2027방문캠페인은세용역으로분담", "과업 이해도·기획력 수요 방문자여권,1년사이12.3만부에서21", "과업 이해도·기획력 현황 ① 스탬프를 찍고 나면 방문자가 아는", "과업 이해도·기획력 현황 ② 2027과업내용서의혜택조항:지역화", "과업 이해도·기획력 현황 ③ 13개길의머물조건은길마다다름:교통", "과업 이해도·기획력 현황 ④ 기존거점프로그램6개:유산체험은탄탄", "과업 이해도·기획력 시사점 방문할 이유는 충분한 거점, 머물", "Ⅱ 과업수행계획 만나게, 쓰게, 다시 오게 과업 이해도·기획력", "유산은 그대로 두고, 그 옆의 하루를 만드는 사업 NEXT D", "과업 이해도·기획력 추진 전략 국가유산 옆집에서 보내는 하루를", "과업 이해도·기획력 추진 체계 · 하루의 구조 옆집에서보내는하", "추진절차·일정 실현가능성 운영 관리 · 13개 길 13개길운영", "과업 이해도·기획력 요청 과업 ① 거점 현장 프로그램 세부 프", "기획 프로그램 1 (봄) 요청 과업 ① 거점 현장 프로그램 과", "기획 프로그램 2 (여름) 요청 과업 ① 거점 현장 프로그램", "기획 프로그램 3 (가을) 요청 과업 ① 거점 현장 프로그램", "체험 프로그램 1~3 요청 과업 ① 거점 현장 프로그램 과업", "체험 프로그램 4~5 요청 과업 ① 거점 현장 프로그램 과업", "추진절차·일정 실현가능성 운영 관리 · 옆집 섭외 옆집섭외와운", "과업 이해도·기획력 요청 과업 ② 협업 프로모션 옆집 혜택 옆", "과업 이해도·기획력 요청 과업 ② 협업 프로모션 지역화폐 지역", "추진절차·일정 실현가능성 요청 과업 ② 협업 프로모션 협업처", "예시 코스 · 백제 고도의 길 옆집 지도 과업 이해도·기획력", "추진절차·일정 실현가능성 운영 관리 · 옆집 가게 옆집가게모집", "과업 이해도·기획력 요청 과업 ③ 홍보 콘텐츠 기획 콘텐츠 ·", "과업 이해도·기획력 요청 과업 ③ 홍보 콘텐츠 월 정기 콘텐츠", "과업 이해도·기획력 캠페인 협업 캠페인협업:여권에는옆집지도,홍", "과업 이해도·기획력 성과 지표 성과지표4개:옆집에서쓴돈과머문밤", "참신성 추가 제안 · 남기게 기대효과 사업이끝나도남는옆집:옆집", "참신성 추가 제안 · 남기게 기대효과 옆집소식아카이브:옆집사람", "Ⅳ 참여인력 전문성·수행이력 옆집을 찾아 본 사람들 참여인력", "참여인력 전문성·수행이력 본 사업 수행 능력 옆집을 찾는 일은", "참여인력 전문성·수행이력 유사 사업 실적 ① 실적①가게와사람을", "참여인력 전문성·수행이력 유사 사업 실적 ② 실적②관광객을동네", "참여인력 전문성·수행이력 추진 조직 조직:PM1명,실무2명,보", "참여인력 전문성·수행이력 투입 인력 투입인력5명:PM이직접발표", "추진절차·일정 실현가능성 준비 단계 1~2월옆집섭외와자문검수,", "추진절차·일정 실현가능성 월별 추진 일정 월별추진일정:준비1~", "계획의 적정성 사업비 구성 예산8.9억원:거점현장프로그램30%", "문제대응대책 추진절차·일정 실현가능성 왜저집만소개하느냐는질문에", "안전관리계획 현장 안전 안전관리:밤과길에인솔2인,일2회점검결과", "공공구매", "2027 국가유산 방문코스 활성화 국가유산옆집에서 보내는하루"]};
+const BOOKS = [
+  {k:'an', name:'안테나숍', due:'12/16 마감', n:40},
+  {k:'ft', name:'음식관광', due:'12/23 마감', n:49},
+  {k:'hr', name:'국가유산', due:'1/12 마감', n:46}
+];
+const ROLES = ['그룹장','팀장','기획자'];
+const SC = ['','다시','약함','보통','좋음','그대로'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main = $('#main');
+const KEY = decodeURIComponent((location.hash||'').slice(1)).trim();
+let me = null, core = {}, mine = {}, view = {tab:null, page:null};
+const timers = {}, pending = {};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+async function api(body){
+  const r = await fetch(API,{method:'POST',body:JSON.stringify({k:KEY,...body})});
+  if(!r.ok) throw new Error('http');
+  const j = await r.json(); if (j.err) throw new Error(j.err); return j;
+}
+const range = n => Array.from({length:n},(_,i)=>i+1);
+function pagesFor(k){
+  const b = BOOKS.find(x=>x.k===k); const sc = me.scope[k]||'core';
+  if (sc==='none') return []; if (sc==='all') return range(b.n);
+  return (core[k]||[]).slice().sort((a,c)=>a-c);
+}
+const filled = r => r && (r.s || (r.f||'').trim() || (r.prob||'').trim() || (r.fix||'').trim());
+const pkey = p => p==='total' ? 'total' : 'p'+p;
+
+function nav(){
+  const t = BOOKS.filter(b=>pagesFor(b.k).length).map(b=>{
+    const ps = pagesFor(b.k), d = ps.filter(p=>filled(mine[b.k][pkey(p)])).length;
+    return `<button data-tab="${b.k}" aria-current="${view.tab===b.k}">${b.name}<small>${b.due} · ${d}/${ps.length}</small></button>`;
+  });
+  if (me.admin) t.push(`<button data-tab="admin" aria-current="${view.tab==='admin'}">결과·평가자</button>`);
+  $('#nav').innerHTML = t.join('');
+}
+$('#nav').addEventListener('click', e=>{const b=e.target.closest('button');if(!b)return;flush();view.tab=b.dataset.tab;view.page=null;render()});
+
+function render(){
+  nav();
+  if (view.tab==='admin') return renderAdmin();
+  const k = view.tab, ps = pagesFor(k), b = BOOKS.find(x=>x.k===k);
+  if (view.page==null || (view.page!=='total' && !ps.includes(view.page))) view.page = ps[0];
+  const isT = view.page==='total', key = pkey(view.page);
+  const r = mine[k][key] || {};
+  const all = [...ps,'total'], idx = all.indexOf(view.page);
+  const stage = isT
+    ? `<div class="totalcard"><b>${b.name} 총평</b><span>다 읽고 난 뒤 이 제안서 전체에 대해 남겨 주세요.</span></div>`
+    : `<img src="p/${k}-${view.page}.jpg" alt="${b.name} ${view.page}쪽"><span class="pager">${idx+1} / ${ps.length}</span>`;
+  main.innerHTML = `<div class="ev">
+    <section class="stage"><div class="imgwrap">${stage}</div>
+      <div class="strip" id="strip">${ps.map(p=>`<button data-p="${p}" class="${filled(mine[k][pkey(p)])?'done':''}" aria-current="${view.page===p}" title="${p}쪽 ${esc(LABELS[k][p-1])}"><img loading="lazy" src="t/${k}-${p}.jpg" alt=""><span>${p}</span></button>`).join('')}<button data-p="total" class="tot ${filled(mine[k].total)?'done':''}" aria-current="${isT}">총평</button></div></section>
+    <section class="panel">
+      <div class="ph"><b>${isT?'총평':view.page+'쪽'}</b><span>${isT?b.name:esc(LABELS[k][view.page-1])}</span></div>
+      <div><label for="f">${isT?'다 읽고 든 감정':'첫 느낌'}<small>${isT?'한두 문장':'한 단어'}</small></label><input type="text" id="f" maxlength="${isT?200:30}" value="${esc(r.f)}"></div>
+      <div><label>점수</label><div class="score" id="score">${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-pressed="${r.s===n}">${n}<small>${SC[n]}</small></button>`).join('')}</div></div>
+      <div class="grow"><label for="prob">${isT?'기획자로서 평가':'문제'}</label><textarea id="prob">${esc(r.prob)}</textarea></div>
+      <div class="grow"><label for="fix">${isT?'가장 먼저 고칠 것':'고칠 방향'}</label><textarea id="fix">${esc(r.fix)}</textarea></div>
+      <div class="navrow"><button id="prev" ${idx<=0?'disabled':''}>이전</button><span class="st" id="st">${r.at?'저장됨':'입력하면 바로 저장됩니다'}</span><button class="pri" id="next" ${isT?'disabled':''}>다음</button></div>
+    </section></div>`;
+  const cur = $('#strip button[aria-current=true]'); if (cur) cur.scrollIntoView({block:'nearest',inline:'center'});
+  if (!isT && ps[idx+1]) (new Image()).src = `p/${k}-${ps[idx+1]}.jpg`;
+  const go = d => {const i=idx+d;if(i<0||i>=all.length)return;flush();view.page=all[i];render()};
+  render.go = go;
+  $('#prev').onclick=()=>go(-1); $('#next').onclick=()=>go(1);
+  $('#strip').onclick=e=>{const x=e.target.closest('button');if(!x)return;flush();view.page=x.dataset.p==='total'?'total':+x.dataset.p;render()};
+  const upd=(fld,val)=>{mine[k][key]={...(mine[k][key]||{}),[fld]:val};queue(k,view.page)};
+  $('#f').oninput=e=>upd('f',e.target.value);
+  $('#prob').oninput=e=>upd('prob',e.target.value);
+  $('#fix').oninput=e=>upd('fix',e.target.value);
+  $('#score').onclick=e=>{const x=e.target.closest('button');if(!x)return;const n=+x.dataset.s;const v=(mine[k][key]||{}).s===n?null:n;upd('s',v);for(const y of $('#score').children)y.setAttribute('aria-pressed',+y.dataset.s===v)};
+}
+document.addEventListener('keydown',e=>{if(!me||view.tab==='admin'||!render.go)return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')render.go(1);if(e.key==='ArrowLeft')render.go(-1)});
+
+function setSt(t,bad){const s=$('#st');if(s){s.textContent=t;s.classList.toggle('err',!!bad)}}
+function queue(k,p){const id=k+'|'+p;pending[id]=true;setSt('저장 중');clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(k,p),900)}
+function flush(){for(const id in timers){clearTimeout(timers[id]);delete timers[id];const [k,p]=id.split('|');save(k,p==='total'?'total':+p)}}
+function body(k,p){const r=mine[k][pkey(p)]||{};return {act:'save',b:k,p,f:r.f||'',s:r.s||'',prob:r.prob||'',fix:r.fix||''}}
+async function save(k,p){
+  const id=k+'|'+p;
+  try{
+    const j = await api(body(k,p));
+    mine[k][pkey(p)] = {...mine[k][pkey(p)], at:j.at}; delete pending[id];
+    if (view.tab===k && view.page===p) setSt('저장됨 '+new Date(j.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+    nav(); const c=$(`#strip button[data-p="${p}"]`); if(c) c.classList.toggle('done',!!filled(mine[k][pkey(p)]));
+  }catch(e){ if (view.tab===k && view.page===p) setSt('저장하지 못했습니다. 다시 입력하면 재시도합니다',true) }
+}
+window.addEventListener('pagehide',()=>{for(const id in pending){const [k,p]=id.split('|');try{navigator.sendBeacon(API,JSON.stringify({k:KEY,...body(k,p==='total'?'total':+p)}))}catch(e){}}});
+window.addEventListener('beforeunload',e=>{if(Object.keys(pending).length){e.preventDefault();e.returnValue=''}});
+
+/* 관리 */
+let adm = {data:null, book:'an', sel:null, sort:'page', coreBook:'an'};
+const evByKey = k => (adm.data.evaluators||[]).find(e=>e.key===k);
+const nm = k => k===KEY ? me.name : (evByKey(k)?.name || '빠진 평가자');
+const roleOf = k => k===KEY ? '본인' : (evByKey(k)?.role || '빠짐');
+const linkOf = k => location.origin+location.pathname+'#'+k;
+function grouped(k){
+  const g = {};
+  for (const r of adm.data.rows) if (r.b===k){(g[r.k] ||= {})[r.p==='총평'?'total':'p'+r.p] = r}
+  return g;
+}
+async function loadAll(){adm.data = await api({act:'all'}); core = adm.data.core}
+async function saveEvals(list){
+  try{const j=await api({act:'setEvals',evaluators:list});adm.data.evaluators=j.evaluators;toast('저장했습니다')}
+  catch(e){toast('저장하지 못했습니다')}
+  renderAdmin();
+}
+function renderAdmin(){
+  if (!adm.data){main.innerHTML='<div class="msg">결과를 모으는 중입니다.</div>';loadAll().then(renderAdmin).catch(()=>{main.innerHTML='<div class="msg">결과를 불러오지 못했습니다. 새로고침해 주세요.</div>'});return}
+  const b = BOOKS.find(x=>x.k===adm.book), k=b.k, g=grouped(k);
+  const rows = range(b.n).map(p=>{
+    const rs = Object.keys(g).map(id=>({id,r:g[id]['p'+p]})).filter(x=>filled(x.r));
+    const others = rs.filter(x=>x.id!==KEY);
+    const avg = role=>{const v=others.filter(x=>roleOf(x.id)===role&&x.r.s).map(x=>x.r.s);return v.length?(v.reduce((a,c)=>a+c,0)/v.length).toFixed(1):''};
+    return {p, own:(rs.find(x=>x.id===KEY)?.r.s)||'', g:avg('그룹장'), t:avg('팀장'), pl:avg('기획자'), n:rs.length, flags:rs.filter(x=>(x.r.s&&x.r.s<=2)||(x.r.prob||'').trim()).length};
+  });
+  const list = adm.sort==='flags' ? rows.slice().sort((a,c)=>c.flags-a.flags||a.p-c.p) : rows;
+  const many = rows.filter(r=>r.flags>=2).length;
+  const evs = adm.data.evaluators||[];
+  const totals = Object.keys(g).filter(id=>filled(g[id].total));
+  main.innerHTML = `<div class="ad">
+    <h2>쪽별 결과</h2>
+    <div class="row"><span class="seg" id="bk">${BOOKS.map(x=>`<button data-b="${x.k}" aria-pressed="${x.k===k}">${x.name}</button>`).join(' ')}</span><span class="sp"></span>
+      <button id="srt">${adm.sort==='flags'?'쪽 순서로':'지적 많은 순으로'}</button><button id="ref">다시 모으기</button><button id="cp">시트용 복사</button><a href="${SHEET}" target="_blank" rel="noopener"><button>원본 시트</button></a></div>
+    <p class="note">지적은 2점 이하이거나 문제 칸을 쓴 경우입니다. 두 명 이상이 지적한 쪽은 붉게 표시합니다(${b.name} ${many}쪽). 줄을 누르면 사람별 의견이 열립니다. 락원 평가는 다른 평가자 화면에 나오지 않습니다.</p>
+    <div class="scroll"><table><thead><tr><th class="n">쪽</th><th>내용</th><th class="n">락원</th><th class="n">그룹장</th><th class="n">팀장 평균</th><th class="n">기획자 평균</th><th class="n">평가 수</th><th class="n">지적</th></tr></thead>
+    <tbody id="tb">${list.map(r=>`<tr class="click ${r.flags>=2?'hot':''}" data-p="${r.p}"><td class="n">${r.p}</td><td>${esc(LABELS[k][r.p-1])}</td><td class="n">${r.own}</td><td class="n">${r.g}</td><td class="n">${r.t}</td><td class="n">${r.pl}</td><td class="n">${r.n||''}</td><td class="n ${r.flags>=2?'flag':''}">${r.flags||''}</td></tr>${adm.sel===r.p?`<tr><td colspan="8">${detail(k,r.p,g)}</td></tr>`:''}`).join('')}</tbody></table></div>
+    <h2>${b.name} 총평</h2>
+    ${totals.length?totals.map(id=>cmt(id,g[id].total,true)).join(''):'<p class="note">아직 총평이 없습니다.</p>'}
+
+    <h2>평가자</h2>
+    <p class="note">이름과 역할을 넣고 추가하면 그 사람만의 평가 링크가 생깁니다. 링크를 그대로 보내면 로그인 없이 바로 평가할 수 있고, 자기 평가만 보입니다. 제안서마다 핵심 쪽, 전체, 안 함을 고릅니다.</p>
+    <form class="row" id="addf"><input type="text" id="q" placeholder="이름" maxlength="40" style="max-width:240px" required><select id="role" style="max-width:120px">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select><button class="pri" type="submit">추가</button></form>
+    <div class="scroll"><table><thead><tr><th>이름</th><th>역할</th>${BOOKS.map(x=>`<th>${x.name}</th>`).join('')}<th>평가 링크</th><th></th></tr></thead><tbody id="evs">
+    ${evs.length?evs.map((e,i)=>`<tr><td>${esc(e.name)}</td><td><select data-i="${i}" data-f="role">${ROLES.map(r=>`<option ${r===e.role?'selected':''}>${r}</option>`).join('')}</select></td>${BOOKS.map(x=>`<td><select data-i="${i}" data-f="${x.k}">${[['core','핵심 쪽'],['all','전체'],['none','안 함']].map(([v,l])=>`<option value="${v}" ${(e.scope[x.k]||'core')===v?'selected':''}>${l}</option>`).join('')}</select></td>`).join('')}<td><button data-copy="${i}">링크 복사</button></td><td><button data-del="${i}">빼기</button></td></tr>`).join(''):`<tr><td colspan="7" class="note">아직 등록한 평가자가 없습니다.</td></tr>`}
+    </tbody></table></div>
+
+    <h2>핵심 쪽</h2>
+    <p class="note">'핵심 쪽'을 맡은 평가자가 보는 쪽입니다. 눌러서 넣고 빼면 바로 저장됩니다. 지금 ${(core[adm.coreBook]||[]).length}쪽.</p>
+    <div class="row seg" id="cb">${BOOKS.map(x=>`<button data-b="${x.k}" aria-pressed="${x.k===adm.coreBook}">${x.name}</button>`).join('')}</div>
+    <div class="chips" id="chips">${range(BOOKS.find(x=>x.k===adm.coreBook).n).map(p=>`<button data-p="${p}" aria-pressed="${(core[adm.coreBook]||[]).includes(p)}" title="${esc(LABELS[adm.coreBook][p-1])}"><img loading="lazy" src="t/${adm.coreBook}-${p}.jpg" alt=""><span>${p}</span></button>`).join('')}</div>
+  </div>`;
+  $('#bk').onclick=e=>{const x=e.target.closest('button');if(!x)return;adm.book=x.dataset.b;adm.sel=null;renderAdmin()};
+  $('#srt').onclick=()=>{adm.sort=adm.sort==='flags'?'page':'flags';renderAdmin()};
+  $('#ref').onclick=()=>{adm.data=null;renderAdmin()};
+  $('#cp').onclick=copyTsv;
+  $('#tb').onclick=e=>{const tr=e.target.closest('tr.click');if(!tr)return;const p=+tr.dataset.p;adm.sel=adm.sel===p?null:p;renderAdmin()};
+  $('#addf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;saveEvals([...evs,{name:v,role:$('#role').value,scope:{an:'core',ft:'core',hr:'core'}}])};
+  $('#evs').onchange=e=>{const s=e.target;const l=evs.map(x=>({...x,scope:{...x.scope}}));const ev=l[+s.dataset.i];if(s.dataset.f==='role')ev.role=s.value;else ev.scope[s.dataset.f]=s.value;saveEvals(l)};
+  $('#evs').onclick=async e=>{
+    const c=e.target.closest('button[data-copy]');
+    if(c){const ev=evs[+c.dataset.copy];try{await navigator.clipboard.writeText(linkOf(ev.key));toast(ev.name+' 님 링크를 복사했습니다')}catch(err){prompt('링크',linkOf(ev.key))}return}
+    const x=e.target.closest('button[data-del]');if(!x)return;
+    if(!x.dataset.sure){x.dataset.sure='1';x.textContent='한 번 더 누르면 뺌';return}
+    saveEvals(evs.filter((_,i)=>i!==+x.dataset.del));
+  };
+  $('#cb').onclick=e=>{const x=e.target.closest('button');if(!x)return;adm.coreBook=x.dataset.b;renderAdmin()};
+  $('#chips').onclick=async e=>{const x=e.target.closest('button');if(!x)return;const p=+x.dataset.p;const s=new Set(core[adm.coreBook]||[]);s.has(p)?s.delete(p):s.add(p);
+    core={...core,[adm.coreBook]:[...s].sort((a,c)=>a-c)};renderAdmin();
+    try{const j=await api({act:'setCore',core});core=j.core;adm.data.core=core}catch(err){toast('저장하지 못했습니다')}};
+}
+function cmt(id,r,tot){return `<div class="cm"><b>${esc(nm(id))}</b> <span class="meta">${esc(roleOf(id))}${r.s?' · '+r.s+'점':''}${r.f?' · '+esc(r.f):''}</span>${r.prob?`<p><span class="meta">${tot?'평가':'문제'}</span> ${esc(r.prob)}</p>`:''}${r.fix?`<p><span class="meta">${tot?'먼저 고칠 것':'고칠 방향'}</span> ${esc(r.fix)}</p>`:''}</div>`}
+function detail(k,p,g){
+  const rs = Object.keys(g).map(id=>({id,r:g[id]['p'+p]})).filter(x=>filled(x.r)).sort((a,c)=>(a.id===KEY?-1:c.id===KEY?1:0));
+  return `<div class="detail"><img src="t/${k}-${p}.jpg" alt=""><div>${rs.length?rs.map(x=>cmt(x.id,x.r)).join(''):'<p class="note">아직 의견이 없습니다.</p>'}</div></div>`;
+}
+async function copyTsv(){
+  const cl=v=>String(v??'').replace(/[\t\r\n]+/g,' ');
+  const L=[['제안서','쪽','내용','평가자','역할','첫 느낌','점수','문제','고칠 방향'].join('\t')];
+  for(const b of BOOKS){const g=grouped(b.k);for(const id in g)for(const key of Object.keys(g[id]).sort((a,c)=>(a==='total')-(c==='total')||(+a.slice(1))-(+c.slice(1)))){const r=g[id][key];if(!filled(r))continue;const p=key==='total'?'총평':key.slice(1);L.push([b.name,p,key==='total'?'':LABELS[b.k][+p-1],nm(id),roleOf(id),r.f,r.s||'',r.prob,r.fix].map(cl).join('\t'))}}
+  try{await navigator.clipboard.writeText(L.join('\n'));toast(`${L.length-1}줄 복사했습니다. 구글 시트 A1에 붙여 넣으세요`)}catch(e){toast('복사가 막혔습니다')}
+}
+
+async function start(){
+  if (!KEY){main.innerHTML='<div class="msg">받으신 평가 링크로 들어와 주세요. 링크 끝에 본인 표시가 붙어 있어야 합니다.</div>';return}
+  let j; try{j = await api({act:'me'})}
+  catch(e){main.innerHTML = e.message==='nokey' ? '<div class="msg">등록되지 않은 링크입니다. 서락원 팀장에게 링크를 다시 받아 주세요.</div>' : '<div class="msg">연결하지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>';return}
+  me = j.me; core = j.core;
+  for (const b of BOOKS) mine[b.k] = {};
+  for (const r of j.rows) if (mine[r.b]) mine[r.b][r.p==='총평'?'total':'p'+r.p] = {f:r.f,s:r.s,prob:r.prob,fix:r.fix,at:r.at};
+  $('#who').textContent = me.name + ' · ' + (me.admin?'관리자':me.role);
+  const first = BOOKS.find(b=>pagesFor(b.k).length);
+  view.tab = first ? first.k : (me.admin?'admin':null);
+  if (!view.tab){main.innerHTML='<div class="msg">맡은 제안서가 없습니다.</div>';return}
+  render();
+}
+window.addEventListener('hashchange',()=>location.reload());
+start();
+}
+</script>
+</body>
+</html>
