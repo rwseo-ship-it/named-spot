@@ -44,6 +44,21 @@ nav small{color:var(--sub);font-weight:400;margin-left:6px;font-size:12px}
 .strip button.done::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
 .strip .tot{width:96px;height:68px;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:4px}
 .strip .tot[aria-current=true]{border:2px solid var(--blue)}
+.imgwrap .intro{position:absolute;inset:18px;overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:4px;padding:34px 44px 40px;max-width:none}
+.intro>*{max-width:860px;margin-left:auto;margin-right:auto}
+.intro .ik{color:var(--blue);font-size:13px;font-weight:700;margin:0 auto 6px}
+.intro h2{font-size:24px;line-height:1.35;margin:0 auto 12px}
+.intro h3{font-size:15px;margin:22px auto 6px;padding-top:14px;border-top:1px solid var(--line)}
+.intro p{margin:0 auto 8px}
+.intro .one{font-size:17px;line-height:1.6;margin-bottom:16px}
+.intro .ii{width:100%;border-collapse:collapse}
+.intro .ii th{width:170px;color:var(--sub);font-weight:500;font-size:13px;white-space:normal;border-bottom:1px solid var(--line)}
+.intro .ii td{font-size:14px}
+.intro .want{border-left:3px solid var(--blue);padding-left:12px}
+.intro .src{margin-top:22px;font-size:13px;color:var(--sub)}.intro a{color:var(--blue)}
+.strip .itb{width:96px;height:68px;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:4px;font-weight:700}
+.strip .itb[aria-current=true]{border:2px solid var(--blue)}
+@media(max-width:860px){.imgwrap .intro{position:static;padding:20px 16px}}
 .panel{padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
 .ph{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .ph b{font-size:22px;line-height:1.2}
@@ -115,7 +130,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 <div class="toast" id="toast"></div>
 <script>
 {
-const API = 'https://script.google.com/macros/s/AKfycbz-AWvIfWeKU5yvyrTS6rfNMAOgx1IpoolPLYFtYulWCIVx5Tn0pdiGfb7jfkpqShGtBQ/exec';
+const API = '';
 const SHEET = 'https://docs.google.com/spreadsheets/d/1DqJblcGY_gXT-w0itKHmXiYe3UYBd19TraB08FPbWaQ/edit';
 const LABELS = {"an": ["표지", "목차", "제안 목적 및 배경 \"방문객은 모였지만, 지역으로 떠난 사람은", "사업환경 및 추진방향 서울에 온 손님이 지역으로 넘어가는 문턱", "사업환경 및 추진방향 다녀간 사람은 많은데, 무엇을 하는 곳인", "사업환경 및 추진방향 시 사 점 \"손님은모였지만, 지역으로보낸", "사업환경 및 추진방향 추 진 방 향 지역대사관 Embassy", "제안사 특징 및 장점 공간을 열고, 팔고, 정산해 온 운영사", "제안사 특징 및 장점 이번 과업의 세 층에서 할 일을 이미 따", "과업내용별 세부전략 타당성 지역대사관이 손님에게 하는 네 가지", "추진목표 및 추진계획 타당성 \"떠난 사람 수로 보고합니다\" 추", "과업내용별 세부전략 타당성 서울에 온 한 사람이 지역대사관을", "과업내용별 세부전략 타당성 참여 지자체가 내년에도 남을 근거를", "공간 개선 아이디어의 참신성 닫지 않고 고치는 새 단장 세층의", "공간 개선 아이디어의 참신성 문을 열면 판매대 대신 묻는 사람", "공간 개선 아이디어의 참신성 보는 것과 사는 것이 같은 칸에", "공간 개선 아이디어의 참신성 여덟 지역이 같은 크기로 하나씩", "전시관·굿즈숍 운영 방안의 체계성 매일 같은 순서로 열고, 같", "전시관·굿즈숍 운영 방안의 체계성 여덟 지역 모두 한 해 세", "체험 프로그램 개발 및 운영의 적절성 지역 관을 돌며 도장을", "체험 프로그램 개발 및 운영의 적절성 지자체 8곳에 6세션씩", "전시관·굿즈숍 운영 방안의 체계성 짐을 맡기러 온 손님이 상담", "인력 운영 및 교육 계획의 체계성 보내는 사람이 먼저 아는 그", "판매 및 재고 관리 방안의 효율성 지역이 맡긴 물건은 팔린 그", "상담 및 예약연계 서비스 운영의 체계성 '서울 다음은 어디로", "상담 및 예약연계 서비스 운영의 체계성 한 사람은 카드 번호로", "상품 프로모션 계획의 실효성 사게 하는 행사에서, 다녀올 이유", "내외국인 타깃 홍보마케팅의 적절성 부류마다 다른 보낼 지역과", "온라인 마케팅 방안의 효율성 찾아오는 첫걸음은 지도에서 같은", "온라인 마케팅 방안의 효율성 여덟 지역이 계절마다 예약 화면", "오프라인 홍보마케팅 및 이벤트의 실효성 옥상에 지역이 올라오는", "오프라인 홍보마케팅 및 이벤트의 실효성 큰 행사가 없는 달에도", "오프라인 홍보마케팅 및 이벤트의 실효성 지역을 먼저 겪고 서울", "오프라인 홍보마케팅 및 이벤트의 실효성 외국인은 호텔에서, 지", "온라인·오프라인 공통(홍보전략과 측정) 분기 말에 방문 1명당", "프로젝트 관리방안 보고는 화요일 12시, 숫자는 같은 표로 매", "프로젝트 관리방안 문제가 생기기 전에 정해 두는 판단 숫자와", "세부 추진 일정 계획 문 닫는 달 없는 열두 달 세부추진일정계", "수행조직 및 업무분장(조직도), 투입인력 재단과 이야기하는 창", "추진목표 및 추진계획 타당성(맺음) 지역이 서울 한복판에서 손"], "ft": ["표지", "목차", "제안 요약 ① 이 사업을 한 문장으로 컨셉 Seoul is t", "제안 요약 ② 사업의 필요와 우리 강점 이사업이필요로하는일넷중", "01 제안개요 관심은 이미 크다. 비어 있는 것은 식탁까지의", "사업의 이해 · 사업 목표 2027 VK Food를 1월부터", "방한 관광시장 이해 수요는 이미 커졌고, 공사는 그 관심을 지", "디지털마케팅 이해 가장 먼저 손댈 곳은 외국인이 처음 보는 화", "사업 특성 이해 2027년 VK Food를 둘러싼 세 가지 변", "시사점 06~09쪽을 한 문장으로 관심은이미크다. 비어있는것은", "C O N C E P T Seoulis theAppetizer", "추진전략 장치 이름은 실행 쪽에 같은 이름으로 나옴 전략셋,장", "추진전략 장치 여섯을 한 사람의 길로 이으면 베를린의여행자한사", "과업 파악 MPR 10, SER 17, QUR 4, COR 4", "사업의 효과성 컨셉이 말하는 변화(식탁까지 감)를 재는 지표를", "02 사업수행부문 매일 열려 있는 식탁, 1년 동안 하루도 닫", "서비스의 안정화 데이터·응용 S/W 유지 운영 가. VK 음식", "서비스 운영 디자인 리뉴얼 외국인이 처음 보는 첫 화면부터 날", "DB 관리 콘텐츠 운영 많이 본 곳보다 지금 열린 곳 영업을확", "모바일 콘텐츠 서비스 전문성 언어마다 따로 관리하지 않음 독일", "사용자 분석 결과 활용 민원은 고칠 곳 목록 어권별민원은접수당", "대내외 연동 협업 VK Food 밖에서도 같은 식탁 정보가 보", "DB 관리 연동·이관 VK Admin 음식 콘텐츠(DB)의 콘", "DB 관리 콘텐츠 운영 계획 나. 활성화 수행방안 · 모든 콘", "DB 관리 K-푸드 홍보 콘텐츠 확산 한 건이 등재되기까지 여", "K-푸드 홍보 콘텐츠 확산 \"동선을 짤 수 있는 구체 콘텐츠\"", "콘텐츠 운영 계획 K-로컬 미식여행 33선 확충 33선을50선", "개인화/맞춤형 정보제공 8개 언어 × 조건 넷 언어마다첫화면이", "디지털마케팅 사용자 분석 검색엔진 최적화(SEO)와 생성형 A", "사용자 분석 결과 활용 고객데이터(CDP)와 GA를 식탁 기준", "보안 요구사항 설계~검증 단계 다. 보안 및 제약사항 준수 방", "보안 요구사항 개인정보 요구마다 대응과 산출물 보안요구17개를", "음식관광 홍보·마케팅 이벤트 계획 라. 이벤트 기획 및 운영", "소비자 이벤트 계획 구체적 목표 온라인 이벤트 15회 전체 이", "오프라인 이벤트 인지도 제고 능력 지역축제 × 외래객 대상 행", "오프라인 이벤트 운영 가능성 오프라인 5회 중 7월 회차 대표", "오프라인 이벤트 인지도 제고 능력 오프라인 5회 중 11월 회", "사업의 효과성 클릭이 방문이냐는 질문에 대한 답 식탁메뉴카드:", "서비스의 안정화 운영 가능성 비, 폐업, 배송, 개인정보, 알", "수행조직 근무 조건 가. 수행조직 및 인력 운영 7명이짝을지어", "투입인력 자격요건 가. 수행조직 및 인력 운영 투입7명,PM은", "일정계획 진행관리 나. 일정 계획 13개활동을네단계로:1월인수", "서비스의 안정화 품질관리 다. 품질 및 장애 관리 4시간도착,", "성과관리 위험관리 라. 성과 및 위험 관리 주간보고한장:식탁클", "인수인계 하도급 마. 인수인계 및 하도급 관리 1월4주동안주단", "회사 소개 일반현황 Ⅱ. 회사 소개 지역의가게와사람을콘텐츠로잇", "회사 소개 유사 사업 실적 관광공사와3년,완료네건과홍보마케팅한", "회사 소개 지역 현장 운영 가게까지사람을보낸경험:곳곳목포3,4", "기타 제안"], "hr": ["표지", "목차", "Ⅰ 과업이해 거점 밖의 하루를 읽는 장 과업 이해도·기획력 2", "과업 이해도·기획력 사업 구조 2027방문캠페인은세용역으로분담", "과업 이해도·기획력 수요 방문자여권,1년사이12.3만부에서21", "과업 이해도·기획력 현황 ① 스탬프를 찍고 나면 방문자가 아는", "과업 이해도·기획력 현황 ② 2027과업내용서의혜택조항:지역화", "과업 이해도·기획력 현황 ③ 13개길의머물조건은길마다다름:교통", "과업 이해도·기획력 현황 ④ 기존거점프로그램6개:유산체험은탄탄", "과업 이해도·기획력 시사점 방문할 이유는 충분한 거점, 머물", "Ⅱ 과업수행계획 만나게, 쓰게, 다시 오게 과업 이해도·기획력", "유산은 그대로 두고, 그 옆의 하루를 만드는 사업 NEXT D", "과업 이해도·기획력 추진 전략 국가유산 옆집에서 보내는 하루를", "과업 이해도·기획력 추진 체계 · 하루의 구조 옆집에서보내는하", "추진절차·일정 실현가능성 운영 관리 · 13개 길 13개길운영", "과업 이해도·기획력 요청 과업 ① 거점 현장 프로그램 세부 프", "기획 프로그램 1 (봄) 요청 과업 ① 거점 현장 프로그램 과", "기획 프로그램 2 (여름) 요청 과업 ① 거점 현장 프로그램", "기획 프로그램 3 (가을) 요청 과업 ① 거점 현장 프로그램", "체험 프로그램 1~3 요청 과업 ① 거점 현장 프로그램 과업", "체험 프로그램 4~5 요청 과업 ① 거점 현장 프로그램 과업", "추진절차·일정 실현가능성 운영 관리 · 옆집 섭외 옆집섭외와운", "과업 이해도·기획력 요청 과업 ② 협업 프로모션 옆집 혜택 옆", "과업 이해도·기획력 요청 과업 ② 협업 프로모션 지역화폐 지역", "추진절차·일정 실현가능성 요청 과업 ② 협업 프로모션 협업처", "예시 코스 · 백제 고도의 길 옆집 지도 과업 이해도·기획력", "추진절차·일정 실현가능성 운영 관리 · 옆집 가게 옆집가게모집", "과업 이해도·기획력 요청 과업 ③ 홍보 콘텐츠 기획 콘텐츠 ·", "과업 이해도·기획력 요청 과업 ③ 홍보 콘텐츠 월 정기 콘텐츠", "과업 이해도·기획력 캠페인 협업 캠페인협업:여권에는옆집지도,홍", "과업 이해도·기획력 성과 지표 성과지표4개:옆집에서쓴돈과머문밤", "참신성 추가 제안 · 남기게 기대효과 사업이끝나도남는옆집:옆집", "참신성 추가 제안 · 남기게 기대효과 옆집소식아카이브:옆집사람", "Ⅳ 참여인력 전문성·수행이력 옆집을 찾아 본 사람들 참여인력", "참여인력 전문성·수행이력 본 사업 수행 능력 옆집을 찾는 일은", "참여인력 전문성·수행이력 유사 사업 실적 ① 실적①가게와사람을", "참여인력 전문성·수행이력 유사 사업 실적 ② 실적②관광객을동네", "참여인력 전문성·수행이력 추진 조직 조직:PM1명,실무2명,보", "참여인력 전문성·수행이력 투입 인력 투입인력5명:PM이직접발표", "추진절차·일정 실현가능성 준비 단계 1~2월옆집섭외와자문검수,", "추진절차·일정 실현가능성 월별 추진 일정 월별추진일정:준비1~", "계획의 적정성 사업비 구성 예산8.9억원:거점현장프로그램30%", "문제대응대책 추진절차·일정 실현가능성 왜저집만소개하느냐는질문에", "안전관리계획 현장 안전 안전관리:밤과길에인솔2인,일2회점검결과", "공공구매", "2027 국가유산 방문코스 활성화 국가유산옆집에서 보내는하루"]};
 const BOOKS = [
@@ -139,6 +154,39 @@ async function api(body){
   const j = await r.json(); if (j.err) throw new Error(j.err); return j;
 }
 const range = n => Array.from({length:n},(_,i)=>i+1);
+const INTRO = {
+ hr:{title:'2027 국가유산 방문코스 활성화 프로그램 운영 대행',
+  one:'국가유산 방문 캠페인의 코스와 거점에서 현장 프로그램을 열고, 지자체·기업과 할인·무료입장 같은 혜택을 묶어, 여권을 들고 온 사람이 그 지역에 더 머물고 쓰게 만드는 사업입니다.',
+  info:[['발주','국가유산진흥원 지역유산협력실 방문캠페인팀 (국가유산청 사업)'],['예산','8.9억 원 (VAT 포함)'],['기간','준비 1~2월, 운영 3~11월 (봄 4·여름 5·가을 4개 코스)'],['제출','2027.1.12.(화) 10:00 나라장터 전자 제출, PM 발표']],
+  bg:'2020년부터 이어진 캠페인입니다. 코스 13개, 거점 100곳이 있고 국가유산 방문 여권은 2024년 12.3만 부, 2025년 21만 부가 나갔습니다. 2027년에는 여권 투어(29억), 홍보관(11.5억), 이 사업(8.9억) 세 건으로 나뉘어 발주됩니다.',
+  tasks:[['거점 현장 프로그램 (과업의 30% 이상)','기획형 3개, 체험형 5개. 프로그램마다 7회 이상'],['지자체·기업 협업 프로모션 (약 15%)','무료입장, 코스마다 한 곳 이상 지역화폐, 숙박·교통·상권 할인'],['홍보 콘텐츠 (약 15%)','계절·월별 테마, 국문·영문']],
+  eval:'기술 90 : 가격 10. 정성 평가에서 과업 이해도·기획력 20점, 참여인력 전문성 15점, 추진절차·일정 10점, 문제 대응 10점이 크고 참신성·계획 적정성·공공구매·안전관리가 5점씩입니다. 정량은 신용평가·수행실적·안전보건관리 5점씩. 기술점수 85% 이상이어야 협상 대상이 됩니다.',
+  want:'여권에 도장 찍고 지나가는 게 아니라, 그 지역에서 머물고 돈을 쓰게 하는 것. 심사위원은 고증과 보존을 중히 보므로 장사 냄새가 지나치면 감점 요인입니다.',
+  url:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01873477&bidPbancOrd=000'},
+ an:{title:'2027 지역관광 안테나숍 운영 및 활성화 용역',
+  one:'서울 시청 앞 지역관광 안테나숍을 1년간 운영하며, 이곳에 온 사람(특히 외국인)을 지방 여행으로 보내고 그 결과를 숫자로 보고하는 사업입니다.',
+  info:[['발주','서울관광재단 예술·상생관광팀'],['예산','11.48억 원 (VAT 포함, 2026년 8.9억보다 29% 늘어남)'],['기간','계약일 ~ 2027.12.31.'],['제출','서류 12/16 10~11시 방문 제출, 발표 12/18 14:00 (15분 + 질의 10분, PM만, 이름·회사 노출 금지), 제안서 40쪽 이내']],
+  bg:'시청점(세종대로 119)은 2025년 9월 11일 열었고, 옥상 1,088㎡, 1층 129.91㎡, 지하1층 700.26㎡입니다. 2026년 10월 18일까지 누적 방문 386,892명. 2027년에는 1층을 컨시어지·머무는 공간으로, 지하1층을 관광 쇼룸으로 바꿉니다.',
+  tasks:[['시설 운영·전시 리뉴얼','공간 재구성안(3D), 체험 48회'],['인력','센터장 1, 컨시어지 2, 전시관 2 (5명)'],['관광 상담·예약 연계','여행 상담에서 실제 예약까지 연결, 무인 짐보관함'],['기념품 판매','VMD 연 4회 교체'],['홍보','지자체 팝업 2회, 옥상 행사 2회, 호텔 컨시어지 간담회, 세계청년대회 환대라운지'],['기록','아카이브, 방문객 설문']],
+  eval:'기술 90 : 가격 10. 정성 70점은 과업수행계획 10, 시설·콘텐츠 20, 인력·판매 10, 홍보 20, 사업관리 10. 정량 20점. 합산 70점 이상이어야 협상 대상이 됩니다.',
+  want:'사람을 모으는 곳에서 지방으로 보내는 곳으로 바뀌는 것. 몇 명을 어디로 보냈는지 세어서 보고할 수 있어야 하고, 참여 지자체도 두 번째 고객입니다.',
+  url:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01812475&bidPbancOrd=000'},
+ ft:{title:'2027 음식관광 디지털 정보 제공 및 홍보·마케팅 (VK Food)',
+  one:'한국관광공사 영문 VISITKOREA의 음식 페이지를 1년간 맡아, 음식 정보를 쌓고 알리며 외국인이 한국 음식을 보러 지방까지 가게 만드는 사업입니다.',
+  info:[['발주','한국관광공사 관광산업전략팀'],['예산','2.9억 원, 투입 7명'],['기간','2027.1.1. ~ 12.31.'],['제출','12/23(수) 15:00 이메일, 발표 12/24 예정 (PM 발표), 제안서 PPT 50쪽 이내']],
+  bg:'공사는 Food Hunters 33(누적 조회 1,000만)으로 관심을 모았습니다. 이제 그 관심을 실제 지역 방문으로 바꾸고, 2027년 12월에는 음식 DB를 공사 통합 플랫폼(콘텐츠랩)으로 옮겨야 합니다.',
+  tasks:[['음식 DB 500건','125개 메뉴 × 독일어·프랑스어·스페인어·러시아어'],['콘텐츠','기사 10편, K-로컬 미식여행 33선을 전문가 의견과 국민 투표로 약 50선으로'],['이벤트','온라인 15회, 오프라인 5회 (지역 축제와 연계)'],['검색·광고','SEO/GEO, GA 분석, 구글 광고'],['사이트 관리','유지보수, 24시간·365일 대응, 12월 DB 이관']],
+  eval:'기술 90 : 가격 10. 과업수행계획 30, 과업수행능력 30, 사업관리 10, 신용 5, 유사실적 5, 기술·기능(보안) 5, 하도급 5. 기술점수 85%(76.5점) 미만은 협상에서 빠집니다.',
+  want:'조회수를 실제 방문으로 바꾸는 것, AI 검색이 인용하는 출처가 되는 것, 데이터를 깨끗하게 이관하는 것.',
+  url:'https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01823738&bidPbancOrd=001'}
+};
+function introHTML(k,b){const d=INTRO[k];return `<article class="intro"><p class="ik">${b.name} · 평가 전에 읽어 주세요</p><h2>${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
+<table class="ii">${d.info.map(([a,c])=>`<tr><th>${a}</th><td>${esc(c)}</td></tr>`).join('')}</table>
+<h3>배경</h3><p>${esc(d.bg)}</p>
+<h3>하는 일</h3><table class="ii">${d.tasks.map(([a,c])=>`<tr><th>${esc(a)}</th><td>${esc(c)}</td></tr>`).join('')}</table>
+<h3>평가 방식</h3><p>${esc(d.eval)}</p>
+<h3>발주처가 원하는 것</h3><p class="want">${esc(d.want)}</p>
+<p class="src">RFP 분석 문서를 요약했습니다. <a href="${d.url}" target="_blank" rel="noopener">나라장터 공고 원문</a></p></article>`}
 function pagesFor(k){
   const b = BOOKS.find(x=>x.k===k); const sc = me.scope[k]||'core';
   if (sc==='none') return []; if (sc==='all') return range(b.n);
@@ -161,30 +209,44 @@ function render(){
   nav();
   if (view.tab==='admin') return renderAdmin();
   const k = view.tab, ps = pagesFor(k), b = BOOKS.find(x=>x.k===k);
-  if (view.page==null || (view.page!=='total' && !ps.includes(view.page))) view.page = ps[0];
-  const isT = view.page==='total', key = pkey(view.page);
+  if (view.page==null || (view.page!=='total' && view.page!=='intro' && !ps.includes(view.page))) view.page = 'intro';
+  const isT = view.page==='total', isI = view.page==='intro', key = pkey(view.page);
   const r = mine[k][key] || {};
-  const all = [...ps,'total'], idx = all.indexOf(view.page);
+  const all = ['intro',...ps,'total'], idx = all.indexOf(view.page);
+  const stripH = `<div class="strip" id="strip"><button data-p="intro" class="itb" aria-current="${isI}">사업 이해</button>${ps.map(p=>`<button data-p="${p}" class="${filled(mine[k][pkey(p)])?'done':''}" aria-current="${view.page===p}" title="${p}쪽 ${esc(LABELS[k][p-1])}"><img loading="lazy" src="t/${k}-${p}.jpg" alt=""><span>${p}</span></button>`).join('')}<button data-p="total" class="tot ${filled(mine[k].total)?'done':''}" aria-current="${isT}">총평</button></div>`;
+  const pick = x => x==='total'||x==='intro' ? x : +x;
+  if (isI) {
+    main.innerHTML = `<div class="ev"><section class="stage"><div class="imgwrap">${introHTML(k,b)}</div>${stripH}</section>
+    <section class="panel"><div class="ph"><b>사업 이해</b><span>${b.name}</span></div>
+      <p>쪽별 평가에 앞서 이 사업이 무엇인지 먼저 읽어 주세요. 이 장은 점수를 매기지 않습니다.</p>
+      <p class="meta" style="color:var(--sub);font-size:13px">평가할 쪽 ${ps.length}개 + 총평. 쓰는 즉시 저장되고, 언제든 다시 이 장으로 돌아올 수 있습니다.</p>
+      <div class="navrow"><span class="st"></span><button class="pri" id="next">${ps[0]}쪽부터 평가</button></div></section></div>`;
+    const go = d => {const i=idx+d;if(i<0||i>=all.length)return;flush();view.page=all[i];render()};
+    render.go = go; $('#next').onclick=()=>go(1);
+    $('#strip').onclick=e=>{const x=e.target.closest('button');if(!x)return;flush();view.page=pick(x.dataset.p);render()};
+    if (ps[0]) (new Image()).src = `p/${k}-${ps[0]}.jpg`;
+    return;
+  }
   const stage = isT
     ? `<div class="totalcard"><b>${b.name} 총평</b><span>다 읽고 난 뒤 이 제안서 전체에 대해 남겨 주세요.</span></div>`
-    : `<img src="p/${k}-${view.page}.jpg" alt="${b.name} ${view.page}쪽"><span class="pager">${idx+1} / ${ps.length}</span>`;
+    : `<img src="p/${k}-${view.page}.jpg" alt="${b.name} ${view.page}쪽"><span class="pager">${idx} / ${ps.length}</span>`;
   main.innerHTML = `<div class="ev">
     <section class="stage"><div class="imgwrap">${stage}</div>
-      <div class="strip" id="strip">${ps.map(p=>`<button data-p="${p}" class="${filled(mine[k][pkey(p)])?'done':''}" aria-current="${view.page===p}" title="${p}쪽 ${esc(LABELS[k][p-1])}"><img loading="lazy" src="t/${k}-${p}.jpg" alt=""><span>${p}</span></button>`).join('')}<button data-p="total" class="tot ${filled(mine[k].total)?'done':''}" aria-current="${isT}">총평</button></div></section>
+      ${stripH}</section>
     <section class="panel">
       <div class="ph"><b>${isT?'총평':view.page+'쪽'}</b><span>${isT?b.name:esc(LABELS[k][view.page-1])}</span></div>
       <div><label for="f">${isT?'다 읽고 든 감정':'첫 느낌'}<small>${isT?'한두 문장':'한 단어'}</small></label><input type="text" id="f" maxlength="${isT?200:30}" value="${esc(r.f)}"></div>
       <div><label>점수</label><div class="score" id="score">${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-pressed="${r.s===n}">${n}<small>${SC[n]}</small></button>`).join('')}</div></div>
       <div class="grow"><label for="prob">${isT?'기획자로서 평가':'문제'}</label><textarea id="prob">${esc(r.prob)}</textarea></div>
       <div class="grow"><label for="fix">${isT?'가장 먼저 고칠 것':'고칠 방향'}</label><textarea id="fix">${esc(r.fix)}</textarea></div>
-      <div class="navrow"><button id="prev" ${idx<=0?'disabled':''}>이전</button><span class="st" id="st">${r.at?'저장됨':'쓰면 바로 저장 · ←→ 키로 넘김'}</span><button class="pri" id="next" ${isT?'disabled':''}>다음</button></div>
+      <div class="navrow"><button id="prev">이전</button><span class="st" id="st">${r.at?'저장됨':'쓰면 바로 저장 · ←→ 키로 넘김'}</span><button class="pri" id="next" ${isT?'disabled':''}>다음</button></div>
     </section></div>`;
   const cur = $('#strip button[aria-current=true]'); if (cur) cur.scrollIntoView({block:'nearest',inline:'center'});
   if (!isT && ps[idx+1]) (new Image()).src = `p/${k}-${ps[idx+1]}.jpg`;
   const go = d => {const i=idx+d;if(i<0||i>=all.length)return;flush();view.page=all[i];render()};
   render.go = go;
   $('#prev').onclick=()=>go(-1); $('#next').onclick=()=>go(1);
-  $('#strip').onclick=e=>{const x=e.target.closest('button');if(!x)return;flush();view.page=x.dataset.p==='total'?'total':+x.dataset.p;render()};
+  $('#strip').onclick=e=>{const x=e.target.closest('button');if(!x)return;flush();view.page=pick(x.dataset.p);render()};
   const upd=(fld,val)=>{mine[k][key]={...(mine[k][key]||{}),[fld]:val};queue(k,view.page)};
   $('#f').oninput=e=>upd('f',e.target.value);
   $('#prob').oninput=e=>upd('prob',e.target.value);
