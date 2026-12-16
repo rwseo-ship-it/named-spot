@@ -487,6 +487,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 .medot{width:16px;height:16px;border-radius:50%;background:#4DA3FF;border:3px solid #fff;box-shadow:0 0 0 6px rgba(77,163,255,.25)}
 body.dopen .walkp{right:480px}
 @media (max-width:760px){.walkp{left:8px;right:8px;width:auto;top:auto;bottom:206px;max-height:55vh}}
+.lk{background:none;border:0;padding:0;color:#7fe0d2;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -570,7 +571,7 @@ body.dopen .walkp{right:480px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797443666';
+const VER='1797444189';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -604,7 +605,7 @@ const CH=[
  {t:'A',b:SEOUL,y:[2026,2026],h:'지금 켜진 곳과 실제로 뜰 확률',p:'2022년과 2026년을 비교해 신호가 켜진 격자 중 12곳을 데스크 조사로 감별했다. 진짜 흐름 2곳, 섞임 6곳, 잡음 4곳. 백테스트 정밀도가 20%라 이 중 2~3곳만 실제로 뜰 것으로 읽는다. 어느 곳인지는 현장에서 기획자가 가린다.',end:true}
 ];
 const S={mode:'3d',t:'A',yf:YMAX,play:false,speed:2,sel:null,th:{...TH0},story:-1,intro:true,target:YMAX,pane:'today',dtab:'story',shops:true};
-let D,IN,SC={},LOC={},SALES=null,LAND=null,FL=null,TOT,HIST,map,MAN;const cells=[],byId={};
+let SCP=Promise.resolve(),SCok=false,D,IN,SC={},LOC={},SALES=null,LAND=null,FL=null,TOT,HIST,map,MAN;const cells=[],byId={};
 
 // judgments (this browser only)
 let MY={};try{MY=JSON.parse(localStorage.getItem('dk-judg-v1')||'{}')}catch(e){MY={}}
@@ -673,6 +674,7 @@ function buildStyle(){
   {id:'water',type:'fill',source:'v','source-layer':'water',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#081114'}},
   {id:'river',type:'line',source:'v','source-layer':'water',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#081114','line-width':zi([[11,.6],[16,2.5]])}},
   {id:'bld',type:'fill',source:'v','source-layer':'buildings',minzoom:14,paint:{'fill-color':'#1A292C','fill-outline-color':'#22363A','fill-opacity':zi([[14,0],[15,1]],1)}},
+  {id:'bld3',type:'fill-extrusion',source:'v','source-layer':'buildings',minzoom:14.2,paint:{'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.2,0,15.2,['coalesce',['get','h'],9]],'fill-extrusion-base':0,'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','h'],9],0,'#22343A',15,'#2E4850',40,'#41656E',90,'#6C93A0',200,'#A9C7CF'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
   {id:'path',type:'line',source:'v','source-layer':'roads2',minzoom:15,filter:['in',kind,['literal',['path','ped']]],paint:{'line-color':'#3B5053','line-width':zi([[15,.6],[18,2]]),'line-dasharray':[2,1.5]}},
   {id:'minor-c',type:'line',source:'v','source-layer':'roads2',minzoom:13,filter:['in',kind,['literal',['minor','svc']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0E191B','line-width':zi([[13,1.2],[15,4],[18,18]])}},
   {id:'mid-c',type:'line',source:'v','source-layer':'roads',minzoom:11,filter:['==',kind,'mid'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0B1517','line-width':zi([[11,1.4],[14,5],[18,24]])}},
@@ -753,7 +755,7 @@ function fitB(b,dur=1400){map.fitBounds(b,{padding:pad(),duration:RM?0:dur,pitch
 function flyCell(c,z=15.6){const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z,pitch:S.mode==='3d'?58:0,bearing:S.mode==='3d'?-12:0,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],duration:RM?0:1600})}
 
 // ---------------------------------------------------------------- time
-function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();if(S.sel&&S.dtab==='num')renderDrawer()}
+function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();updateShift();if(S.sel&&S.dtab==='num')renderDrawer()}
 let lastY=null;
 function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.value=S.yf.toFixed(2);r.style.setProperty('--p',((S.yf-YMIN)/(YMAX-YMIN)*100)+'%');const n_=YMAX-YMIN+1,w_=100/n_,s_=Math.max(0,S.yf-4-YMIN);$('#winbox').style.left=`${s_*w_}%`;$('#winbox').style.width=`${(S.yf-YMIN-s_+1)*w_}%`;$('#win').textContent=`${Y-4}년과 비교`;
  if(Y!==lastY){lastY=Y;[...$('#hist').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('cur',YMIN+i===Y));
@@ -761,10 +763,33 @@ function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.v
 function setPlay(on){S.play=on;$('#pp').innerHTML=on?'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';$('#pp').setAttribute('aria-label',on?'멈춤':'재생')}
 function startPlay(from,to){if(from!=null)S.yf=from;S.target=to??YMAX;if(S.yf>=S.target)S.yf=YMIN;setPlay(true)}
 let last=performance.now(),lastPush=0;
+// ---- 흐름 이동 (spillover arcs)
+const SH={arcs:[],t:0,Y:0};
+function shiftArcs(Y){const i1=Y-Y0,i0=i1-6;if(i0<0)return[];const G=[],H=[];
+ for(const c of cells){if(!c.A)continue;const a=c.A.s[i0]||0,b=c.A.s[i1]||0;if(b-a>=6&&b>=10&&b>=a*1.6)G.push({c,a,b,d:b-a});if(a>=18)H.push({c,a,b})}
+ const out=[],per={};G.sort((x,y)=>y.d-x.d);
+ for(const g of G){let best=null,bs=0;for(const h of H){if(h.c===g.c)continue;const dist=hav([h.c.lon,h.c.lat],[g.c.lon,g.c.lat]);if(dist<700||dist>2600)continue;if(h.b/h.a>=g.b/Math.max(1,g.a))continue;const sc=h.a/Math.sqrt(dist);if(sc>bs){bs=sc;best=h}}
+  if(!best)continue;const k=best.c.id;if((per[k]||0)>=3)continue;per[k]=(per[k]||0)+1;out.push({o:best.c,d:g.c,w:g.d});if(out.length>=36)break}
+ return out}
+function bez(o,d){const mx=(o[0]+d[0])/2,my=(o[1]+d[1])/2,dx=d[0]-o[0],dy=d[1]-o[1],k=.28,cx=mx-dy*k,cy=my+dx*k,P=[];for(let i=0;i<=32;i++){const t=i/32,u=1-t;P.push([u*u*o[0]+2*u*t*cx+t*t*d[0],u*u*o[1]+2*u*t*cy+t*t*d[1]])}return P}
+function updateShift(force){if(!map||!map.getSource)return;const Y=Math.round(S.yf);if(!force&&(!LS.shift||Y===SH.Y))return;SH.Y=Y;
+ const A=shiftArcs(Y);SH.arcs=A.map(a=>({...a,P:bez([a.o.lon,a.o.lat],[a.d.lon,a.d.lat])}));const mw=Math.max(1,...A.map(a=>a.w));
+ const fc={type:'FeatureCollection',features:SH.arcs.map(a=>({type:'Feature',properties:{w:a.w/mw},geometry:{type:'LineString',coordinates:a.P}}))};
+ const lab={type:'FeatureCollection',features:SH.arcs.filter((a,i)=>i<8).map(a=>({type:'Feature',properties:{n:`${nameOf(a.d)} +${a.w}`},geometry:{type:'Point',coordinates:[a.d.lon,a.d.lat]}}))};
+ if(!map.getSource('sh')){map.addSource('sh',{type:'geojson',data:fc,lineMetrics:true});map.addSource('shd',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addSource('shl',{type:'geojson',data:lab});
+  const vis=LS.shift?'visible':'none',bf=map.getLayer('poi1')?'poi1':undefined;
+  map.addLayer({id:'sh-glow',type:'line',source:'sh',layout:{visibility:vis,'line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,['+',9,['*',16,['get','w']]],14,['+',14,['*',26,['get','w']]]],'line-blur':9,'line-opacity':.6,'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(90,40,140,0)',.5,'#B07CFF',1,'#FFE6A8']}},bf);
+  map.addLayer({id:'sh-line',type:'line',source:'sh',layout:{visibility:vis,'line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,['+',2,['*',3.5,['get','w']]],14,['+',3,['*',6,['get','w']]]],'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(176,124,255,0.05)',.6,'#C9A2FF',1,'#FFF3D1']}},bf);
+  map.addLayer({id:'sh-dot',type:'circle',source:'shd',layout:{visibility:vis},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,3,14,6],'circle-color':'#FFF3D1','circle-blur':.4,'circle-opacity':['get','o']}},bf);
+  map.addLayer({id:'sh-l',type:'symbol',source:'shl',minzoom:11,layout:{visibility:vis,'text-field':['get','n'],'text-size':12,'text-offset':[0,1.2],'text-font':['Noto Sans Regular']},paint:{'text-color':'#FFE6A8','text-halo-color':'#120a1c','text-halo-width':1.6}})}
+ else{map.getSource('sh').setData(fc);map.getSource('shl').setData(lab)}}
+function shiftTick(now){const F=[];for(let j=0;j<SH.arcs.length;j++){const P=SH.arcs[j].P;for(let k=0;k<3;k++){const t=((now/2600)+k/3+j*.137)%1,i=Math.min(P.length-2,Math.floor(t*(P.length-1))),f=t*(P.length-1)-i;F.push({type:'Feature',properties:{o:Math.sin(t*Math.PI)},geometry:{type:'Point',coordinates:[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]}})}}
+ const s=map.getSource('shd');s&&s.setData({type:'FeatureCollection',features:F})}
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  if(S.play){S.yf+=dt*S.speed*0.9;if(S.yf>=S.target){S.yf=S.target;setPlay(false);syncTime();updateCells(true);onPlayEnd()}else{syncTime();if(now-lastPush>90){lastPush=now;updateCells()}}}
  if(FA)flowTick(now);
  if(heatPlay)heatTick(now);
+ if(LS.shift&&SH.arcs.length&&now-SH.t>45){SH.t=now;shiftTick(now)}
  requestAnimationFrame(loop)}
 function onPlayEnd(){if(S.intro){S.intro=false;const c=byId['673_1498'];if(c){openCell(c);flyCell(c)}}}
 const stopIntro=()=>{S.intro=false};
@@ -848,7 +873,7 @@ function syncDtabs(){if(S.sel)try{history.replaceState(null,'','#c='+S.sel.id+(S
 document.querySelectorAll('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dtab))}
 const admOf=c=>FL&&FL.cell[c.id];
 function renderDrawer(){
- const c=S.sel;if(!c)return;const dk=DESK[c.id];const st=SC[c.id];
+ const c=S.sel;if(!c)return;if(!SCok&&S.dtab==='story'){$('#dTitle').textContent=nameOf(c);$('#dBody').innerHTML='<div class="sec"><p class="lede">동네 이야기를 불러오는 중…</p></div>';return}const dk=DESK[c.id];const st=SC[c.id];
  $('#dTitle').textContent=nameOf(c);
  const adm=admOf(c);$('#dSub').textContent=`${dk&&dk.a?dk.a+' · ':''}${c.dong||''} 중심 300m 권역${adm&&FL.dong[adm]?` · 행정동 ${FL.dong[adm][0].split(' ').pop()}`:''}`;
  const keep=$('#dBody').scrollTop;
@@ -916,6 +941,23 @@ function storyHTML(c,st){
  <div class="sec"><div class="sh"><h3>현장에서 볼 것</h3><span>답사 체크</span></div><ul class="checks">${checks(c,st).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
  <div class="sec p"><div class="sh"><h3>제안서에 옮길 문장</h3><span>출처 포함</span></div><div class="cite" id="cite">${esc(citeText(c))}</div><div class="seg2"><button class="btn" id="citeCopy">문장 복사</button></div><p class="mini" id="citeMsg" aria-live="polite"></p></div>`;
 }
+const ANC={};function analogs(c){if(c.id in ANC)return ANC[c.id];return ANC[c.id]=analogs0(c)}
+function analogs0(c){if(!c.A)return null;const Y=YMAX,L=8,i1=Y-Y0,v=[];for(let i=i1-L+1;i<=i1;i++)v.push(Math.log1p(c.A.s[i]||0));if(Math.exp(v[L-1])-1<4)return null;
+ const R=[];for(const o of cells){if(o===c||!o.A)continue;if(hav([o.lon,o.lat],[c.lon,c.lat])<900)continue;let best=1e9,be=0;
+  for(let e=2008;e<=Y-4;e++){const j=e-Y0;let d=0;for(let k=0;k<L;k++){const x=Math.log1p(o.A.s[j-L+1+k]||0)-v[k];d+=x*x;if(d>best)break}if(d<best){best=d;be=e}}
+  R.push({o,e:be,d:best})}
+ R.sort((a,b)=>a.d-b.d);const T=R.slice(0,20).map(r=>{const j=r.e-Y0,now=r.o.A.s[j]||0,fut=r.o.A.s[j+4]||0;return{...r,g:now?fut/now:0}});
+ const up=T.filter(t=>t.g>=1.5).length,med=[...T].map(t=>t.g).sort((a,b)=>a-b)[10];return{v,T,up,med}}
+function analogHTML(c){const A=analogs(c);if(!A)return '';const W=300,H=110,L=8,F=4,fv=(t,k)=>{const j=t.e-Y0;return Math.log1p(t.o.A.s[j+k]||0)-Math.log1p(t.o.A.s[j]||0)+A.v[L-1]},all=[...A.v,...A.T.flatMap(t=>[0,1,2,3,4].map(k=>fv(t,k)))],lo=Math.min(...all),hi=Math.max(...all),rg=Math.max(.3,hi-lo);
+ const X=i=>8+i*(W-16)/(L+F-1),Yp=v=>H-12-((v-lo)/rg)*(H-24);
+ const fan=A.T.map((t,n)=>{const j=t.e-Y0,P=[];for(let k=0;k<=F;k++)P.push(`${X(L-1+k).toFixed(1)},${Yp(Math.log1p(t.o.A.s[j+k]||0)-Math.log1p(t.o.A.s[j]||0)+A.v[L-1]).toFixed(1)}`);return `<polyline points="${P.join(' ')}" fill="none" stroke="${t.g>=1.5?'#FFB36B':'#6f8a90'}" stroke-opacity="${n<3?.95:.35}" stroke-width="${n<3?1.8:1}"/>`}).join('');
+ const me=`<polyline points="${A.v.map((v,i)=>`${X(i).toFixed(1)},${Yp(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#3FC3B4" stroke-width="2.6"/><circle cx="${X(L-1)}" cy="${Yp(A.v[L-1])}" r="4" fill="#3FC3B4"/>`;
+ const top=A.T.slice(0,3).map(t=>`<li><button class="lk" data-go="${t.o.id}">${esc(nameOf(t.o))}</button> ${t.e}년 · 4년 뒤 ${t.g?t.g.toFixed(1)+'배':'–'}</li>`).join('');
+ return `<div class="sec p"><div class="sh"><h3>닮은 궤적</h3><span>과거에서 찾은 비슷한 곡선 20개</span></div>
+ <p class="lede" style="font-size:14px">${esc(nameOf(c))}의 지난 8년 취향 가게 곡선과 가장 닮은 과거 동네 20곳 중 <b>${A.up}곳</b>이 그 뒤 4년 사이 1.5배 넘게 컸다. 가운데 값은 ${A.med?A.med.toFixed(1):'–'}배.</p>
+ <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin:6px 0" role="img" aria-label="닮은 궤적 그래프"><line x1="${X(L-1)}" x2="${X(L-1)}" y1="6" y2="${H-6}" stroke="#ffffff22" stroke-dasharray="3 3"/>${fan}${me}<text x="${X(0)}" y="${H-1}" fill="#8aa" font-size="9">${YMAX-7}</text><text x="${X(L-1)-10}" y="${H-1}" fill="#8aa" font-size="9">지금</text><text x="${X(L+F-1)-22}" y="${H-1}" fill="#8aa" font-size="9">4년 뒤</text></svg>
+ <ul class="mini" style="margin:4px 0 6px 16px;line-height:1.7">${top}</ul>
+ <p class="mini">주황 선은 4년 뒤 1.5배 넘게 큰 곳. 예언이 아니라 '이 모양이면 과거엔 이렇게 갔다'는 참고다. 법정동 단위 검증에서 쌍둥이 맞히기는 13곳 중 8곳이라, 현장 판정과 함께 본다.</p></div>`}
 function numHTML(c){
  const Y=Yi();const gA=sig(c,'A',Y),gB=sig(c,'B',Y);const i=Y-Y0;
  const fA=c.A?c.A.f[i]:0,fB=c.B?c.B.f[i]:0,sA=c.A?c.A.s[i]:0,sB=c.B?c.B.s[i]:0;
@@ -923,7 +965,7 @@ function numHTML(c){
  const m=(cls,lab,val,sub,on)=>`<div class="m ${cls}${on?' on':''}"><small>${lab}</small><b>${val}</b><em>${sub}</em></div>`;
  const mx=(g,t)=>g&&g.rel!=null?m(t.toLowerCase(),TN[t]+' 서울 몫 변화',fmtX(g.rel),`${g.a}→${g.b}곳 · ${g.on?'신호 켜짐':'기준 '+S.th.rel+'배'}`,g.on):m(t.toLowerCase(),TN[t]+' 서울 몫 변화','–','4년 전 점포가 없음',false);
  const nm=[...(c.names.A||[]).map(x=>[...x,'A']),...(c.names.B||[]).map(x=>[...x,'B'])].sort((a,b)=>b[1]-a[1]).slice(0,12);
- return `<div class="sec"><div class="sh"><h3>숫자로 본 4년</h3><span>${Y-4}년과 ${Y}년 인허가 비교</span></div>
+ return analogHTML(c)+`<div class="sec"><div class="sh"><h3>숫자로 본 4년</h3><span>${Y-4}년과 ${Y}년 인허가 비교</span></div>
  <div class="mgrid">${mx(gA,'A')}${mx(gB,'B')}${m('','취향 가게 중 프랜차이즈',frs==null?'–':Math.round(frs*100)+'%',`${Y}년 영업 중 · 상한 ${Math.round(S.th.fr*100)}%`,false)}${m('','폐업/개업',ch==null?'–':ch.toFixed(2),gA?`${Y-2}~${Y} 취향 F&B ${gA.cl}/${gA.op}곳`:'자료 없음',false)}</div>
  ${spark(c)}
  ${nm.length?`<span class="fl">2022년 이후 문 연 독립 점포</span><div class="names">${nm.map(x=>`<span><span class="dot ${x[2].toLowerCase()}" style="width:6px;height:6px;margin-right:5px"></span>${esc(x[0])}<i>${x[1]}</i></span>`).join('')}</div>`:''}
@@ -1049,7 +1091,7 @@ function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=el/H
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}})})}
 
 // ---------------------------------------------------------------- lenses (도시 읽기 렌즈)
-let LENS=null,HEAT=null;const LS={cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
+let LENS=null,HEAT=null;const LS={shift:true,cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
 const HYP=[
  ['취향 가게 신호','독립 양식·일식·카페가 4년 새 서울 몫 1.5배+'],
  ['창작자 작업실','디자인·갤러리·공방·인쇄·공연장 3곳+'],
@@ -1066,13 +1108,14 @@ let POP=null;function buildHeat(){return POP?Promise.resolve():getJSON('pop.json
 function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
  map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
  $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h})}
-function setLens(k,on){LS[k]=on;const L={land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
+function setLens(k,on){LS[k]=on;const L={shift:['sh-glow','sh-line','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
  if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on)updateHeat();else heatPlay=false}
  if(k==='heat'||k==='hyp'){const dim=LS.heat||LS.hyp;
   ['cell3d','cell2d','ring'].forEach(l=>map.setPaintProperty(l,l==='cell3d'?'fill-extrusion-opacity':l==='ring'?'line-opacity':'fill-opacity',dim?(LS.hyp&&!LS.heat?.08:.15):(l==='cell3d'?zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1):l==='ring'?zi([[10,.95],[16,.5]],1):zi([[10,.85],[14,.55],[16,.12]],1))))}
  if(k==='hyp'&&on)ensureLens().then(updateHyp);
+ if(k==='shift'&&on)updateShift(true);
  if(k==='land'){$('#landLeg').hidden=!on;if(on)ensureBiz().then(buildLand)}
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
 function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;const h=Math.floor(heatH);if(h!==updateHeat._h){updateHeat._h=h;updateHeat()}}
@@ -1081,6 +1124,7 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  el.innerHTML=`<div class="lh"><span class="lab">도시 읽기 렌즈</span><button id="lensX" aria-label="닫기">×</button></div>
  <p class="lp">기둥은 늘 켜져 있다. 렌즈를 겹쳐서 '왜 여기인가'를 본다.</p>
  ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
+ ${row('shift','흐름 이동','6년 사이 취향 가게가 어느 중심 상권에서 옆 동네로 번졌는지. 빛이 흐르는 방향이 다음 자리다(홍대에서 연남·망원으로)','background:linear-gradient(90deg,#3a1d5c,#B07CFF,#FFE6A8)')}
  ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
  <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
@@ -1254,7 +1298,7 @@ function walkDraw(){const W=WALK;const F=(c,t)=>({type:'Feature',properties:{t},
   map.addLayer({id:'walk-t',type:'symbol',source:'walkp',layout:{'text-field':['get','t'],'text-font':F.semi,'text-size':12,'text-allow-overlap':true},paint:{'text-color':'#0B1517'}})}
  map.getSource('walk').setData({type:'FeatureCollection',features:W.route?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:W.route.c}}]:[]});
  const P=[];if(W.a)P.push(F(W.a,'출'));if(W.b)P.push(F(W.b,'도'));W.stops.forEach((t,i)=>P.push(F(t.c,String(i+1))));map.getSource('walkp').setData({type:'FeatureCollection',features:P})}
-async function walkRoute(){const W=WALK;let c=null;$('#walkP .lp')&&($('#walkP .lp').textContent='길을 찾는 중…');
+async function walkRoute(){await SCP;const W=WALK;let c=null;$('#walkP .lp')&&($('#walkP .lp').textContent='길을 찾는 중…');
  try{const ac=new AbortController();setTimeout(()=>ac.abort(),7000);const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${W.a.join(',')};${W.b.join(',')}?overview=full&geometries=geojson`,{signal:ac.signal}).then(r=>r.json());c=r.routes&&r.routes[0]&&r.routes[0].geometry.coordinates}catch(e){}
  let straight=false;if(!c||c.length<2){straight=true;c=[];for(let i=0;i<=40;i++)c.push([W.a[0]+(W.b[0]-W.a[0])*i/40,W.a[1]+(W.b[1]-W.a[1])*i/40])}
  let len=0;const cum=[0];for(let i=1;i<c.length;i++){len+=hav(c[i-1],c[i]);cum.push(len)}
@@ -1307,9 +1351,10 @@ function setMode(m){S.mode=m;document.querySelectorAll('#mode button').forEach(x
 
 // ---------------------------------------------------------------- init
 async function init(){
- try{MAN=await getJSON('d/manifest.json');chunkSet=new Set(MAN.chunks);prog.total=(MAN.sizes['base.wasm']||0)+3.6e6;
+ try{MAN=await getJSON('d/manifest.json');chunkSet=new Set(MAN.chunks);prog.total=(MAN.sizes['base.wasm']||0)+2e6;
   packs.base=fetchBin('d/base.wasm',true).then(readPack);
-  [D,IN,SC,LOC]=await Promise.all([getJSON('grid.json',true),getJSON('insights.json',true),getJSON('story_cells.json',true),getJSON('local.json',true).catch(()=>({}))]);for(const k in SC){const v=SC[k];if(v&&v.st&&v.st[0]==='과열'&&(v.n||0)<15)v.st[0]='생활상권'}await packs.base}
+  [D,IN]=await Promise.all([getJSON('grid.json',true),getJSON('insights.json',true)]);
+  SCP=Promise.all([getJSON('story_cells.json').catch(()=>({})),getJSON('local.json').catch(()=>({}))]).then(([a,b])=>{for(const k in a){const v=a[k];if(v&&v.st&&v.st[0]==='과열'&&(v.n||0)<15)v.st[0]='생활상권'}SC=a;LOC=b;SCok=true;if(S.sel)renderDrawer()});await packs.base}
  catch(e){$('#loadTxt').textContent='데이터를 못 불러왔어. 새로고침해 줘.';return}
  TOT=D.tot;HIST=D.hist;const n=D.years.length;const fix=a=>a.map(x=>Array.isArray(x)?x:Array(n).fill(0));
  D.cells.forEach(r=>{const mk=a=>a&&Array.isArray(a[0])?(a=fix(a),{s:a[0],f:a[1],o:a[2],c:a[3]}):null;
@@ -1318,7 +1363,7 @@ async function init(){
   maxBounds:[[126.45,37.25],[127.5,37.88]],attributionControl:false,fadeDuration:150,
   localIdeographFontFamily:"'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"});
  map.on('load',()=>{
-  updateCells(true);updateShops();updatePins();buildHist();buildLens();showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
+  updateCells(true);updateShops();updatePins();buildHist();buildLens();try{map.setSky({'sky-color':'#0b1020','horizon-color':'#3a2a55','fog-color':'#0e1222','sky-horizon-blend':.6,'horizon-fog-blend':.7,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],9,1,14,.4]});map.setLight({anchor:'map',position:[1.4,200,40],color:'#ffe9cf',intensity:.45})}catch(e){}updateShift(true);showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);requestAnimationFrame(loop);ensureFlow();
   S.intro=false;setYear(YMAX);
   {const w=location.hash.match(/w=([\d.]+),([\d.]+),([\d.]+),([\d.]+)/);if(w){if($('#onb'))$('#onb').hidden=true;WALK.a=[+w[1],+w[2]];WALK.b=[+w[3],+w[4]];ensureLens().then(()=>{walkOpen();walkRoute()})}}
