@@ -389,6 +389,29 @@ body.dopen .fbar{left:calc(50% - 200px)}
 .ov.page{flex-direction:column;align-items:stretch;justify-content:center;gap:10px}.ov.page i{height:16px;border-radius:5px;background:#1C2D31}.ov.page i.s{height:70px;background:linear-gradient(135deg,#3A2017,#FF6A3C)}
 .helpb{margin-left:auto;height:28px;padding:0 10px;border-radius:8px;font:600 12px/1 var(--font);color:var(--ink2);white-space:nowrap;flex:none;box-shadow:0 0 0 1px var(--line)}
 @media (max-width:760px){.onbc{grid-template-columns:1fr}.ov{min-height:120px}.ov.hero b{font-size:34px}.ob p{min-height:0}}
+.heatc[hidden]{display:none}
+.dact{display:flex;align-items:center;gap:6px;flex:none}
+.lnk{height:28px;padding:0 10px;border-radius:8px;font:600 12px/1 var(--font);color:var(--ink2);box-shadow:0 0 0 1px var(--line);white-space:nowrap}
+.lnk:hover{color:var(--ink)}
+#cand h4{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cdh{display:grid;grid-template-columns:minmax(0,1fr) 44px 52px 74px;gap:8px;padding:6px 10px 4px;font-size:11px;color:var(--ink3)}
+.cdh.sub{grid-template-columns:1fr;margin-top:6px}
+.cdl{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) 44px 52px 74px;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--raised);box-shadow:0 0 0 1px var(--hair);text-align:left}
+.cd:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+.cd b{font-size:14px;min-width:0}.cd b small{display:block;font-weight:400;font-size:11px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd .hn{font:700 18px/1 var(--cond);color:var(--ink2)}.cd .hn small{font-size:11px;color:var(--ink3)}.cd .hn.n5,.cd .hn.n4{color:var(--accent)}
+.cd .cx{font:600 13px/1 var(--cond);color:var(--ink2)}
+.cd .cv .chip{font-style:normal}.chip.ghost{background:transparent;box-shadow:0 0 0 1px var(--line);color:var(--ink3)}
+.checks li::before{width:6px;height:6px;border:0;border-radius:50%;background:var(--ink3);margin:7px 0 0 4px}
+.fcard,.fcard:after{background:rgba(10,19,21,.98)}
+@media (max-width:760px){
+ body.filming #rail{display:none}
+ .fbar b{white-space:nowrap}.fbar button{white-space:nowrap}
+ .mkb{display:flex;flex-direction:column;overflow:auto}.mkr2{order:-1;flex:none;overflow:visible;padding:14px}.mkl{flex:none}.mkls{overflow:visible}
+ .mkh{padding:14px 14px 10px;gap:10px}.mkh p{font-size:12px}.mkh>button{flex:none;padding:0 10px}
+}
+.cdm{margin:2px 0 6px}.cdm summary{cursor:pointer;padding:8px 10px;border-radius:9px;font-size:12.5px;color:var(--ink2);list-style:none}.cdm summary::-webkit-details-marker{display:none}.cdm summary:before{content:'+ ';color:var(--accent)}.cdm[open] summary:before{content:'– '}.cdm summary:hover{background:var(--raised)}
 </style>
 </head>
 <body>
@@ -440,7 +463,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 </div>
 
 <aside class="drawer" id="drawer" hidden aria-label="동네 페이지">
-  <div class="dh"><div><span class="lab" id="dKick">동네 페이지</span><h2 id="dTitle"></h2><p id="dSub"></p></div><button class="x" id="dClose" aria-label="닫기">×</button></div>
+  <div class="dh"><div><span class="lab" id="dKick">동네 페이지</span><h2 id="dTitle"></h2><p id="dSub"></p></div><span class="dact"><button class="lnk" id="dShare" aria-label="이 동네 링크 복사">링크 복사</button><button class="x" id="dClose" aria-label="닫기">×</button></span></div>
   <div class="seg dtabs" id="dtabs" role="tablist" aria-label="동네 페이지 보기">
     <button data-d="story" aria-pressed="true">이야기</button><button data-d="flow" aria-pressed="false">유동</button><button data-d="biz" aria-pressed="false">상권</button><button data-d="num" aria-pressed="false">숫자</button><button data-d="judge" aria-pressed="false">판정</button>
   </div>
@@ -471,7 +494,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797415358';
+const VER='1797441260';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -480,16 +503,16 @@ const VERD=[['real','진짜 흐름'],['mixed','섞임'],['noise','잡음']];
 const TH0={rel:1.5,fr:.25,churn:.9,min:10,min0:4};
 const TODAY=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 데스크 판정: 2026-12-16 제미나이 조사(가게명 미검증), 현장 미확인
+// 데스크 판정: 2026-12-16 웹 자료 데스크 조사(가게명 미검증), 현장 미확인
 const DESK={
-'673_1498':{n:'금호동4가',v:'real',z:['B','D'],p:1,m:''},
+'673_1498':{n:'금호동3가',a:'금남시장 일대',v:'real',z:['B','D'],p:1,m:''},
 '665_1504':{n:'인현동2가',v:'mixed',z:['B','D'],p:2,m:''},
 '650_1494':{n:'도화동',v:'mixed',z:['F'],p:3,m:''},
 '659_1498':{n:'후암동',v:'real',z:['D'],m:''},
 '689_1526':{n:'공릉동',v:'mixed',z:['A'],m:''},
 '657_1500':{n:'동자동',v:'mixed',z:['C','D','F'],m:''},
 '633_1489':{n:'양평동1가',v:'mixed',z:['B','F'],m:''},
-'678_1509':{n:'제기동',v:'mixed',z:['A','D'],m:''},
+'678_1509':{n:'용두동',a:'경동시장 일대',v:'mixed',z:['A','D'],m:''},
 '692_1516':{n:'상봉동',v:'noise',z:['B','C','D'],m:''},
 '690_1502':{n:'중곡동',v:'noise',z:['D'],m:''},
 '674_1533':{n:'수유동',v:'noise',z:['A','D'],m:''},
@@ -510,7 +533,7 @@ let D,IN,SC={},LOC={},SALES=null,LAND=null,FL=null,TOT,HIST,map,MAN;const cells=
 // judgments (this browser only)
 let MY={};try{MY=JSON.parse(localStorage.getItem('dk-judg-v1')||'{}')}catch(e){MY={}}
 const saveMY=()=>{try{localStorage.setItem('dk-judg-v1',JSON.stringify(MY));return true}catch(e){return false}};
-const judg=id=>MY[id]?{...MY[id],src:'me'}:DESK[id]?{v:DESK[id].v,z:DESK[id].z,m:DESK[id].m,a:'제미나이 데스크 조사',d:'2026-12-16',src:'desk'}:null;
+const judg=id=>MY[id]?{...MY[id],src:'me'}:DESK[id]?{v:DESK[id].v,z:DESK[id].z,m:DESK[id].m,a:'데스크 조사(웹 자료, 현장 미확인)',d:'2026-12-16',src:'desk'}:null;
 
 function sig(c,t,Y){
  const d=c[t];if(!d)return null;const i=Y-Y0;const a=d.s[i-4],b=d.s[i];
@@ -591,7 +614,7 @@ function buildStyle(){
   {id:'ring',type:'line',source:'cells2d',filter:['==',['get','on'],1],paint:{'line-color':ACC,'line-width':zi([[10,1.2],[15,2.6]],1),'line-opacity':zi([[10,.95],[16,.5]],1)}},
   {id:'shops',type:'circle',source:'v','source-layer':'shops',minzoom:14,paint:{'circle-radius':zi([[14,1.6],[16,3.6],[18,6]],1.4),'circle-color':['case',['==',['get','f'],1],'#D5E0DE',['==',['get','t'],'B'],COL.B,COL.A],'circle-stroke-color':['case',['==',['get','f'],1],'#6E8285','#0B1517'],'circle-stroke-width':zi([[14,.4],[17,1.4]],1),'circle-opacity':zi([[14,0],[14.6,1]],1),'circle-stroke-opacity':zi([[14,0],[14.6,1]],1)}},
   {id:'old',type:'circle',source:'v','source-layer':'shops',minzoom:13,layout:{visibility:'none'},filter:['all',['<=',['get','o'],2005],['==',['get','x'],0],['!=',['get','f'],1]],paint:{'circle-radius':zi([[13,2.4],[16,5.5]],1.4),'circle-color':'#E7B349','circle-stroke-color':'#0B1517','circle-stroke-width':1}},
-  {id:'cr',type:'circle',source:'cr',minzoom:11,layout:{visibility:'none'},paint:{'circle-radius':zi([[11,2],[14,4],[17,7]],1.4),'circle-color':'#BB93E6','circle-stroke-color':'#0B1517','circle-stroke-width':1}},
+  {id:'cr',type:'circle',source:'cr',minzoom:11,layout:{visibility:'none'},paint:{'circle-radius':zi([[11,2],[14,4],[17,7]],1.4),'circle-color':'#F28DB2','circle-stroke-color':'#0B1517','circle-stroke-width':1}},
   {id:'poi1',type:'circle',source:'v','source-layer':'pois1',minzoom:12,paint:{'circle-radius':zi([[12,2.6],[16,5]],1),'circle-color':pcExpr,'circle-stroke-color':'#0B1517','circle-stroke-width':1}},
   {id:'poi',type:'circle',source:'v','source-layer':'pois',minzoom:14,paint:{'circle-radius':['interpolate',['linear'],['zoom'],12,['case',['==',['get','r'],1],2.6,1],14,['case',['==',['get','r'],1],3.4,1.6],17,['case',['==',['get','r'],1],5.5,4]],'circle-color':pcExpr,'circle-stroke-color':'#0B1517','circle-stroke-width':1}},
   {id:'cell3d',type:'fill-extrusion',source:'cells3d',paint:{'fill-extrusion-color':['case',['==',['get','t'],'B'],colExpr('B'),colExpr('A')],'fill-extrusion-height':['interpolate',['linear'],['zoom'],10,['*',['get','v'],30],14,['*',['get','v'],9],16,['*',['get','v'],3]],'fill-extrusion-opacity':zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1),'fill-extrusion-vertical-gradient':true}},
@@ -669,7 +692,7 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
  requestAnimationFrame(loop)}
 function onPlayEnd(){if(S.intro){S.intro=false;const c=byId['673_1498'];if(c){openCell(c);flyCell(c)}}}
 const stopIntro=()=>{S.intro=false};
-function buildHist(){const h=$('#hist');const mA=Math.max(...HIST.A.slice(4)),mB=Math.max(...HIST.B.slice(4));
+function buildHist(){const h=$('#hist');const mA=Math.max(...HIST.A.slice(4),...HIST.B.slice(4)),mB=mA;
  let html='';for(let y=YMIN;y<=YMAX;y++){const i=y-Y0;html+=`<button data-y="${y}" aria-label="${y}년, 취향 가게 ${HIST.A[i]}곳, 야간 주점 ${HIST.B[i]}곳 개업"><i class="a" style="height:${HIST.A[i]/mA*100}%"></i><i class="b" style="height:${HIST.B[i]/mB*100}%"></i></button>`}
  h.insertAdjacentHTML('beforeend',html);
  let drag=false,raf=0,want=null;const at=e=>{const r=h.getBoundingClientRect();return YMIN-.5+(e.clientX-r.left)/r.width*(YMAX-YMIN+1)};
@@ -704,13 +727,27 @@ function todayGroups(){
 function pulseTxt(){const p=IN.pulse.A,d=p.d30ly?Math.round((p.d30/p.d30ly-1)*100):0;
  return `최근 30일 새로 문 연 독립 취향 가게 <b>${p.d30}곳</b>, 작년 이맘때보다 ${Math.abs(d)}% ${d>=0?'많다':'적다'}. 문 닫은 곳은 ${p.c30}곳(작년 ${p.c30ly}곳). 야간 주점은 ${IN.pulse.B.d30}곳 개업, ${IN.pulse.B.c30}곳 폐업.`}
 function buildToday(){
- const g=todayGroups();
+ const g=todayGroups();const CUE=nameOf(byId['673_1498']);
  $('#p-today').innerHTML=`<div class="th"><span class="lab">${fd(IN.asof)} 인허가 기준</span></div><p class="pulse">${pulseTxt()}</p>
- <button class="flowcue" id="cue"><i><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></i><div><b>금호동4가로 사람들은 어디서 오나</b><span>답사 1순위 동네의 하루 유동 흐름을 지도에서 재생</span></div></button>
+ <button class="flowcue" id="cue"><i><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#fff"/></svg></i><div><b>${CUE}${jo(CUE,'으로','로')} 사람들은 어디서 오나</b><span>답사 1순위(금남시장 일대)의 하루 유동 흐름을 지도에서 재생</span></div></button>
+ <div id="cand">${candHTML()}</div>
  ${g.map(([h,its])=>`<h4>${h}</h4>${its}`).join('')}`;
- $('#p-today').querySelectorAll('.it').forEach(b=>b.onclick=()=>goItem(b));
+ $('#p-today').querySelectorAll('.it').forEach(b=>b.onclick=()=>goItem(b));bindCand();if(!LENS)ensureLens().then(()=>{const el=$('#cand');if(el){el.innerHTML=candHTML();bindCand()}});
  $('#cue').onclick=()=>{stopIntro();const c=byId['673_1498'];openCell(c,'flow');flowPlayWhenReady=true};
 }
+function candRows(){if(!LENS)return null;const R=[];for(const c of cells){const h=hypOf(c);if(!h)continue;const n=h.filter(Boolean).length;const d=DESK[c.id];if(n<4&&!d)continue;const g=sig(c,'A',YMAX);R.push({c,n,h,rel:g&&g.rel,b:g?g.b:0,d})}
+ return R.sort((a,b)=>(b.n-a.n)||((b.rel||0)-(a.rel||0)))}
+function candHTML(){const R=candRows();if(!R)return '<h4>제2의 성수·홍대 후보</h4><p class="mini">후보를 세는 중</p>';
+ const V={real:['진짜 흐름','good'],mixed:['섞임','warn'],noise:['잡음','']};
+ const top=R.filter(r=>r.n>=4),desk=R.filter(r=>r.n<4);
+ const row=r=>`<button class="cd" data-id="${esc(r.c.id)}"><b>${esc(nameOf(r.c))}<small>${esc((r.c.dong||'').split(' ')[0])} · 독립 가게 ${r.b}곳</small></b><span class="hn n${r.n}">${r.n}<small>/5</small></span><span class="cx">${r.rel?r.rel.toFixed(1)+'배':'–'}</span><span class="cv">${r.d?`<i class="chip ${V[r.d.v][1]}">${V[r.d.v][0]}</i>`:'<i class="chip ghost">미판정</i>'}</span></button>`;
+ return `<h4>제2의 성수·홍대 후보 ${top.length}곳 <button class="lnk" id="candCopy">표 복사</button></h4>
+ <p class="mini">가설 다섯 개 중 네 개 이상 맞는 곳, 그리고 데스크에서 따로 본 곳. 숫자와 데스크 판정이 엇갈리면 그곳부터 걸어 본다.</p>
+ <div class="cdh"><span>동네</span><span>가설</span><span>서울 몫</span><span>판정</span></div>
+ <div class="cdl">${top.slice(0,6).map(row).join('')}</div>${top.length>6?`<details class="cdm"><summary>후보 ${top.length-6}곳 더 보기</summary><div class="cdl">${top.slice(6).map(row).join('')}</div></details>`:''}${desk.length?`<details class="cdm"><summary>데스크가 따로 본 곳 ${desk.length}곳 (가설 3개 이하)</summary><div class="cdl">${desk.map(row).join('')}</div></details>`:''}<p class="mini" id="candMsg"></p>`}
+function bindCand(){const el=$('#cand');if(!el)return;el.querySelectorAll('.cd').forEach(b=>b.onclick=()=>{stopIntro();const c=byId[b.dataset.id];setYear(YMAX);openCell(c,'story');flyCell(c)});
+ const cp=$('#candCopy');if(cp)cp.onclick=async()=>{const R=candRows()||[];const rows=[['동네','구','가설(5개 중)','4년 새 서울 몫','지금 독립 가게','데스크 판정']].concat(R.map(r=>[nameOf(r.c),(r.c.dong||'').split(' ')[0],r.n,r.rel?r.rel.toFixed(2):'',r.b,r.d?{real:'진짜 흐름',mixed:'섞임',noise:'잡음'}[r.d.v]:'']));
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#candMsg').textContent='복사됐다. 시트에 바로 붙여 넣으면 된다.'}catch(e){$('#candMsg').textContent='이 브라우저에선 복사가 막혀 있다.'}}}
 function buildRec(){
  const ids=[...new Set([...Object.keys(DESK),...Object.keys(MY)])].filter(id=>byId[id]);
  ids.sort((a,b)=>((DESK[a]&&DESK[a].p)||9)-((DESK[b]&&DESK[b].p)||9));
@@ -720,7 +757,7 @@ function buildRec(){
  <div class="seg2"><button class="btn ghost" id="recCopy">표로 복사</button></div><p class="mini" id="recMsg">판정은 이 브라우저에만 저장된다. 표로 복사해 시트에 붙여 팀과 나누면 된다.</p>`;
  $('#p-rec').querySelectorAll('.rec').forEach(b=>b.onclick=()=>{const c=byId[b.dataset.id];openCell(c,'judge');flyCell(c)});
  $('#recCopy').onclick=async()=>{const rows=[['격자','동네','판정','잡음 유형','메모','작성자','확인일']].concat(ids.map(id=>{const j=judg(id);return [id,nameOf(byId[id]),VERD.find(v=>v[0]===j.v)[1],j.z.join(','),(j.m||'').replace(/\n/g,' / '),j.a,j.d]}));
-  try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#recMsg').textContent='복사했어. 시트에 붙여 넣으면 돼.'}catch(e){$('#recMsg').textContent='이 화면에선 복사가 막혀 있어.'}};
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#recMsg').textContent='복사됐다. 시트에 바로 붙여 넣으면 된다.'}catch(e){$('#recMsg').textContent='이 브라우저에선 복사가 막혀 있다.'}};
 }
 function setPane(p){S.pane=p;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
  ['today','story','rec'].forEach(k=>$('#p-'+k).hidden=k!==p);
@@ -728,15 +765,15 @@ function setPane(p){S.pane=p;document.querySelectorAll('#nav button').forEach(b=
  if(p==='rec')buildRec();$('#rscroll').scrollTop=0}
 
 // ---------------------------------------------------------------- 동네 페이지
-function openCell(c,tab){S.sel=c;if(tab)S.dtab=tab;$('#drawer').hidden=false;document.body.classList.add('dopen');syncDtabs();renderDrawer();updateSel();
+function openCell(c,tab){S.sel=c;if(tab)S.dtab=tab;try{history.replaceState(null,'','#c='+c.id)}catch(e){}$('#drawer').hidden=false;document.body.classList.add('dopen');syncDtabs();renderDrawer();updateSel();
  if(innerWidth<=760)$('#rail').style.display='none'}
-function closeDrawer(){S.sel=null;if(map&&map.getSource('lb'))map.getSource('lb').setData({type:'FeatureCollection',features:[]});$('#drawer').hidden=true;document.body.classList.remove('dopen');updateSel();stopFlow();$('#rail').style.display=''}
+function closeDrawer(){S.sel=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(map&&map.getSource('lb'))map.getSource('lb').setData({type:'FeatureCollection',features:[]});$('#drawer').hidden=true;document.body.classList.remove('dopen');updateSel();stopFlow();$('#rail').style.display=''}
 function syncDtabs(){document.querySelectorAll('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dtab))}
 const admOf=c=>FL&&FL.cell[c.id];
 function renderDrawer(){
  const c=S.sel;if(!c)return;const dk=DESK[c.id];const st=SC[c.id];
  $('#dTitle').textContent=nameOf(c);
- const adm=admOf(c);$('#dSub').textContent=`${c.dong||''} 중심 300m 권역${adm&&FL.dong[adm]?` · 행정동 ${FL.dong[adm][0].split(' ').pop()}`:''}`;
+ const adm=admOf(c);$('#dSub').textContent=`${dk&&dk.a?dk.a+' · ':''}${c.dong||''} 중심 300m 권역${adm&&FL.dong[adm]?` · 행정동 ${FL.dong[adm][0].split(' ').pop()}`:''}`;
  const keep=$('#dBody').scrollTop;
  $('#dBody').innerHTML=S.dtab==='story'?storyHTML(c,st):S.dtab==='flow'?flowHTML(c):S.dtab==='biz'?bizHTML(c):S.dtab==='num'?numHTML(c):judgeHTML(c);
  $('#dBody').scrollTop=keep;bindDrawer(c);
@@ -771,7 +808,7 @@ function checks(c,st){
 function citeText(c){
  const Y=YMAX,g=sig(c,'A',Y),st=SC[c.id];const adm=admOf(c),f=adm&&FL&&FL.d[adm];
  let t=`${nameOf(c)}(${c.dong||''} 일대 300m 권역)은 ${Y-4}~${Y}년 독립 취향 음식점·카페가 ${g?g.a:0}곳에서 ${g?g.b:0}곳으로 바뀌어 서울 전체 대비 비중이 ${g&&g.rel?g.rel.toFixed(2)+'배':'–'}가 되었다. 같은 해 프랜차이즈 비중은 ${g?Math.round(g.fr*100):0}%다(서울시 일반·휴게음식점 인허가, ${fd(IN.asof)} 기준).`;
- if(f){const top=f.o[0],tw=f.tw;t+=` 귀가를 뺀 평일 유입은 하루 약 ${Math.round(tw/100)*100}건이며, 동 밖에서 오는 사람 중 1위는 ${FL.dong[top[0]]?FL.dong[top[0]][0].split(' ').slice(-2).join(' '):''}(${Math.round(top[1]/f.ext*100)}%)다(서울 생활이동, ${FL.asof} 평일 표본).`}
+ if(f){const top=f.o[0],tw=f.tw;t+=` 귀가를 뺀 평일 유입은 하루 약 ${(Math.round(tw/100)*100).toLocaleString()}건이며, 동 밖에서 오는 사람 중 1위는 ${FL.dong[top[0]]?FL.dong[top[0]][0].split(' ').slice(-2).join(' '):''}(${Math.round(top[1]/f.ext*100)}%)다(서울 생활이동, ${FL.asof} 평일 표본).`}
  return t+' 해석은 현장 확인 전 초안이다.'}
 function lbHTML(c){const L=LOC[c.id];if(!L||!L.length)return '';
  return `<div class="sec"><div class="sh"><h3>이 구역을 끌고 가는 가게</h3><span>후보 · 현장 확인</span></div><div class="lbl">${L.map((r,i)=>{const [n,o,br,fi,ov,u]=r;const ch=[];
@@ -789,7 +826,7 @@ function storyHTML(c,st){
  <div class="sec"><div class="sh"><h3>시기별 흐름</h3><span>새로 연 독립 가게</span></div>
  ${st.e.map(([a,b,na,nb,top,ex])=>`<div class="era"><div class="y">${a}<small>~${String(b).slice(2)}</small></div><div><div class="bar"><i style="width:${na/mx*70}%"></i>${nb?`<i class="b" style="width:${nb/mx*70}%"></i>`:''}${na+nb}곳</div></div>${top.length?`<p>${top.map(esc).join('·')} 중심${ex.length?` · <b>${ex.map(x=>esc(x[0])).join(', ')}</b>`:''}</p>`:'<p>기록 없음</p>'}</div>`).join('')}
  <p class="mini">굵은 이름은 그 시기에 문을 열어 지금도 영업 중이거나(폐업 표시 없음) 그 시기를 대표하는 가게. 상호는 인허가 그대로.</p></div>
- ${st.old.length?`<div class="sec"><div class="sh"><h3>오래 버틴 가게</h3><span>2015년 이전 개업, 지금 영업</span></div><div class="kv">${st.old.map(o=>`<div><span>${esc(o[0])}</span><i>${o[1]}~ · ${esc(o[2])}</i></div>`).join('')}</div></div>`:''}
+ ${st.old.length?`<div class="sec"><div class="sh"><h3>10년 넘게 버틴 가게</h3><span>2015년까지 개업, 지금 영업</span></div><div class="kv">${st.old.map(o=>`<div><span>${esc(o[0])}</span><i>${o[1]}~ · ${esc(o[2])}</i></div>`).join('')}</div></div>`:''}
  ${st.br.length||st.lost.length?`<div class="sec" style="--c:var(--ink3)"><div class="sh"><h3>들어온 것과 나간 것</h3><span>최근</span></div><div class="kv">${st.br.map(b=>`<div><span>프랜차이즈 ${esc(b[0])}</span><i>${b[1]} 입점</i></div>`).join('')}${st.lost.map(o=>`<div><span>${esc(o[0])}</span><i>${o[1]}~${o[2]} 폐업</i></div>`).join('')}</div></div>`:''}
  ${st.nb.length?`<div class="sec"><div class="sh"><h3>이웃 권역</h3><span>1.2km 안, 4년 전과 지금</span></div><div class="nbl">${st.nb.map(([id,d,a,b])=>{const n=byId[id];return n?`<button data-go="${esc(id)}"><span>${esc(nameOf(n))} <i>${d}km</i></span><i class="${b>a?'up':b<a?'dn':''}">${a}→${b}곳</i></button>`:''}).join('')}</div><p class="mini">옆 권역이 먼저 오르고 여기가 뒤따르면 흐름이 넘어오는 중일 수 있다. 현장에서 길이 이어지는지 확인.</p></div>`:''}
  ${dk&&dk.m?`<div class="sec p"><div class="sh"><h3>데스크 조사 메모</h3><span>현장 미확인</span></div><p class="lede" style="font-size:13.5px;white-space:pre-line">${esc(dk.m)}</p></div>`:''}
@@ -801,9 +838,9 @@ function numHTML(c){
  const fA=c.A?c.A.f[i]:0,fB=c.B?c.B.f[i]:0,sA=c.A?c.A.s[i]:0,sB=c.B?c.B.s[i]:0;
  const frs=(fA+fB+sA+sB)?(fA+fB)/(fA+fB+sA+sB):null;const ch=gA&&gA.op?gA.cl/gA.op:null;
  const m=(cls,lab,val,sub,on)=>`<div class="m ${cls}${on?' on':''}"><small>${lab}</small><b>${val}</b><em>${sub}</em></div>`;
- const mx=(g,t)=>g&&g.rel!=null?m(t.toLowerCase(),TN[t]+' 배수',fmtX(g.rel),`${g.a}→${g.b}곳 · ${g.on?'신호 켜짐':'기준 '+S.th.rel+'배'}`,g.on):m(t.toLowerCase(),TN[t]+' 배수','–','4년 전 점포가 없음',false);
+ const mx=(g,t)=>g&&g.rel!=null?m(t.toLowerCase(),TN[t]+' 서울 몫 변화',fmtX(g.rel),`${g.a}→${g.b}곳 · ${g.on?'신호 켜짐':'기준 '+S.th.rel+'배'}`,g.on):m(t.toLowerCase(),TN[t]+' 서울 몫 변화','–','4년 전 점포가 없음',false);
  const nm=[...(c.names.A||[]).map(x=>[...x,'A']),...(c.names.B||[]).map(x=>[...x,'B'])].sort((a,b)=>b[1]-a[1]).slice(0,12);
- return `<div class="sec"><div class="sh"><h3>기계의 눈</h3><span>${Y-4}년과 ${Y}년 인허가 비교</span></div>
+ return `<div class="sec"><div class="sh"><h3>숫자로 본 4년</h3><span>${Y-4}년과 ${Y}년 인허가 비교</span></div>
  <div class="mgrid">${mx(gA,'A')}${mx(gB,'B')}${m('','프랜차이즈 비중',frs==null?'–':Math.round(frs*100)+'%',`${Y}년 영업 중 · 상한 ${Math.round(S.th.fr*100)}%`,false)}${m('','폐업/개업',ch==null?'–':ch.toFixed(2),gA?`${Y-2}~${Y} 취향 F&B ${gA.cl}/${gA.op}곳`:'자료 없음',false)}</div>
  ${spark(c)}
  ${nm.length?`<span class="fl">2022년 이후 문 연 독립 점포</span><div class="names">${nm.map(x=>`<span><span class="dot ${x[2].toLowerCase()}" style="width:6px;height:6px;margin-right:5px"></span>${esc(x[0])}<i>${x[1]}</i></span>`).join('')}</div>`:''}
@@ -815,7 +852,7 @@ function spark(c){
  const X=y=>(y-YMIN)/(YMAX-YMIN)*w,Yv=v=>h-4-v/mx*(h-12);
  const line=t=>c[t]?`<path d="${ys.map((y,i)=>(i?'L':'M')+X(y).toFixed(1)+' '+Yv(c[t].s[y-Y0]).toFixed(1)).join('')}" fill="none" stroke="${COL[t]}" stroke-width="2" vector-effect="non-scaling-stroke" opacity="${tracks().includes(t)?1:.3}"/>`:'';
  const Y=Yi();
- return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="영업 중 독립 점포 수 추이"><rect x="${X(Math.max(YMIN,Y-4))}" y="0" width="${X(Y)-X(Math.max(YMIN,Y-4))}" height="${h}" fill="#16262A"/>${line('A')}${line('B')}<line x1="${X(Y)}" x2="${X(Y)}" y1="0" y2="${h}" stroke="#E6EEEC" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="sx"><span>2006</span><span>영업 중 독립 점포 · 최고 ${mx}곳</span><span>2026</span></div>`}
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="영업 중 독립 점포 수 추이"><rect x="${X(Math.max(YMIN,Y-4))}" y="0" width="${X(Y)-X(Math.max(YMIN,Y-4))}" height="${h}" fill="#16262A"/>${line('A')}${line('B')}<line x1="${X(Y)}" x2="${X(Y)}" y1="0" y2="${h}" stroke="#E6EEEC" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="sx"><span>${YMIN}</span><span>영업 중 독립 점포 · 최고 ${mx}곳</span><span>2026</span></div>`}
 function judgeHTML(c){
  const dk=DESK[c.id];const j=judg(c.id)||{v:null,z:[],m:'',a:'',d:TODAY,src:'new'};const age=j.d?(new Date(TODAY)-new Date(j.d))/864e5:0;
  return `<div class="sec p"><div class="sh"><h3>기획자의 눈</h3><span>판정은 사람이 한다</span></div>
@@ -831,10 +868,10 @@ function bindDrawer(c){
  const B=$('#dBody');
  B.querySelectorAll('.lbn').forEach(b=>b.onclick=()=>showLB(c,+b.dataset.i));
  B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const n=byId[b.dataset.go];if(n){openCell(n);flyCell(n)}});
- const cc=$('#citeCopy');if(cc)cc.onclick=async()=>{try{await navigator.clipboard.writeText($('#cite').textContent);$('#citeMsg').textContent='복사했어.'}catch(e){$('#citeMsg').textContent='복사가 막혀 있어. 문장을 길게 눌러 직접 복사해 줘.'}};
+ const cc=$('#citeCopy');if(cc)cc.onclick=async()=>{try{await navigator.clipboard.writeText($('#cite').textContent);$('#citeMsg').textContent='복사됐다.'}catch(e){$('#citeMsg').textContent='복사가 막혀 있어. 문장을 길게 눌러 직접 복사해 줘.'}};
  if(S.dtab==='judge'){let cur=(judg(c.id)||{}).v;
   B.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;B.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#jsave').onclick=()=>{if(!cur){$('#jmsg').textContent='판정 칩을 먼저 골라줘';return}
+  $('#jsave').onclick=()=>{if(!cur){$('#jmsg').textContent='판정 칩을 먼저 고른다';return}
    MY[c.id]={v:cur,z:[...B.querySelectorAll('.noise input:checked')].map(x=>x.value),m:$('#jm').value.trim(),a:$('#ja').value.trim()||'이름 없음',d:$('#jd').value||TODAY};
    const ok=saveMY();renderDrawer();$('#jmsg').textContent=ok?'저장했어. 지도 핀과 판정 기록에 반영됨':'이 브라우저는 저장을 막고 있어';updatePins();if(S.pane==='rec')buildRec()};
   const r=$('#jreset');if(r)r.onclick=()=>{delete MY[c.id];saveMY();renderDrawer();updatePins();if(S.pane==='rec')buildRec()}}
@@ -950,8 +987,9 @@ function updateHeat(){if(!map||!LS.heat)return;buildHeat();if(!HEAT)return;const
 function setLens(k,on){LS[k]=on;const L={cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
- if(k==='heat'){$('#heatCtl').hidden=!on;if(on)ensureFlow().then(()=>{updateHeat()});else heatPlay=false;
-  ['cell3d','cell2d','ring'].forEach(l=>map.setPaintProperty(l,l==='cell3d'?'fill-extrusion-opacity':l==='ring'?'line-opacity':'fill-opacity',on?.15:(l==='cell3d'?zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1):l==='ring'?zi([[10,.95],[16,.5]],1):zi([[10,.85],[14,.55],[16,.12]],1))))}
+ if(k==='heat'){$('#heatCtl').hidden=!on;if(on)ensureFlow().then(()=>{updateHeat()});else heatPlay=false}
+ if(k==='heat'||k==='hyp'){const dim=LS.heat||LS.hyp;
+  ['cell3d','cell2d','ring'].forEach(l=>map.setPaintProperty(l,l==='cell3d'?'fill-extrusion-opacity':l==='ring'?'line-opacity':'fill-opacity',dim?(LS.hyp&&!LS.heat?.08:.15):(l==='cell3d'?zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1):l==='ring'?zi([[10,.95],[16,.5]],1):zi([[10,.85],[14,.55],[16,.12]],1))))}
  if(k==='hyp'&&on)ensureLens().then(updateHyp);
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
 function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;const h=Math.floor(heatH);if(h!==updateHeat._h){updateHeat._h=h;updateHeat()}}
@@ -959,10 +997,10 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  const row=(k,t,p,sw)=>`<button class="lrow" data-k="${k}" aria-pressed="${k==='shops'?S.shops:LS[k]}"><i class="sw" style="${sw}"></i><span><b>${t}</b><small>${p}</small></span></button>`;
  el.innerHTML=`<div class="lh"><span class="lab">도시 읽기 렌즈</span><button id="lensX" aria-label="닫기">×</button></div>
  <p class="lp">기둥은 늘 켜져 있다. 렌즈를 겹쳐서 '왜 여기인가'를 본다.</p>
- ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 ○○ 후보로 본다. <b id="hypN">·</b>곳','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
+ ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>곳','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
  ${row('heat','유동인구 온도','서울 생활이동, 시간대별로 각 동에 들어오는 사람. 붉을수록 많다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
- ${row('cr','창작자 작업실','디자인 사무소·갤러리·공방·인쇄소·공연장. 작업실이 가게보다 먼저 온다(홍대·문래·성수 초기)','background:#BB93E6')}
+ ${row('cr','창작자 작업실','디자인 사무소·갤러리·공방·인쇄소·공연장. 작업실이 가게보다 먼저 온다(홍대·문래·성수 초기)','background:#F28DB2')}
  ${row('old','노포','2005년 이전부터 영업 중인 독립 가게. 남아 있으면 임대료가 버틸 만하고 장소의 이야기가 있다(을지로·익선)','background:#E7B349')}
  ${row('shops','가게 점','영업 중인 음식점. 흰 점은 프랜차이즈. 흰 점이 골목 안까지 들어오면 늦은 신호','background:#3FC3B4')}
  ${row('poi','랜드마크·브랜드','역·공원·문화시설·브랜드 매장. 앵커가 어디 있는지','background:#62A8DA')}`;
@@ -976,14 +1014,14 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  sb.onclick=()=>{el.hidden=!el.hidden;sb.setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')}}}
 function hypHTML(c){const h=hypOf(c);if(!h)return '';const n=h.filter(Boolean).length;const l=LENS[c.id];
  const val=[null,`${l[0]}곳`,`${l[1]}곳`,l[2]==null?'자료 없음':`${l[2]}%`,l[3]==null?'자료 없음':`${l[3]>0?'+':''}${l[3]}%`];
- return `<div class="sec"><div class="sh"><h3>가설 체크 ${n}/5</h3><span>${n>=4?'제2의 ○○ 후보':n>=3?'지켜볼 곳':'아직 약함'}</span></div><div class="hyl">${HYP.map((x,i)=>`<div class="${h[i]?'ok':''}"><i>${h[i]?'✓':'–'}</i><span><b>${x[0]}</b><small>${x[1]}</small></span>${val[i]?`<em>${val[i]}</em>`:''}</div>`).join('')}</div></div>`}
+ return `<div class="sec"><div class="sh"><h3>가설 체크 ${n}/5</h3><span>${n>=4?'제2의 성수·홍대 후보':n>=3?'지켜볼 곳':'아직 약함'}</span></div><div class="hyl">${HYP.map((x,i)=>`<div class="${h[i]?'ok':''}"><i>${h[i]?'✓':'–'}</i><span><b>${x[0]}</b><small>${x[1]}</small></span>${val[i]?`<em>${val[i]}</em>`:''}</div>`).join('')}</div></div>`}
 
 // ---------------------------------------------------------------- 동네 지수 (주가처럼)
 let MK=null,mkSort='mom',mkSel=[],mkT='A';
 function buildMK(){const by={};for(const c of cells){const k=c.dong||c.short;(by[k]=by[k]||[]).push(c)}
  const n=YMAX-Y0+1,tot=TOT[mkT]||TOT.A;MK=[];
  for(const k in by){const s=new Array(n).fill(0),f=new Array(n).fill(0);for(const c of by[k]){const d=c[mkT];if(!d)continue;for(let i=0;i<n;i++){s[i]+=d.s[i]||0;f[i]+=d.f[i]||0}}
-  const now=s[n-1];if(now<8)continue;const ix=s.map((v,i)=>tot[i]?v/tot[i]*10000:0);
+  const now=s[n-1];if(now<12)continue;const ix=s.map((v,i)=>tot[i]?v/tot[i]*10000:0);
   const a4=ix[n-5],a1=ix[n-2];const best=by[k].reduce((a,c)=>((c[mkT]?.s[n-1]||0)>(a[mkT]?.s[n-1]||0)?c:a),by[k][0]);
   MK.push({k,short:k.split(' ').pop(),gu:k.split(' ')[0],ix,now,mom:a4?(ix[n-1]/a4-1)*100:null,d1:a1?(ix[n-1]/a1-1)*100:null,fr:f[n-1]/(f[n-1]+now||1)*100,c:best})}}
 function mkRows(){const n=YMAX-Y0+1;const key={mom:r=>r.mom??-1e9,ix:r=>r.ix[n-1],d1:r=>r.d1??-1e9}[mkSort];return [...MK].sort((a,b)=>key(b)-key(a))}
@@ -1000,16 +1038,16 @@ function renderMK(){if(!MK)buildMK();const n=YMAX-Y0+1;const rows=mkRows().slice
  $('#mkList').innerHTML=rows.map((r,i)=>`<button class="mkr${mkSel.includes(r.k)?' on':''}" data-k="${esc(r.k)}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(r.short)}</b><small>${esc(r.gu)} · 독립 가게 ${r.now}곳 · 프랜차이즈 ${Math.round(r.fr)}%</small></span>${mkSpark(r)}<span class="px"><b>${r.ix[n-1].toFixed(1)}</b><em class="${(r[mkSort==='d1'?'d1':'mom']||0)>=0?'up':'dn'}">${mpct(mkSort==='d1'?r.d1:r.mom)}</em></span></button>`).join('');
  $('#mkChart').innerHTML=mkChart();
  $('#mkChart').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mkSel=mkSel.filter(k=>k!==b.dataset.rm);renderMK()})}
-function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id='mk';el.className='mk';el.innerHTML=`<div class="mkh"><div><span class="lab">CITY FLOW 지수</span><h2>동네 주가판</h2><p>지수는 서울 전체 독립 가게 가운데 이 동네가 차지하는 몫이다(만분율). 주가처럼 오르면 사람들이 이 동네에 가게를 더 내고 있다는 뜻이다. 독립 가게 8곳 이상인 법정동만.</p></div><button id="mkX" aria-label="지도로 돌아가기">지도로 ×</button></div>
- <div class="mkb"><div class="mkl"><div class="mkctl"><div class="seg" id="mkSort"><button data-s="mom" aria-pressed="true">4년 상승률</button><button data-s="d1" aria-pressed="false">1년 변동</button><button data-s="ix" aria-pressed="false">지수 크기</button></div><div class="seg" id="mkTr"><button data-t="A" aria-pressed="true">취향 가게</button><button data-t="B" aria-pressed="false">밤 골목</button></div></div><div id="mkList" class="mkls"></div></div>
- <div class="mkr2"><div id="mkChart"></div><div class="mknote"><b>읽는 법</b><p>4년 상승률이 높고 지수가 아직 작은 동네가 '제2의 ○○' 후보다. 지수가 크고 상승률이 꺾이면 과열이나 정점일 수 있다. 백테스트에서 4년 새 1.5배 오른 동네가 6년 안에 목적지가 된 비율은 약 5곳 중 1곳이다. 숫자는 출발점이고 판정은 답사로.</p><button class="btn" id="mkOpen" hidden>이 동네 지도에서 보기</button></div></div></div>`;
+function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id='mk';el.className='mk';el.innerHTML=`<div class="mkh"><div><span class="lab">CITY FLOW 지수</span><h2>동네 주가판</h2><p>지수는 서울 전체 독립 가게 가운데 이 동네가 차지하는 몫이다(1만 곳 중 몇 곳꼴). 주가처럼 오르면 사람들이 이 동네에 가게를 더 내고 있다는 뜻이다. 작은 수가 부풀지 않게 독립 가게 12곳 이상인 법정동만.</p></div><button id="mkX" aria-label="지도로 돌아가기">지도로 ×</button></div>
+ <div class="mkb"><div class="mkl"><div class="mkctl"><div class="seg" id="mkSort"><button data-s="mom" aria-pressed="true">4년 상승률</button><button data-s="d1" aria-pressed="false">1년 변동</button><button data-s="ix" aria-pressed="false">지수 크기</button></div><div class="seg" id="mkTr"><button data-t="A" aria-pressed="true">취향 가게</button><button data-t="B" aria-pressed="false">야간 주점</button></div></div><div id="mkList" class="mkls"></div></div>
+ <div class="mkr2"><div id="mkChart"></div><div class="mknote"><b>읽는 법</b><p>4년 상승률이 높고 지수가 아직 작은 동네가 '제2의 성수·홍대' 후보다. 지수가 크고 상승률이 꺾이면 과열이나 정점일 수 있다. 백테스트에서 4년 새 1.5배 오른 동네가 6년 안에 목적지가 된 비율은 약 5곳 중 1곳이다. 숫자는 출발점이고 판정은 답사로.</p><button class="btn" id="mkOpen" hidden>이 동네 지도에서 보기</button></div></div></div>`;
   document.body.appendChild(el);
   $('#mkX').onclick=closeMK;
   $('#mkSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;mkSort=b.dataset.s;$('#mkSort').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMK()};
   $('#mkTr').onclick=e=>{const b=e.target.closest('button');if(!b)return;mkT=b.dataset.t;$('#mkTr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));MK=null;mkSel=[];renderMK()};
-  $('#mkList').onclick=e=>{const b=e.target.closest('.mkr');if(!b)return;const k=b.dataset.k;mkSel=mkSel.includes(k)?mkSel.filter(x=>x!==k):[...mkSel,k].slice(-4);renderMK();$('#mkOpen').hidden=!mkSel.length;$('#mkOpen').textContent=`${k.split(' ').pop()} 지도에서 보기`;$('#mkOpen').onclick=()=>{const r=MK.find(x=>x.k===k);closeMK();openCell(r.c,'story');flyCell(r.c)}}}
- if(!MK){buildMK();mkSel=mkRows().slice(0,3).map(r=>r.k)}renderMK();$('#mk').hidden=false;document.body.classList.add('mkopen')}
-function closeMK(){$('#mk').hidden=true;document.body.classList.remove('mkopen')}
+  $('#mkList').onclick=e=>{const b=e.target.closest('.mkr');if(!b)return;const k=b.dataset.k;mkSel=mkSel.includes(k)?mkSel.filter(x=>x!==k):[...mkSel,k].slice(-4);renderMK();const lk=mkSel[mkSel.length-1];$('#mkOpen').hidden=!mkSel.length;if(lk){$('#mkOpen').textContent=`${lk.split(' ').pop()} 지도에서 보기`};$('#mkOpen').onclick=()=>{const r=MK.find(x=>x.k===lk);closeMK();openCell(r.c,'story');flyCell(r.c)}}}
+ if(!MK){buildMK();mkSel=mkRows().slice(0,3).map(r=>r.k)}renderMK();$('#mk').hidden=false;document.body.classList.add('mkopen');document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='mk'))}
+function closeMK(){$('#mk').hidden=true;document.body.classList.remove('mkopen');document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===S.pane))}
 
 // ---------------------------------------------------------------- 상권 이야기 영상 (카드 + 카메라)
 const FILMS=[
@@ -1025,7 +1063,7 @@ const FILMS=[
   {y:2016,c:[127.0447,37.5445],z:15.2,p:60,b:-15,h:'서울숲 옆, 성수1가',x:'서울숲이라는 앵커와 리노베이션 공장 카페가 만나 성수가 목적지가 된다. 반경 {n}곳. 장소 자산을 연출해 사람을 부르는 유형이다.'},
   {y:2026,c:[127.0520,37.5440],z:13.8,p:50,b:-5,h:'지금의 성수',x:'성수1가 몫은 18%에서 35%로, 건대 앞은 49%에서 21%로. 팝업과 대형 브랜드가 들어와도 공실률은 2.5%(2025년 4분기)로 낮다. 새로 들어가기엔 늦었고, 다른 동네를 잴 때 기준으로 쓴다.'}]},
  {k:'euljiro',n:'을지로',sub:'인쇄 골목의 밤',t:'B',s:[
-  {y:2005,c:[126.9920,37.5662],z:15,p:55,b:0,h:'낮에는 인쇄소, 밤에는 노가리',x:'을지로3가 골목은 인쇄·조명 가게와 오래된 맥줏집의 동네. 반경 밤 골목 가게 {n}곳. 노포가 남아 있다는 건 임대료가 아직 버틸 만하다는 뜻이다.'},
+  {y:2005,c:[126.9920,37.5662],z:15,p:55,b:0,h:'낮에는 인쇄소, 밤에는 노가리',x:'을지로3가 골목은 인쇄·조명 가게와 오래된 맥줏집의 동네. 반경 야간 주점 {n}곳. 노포가 남아 있다는 건 임대료가 아직 버틸 만하다는 뜻이다.'},
   {y:2016,c:[126.9935,37.5670],z:15.6,p:62,b:25,h:'2층과 지하에 문이 열리다',x:'간판도 없는 2층·지하에 작은 바와 카페가 생긴다. 찾아가야 보이는 가게가 오히려 사람을 부른다. 반경 {n}곳.'},
   {y:2019,c:[126.9920,37.5662],z:15,p:58,b:-20,h:'힙지로가 되다',x:'노포와 새 술집이 한 골목에 겹치는 이중 시간대 상권. 반경 {n}곳. 낮엔 인쇄소가, 밤엔 술집이 같은 골목을 쓴다.'},
   {y:2026,c:[126.9945,37.5680],z:14.6,p:50,b:0,h:'재개발이라는 변수',x:'세운 일대 재개발이 골목의 낡고 싼 건물을 줄이고 있다. 노포가 헐리면 이 골목을 찾을 이유도 줄어든다. 지금 반경 {n}곳.'}]},
@@ -1042,7 +1080,7 @@ const FILMS=[
 let FP=null;
 function filmN(sc,t){const R=.006;let n=0;const i=Math.round(sc.y)-Y0;for(const c of cells){if(Math.abs(c.lon-sc.c[0])>R*1.25||Math.abs(c.lat-sc.c[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
 function filmCard(f,i){const sc=f.s[i];const el=document.createElement('div');el.className='fcard';el.innerHTML=`<span class="fk">${f.n} · ${i+1}/${f.s.length}</span><b class="fy">${sc.y}</b><h4>${esc(sc.h)}</h4><p>${esc(sc.x.replace('{n}',filmN(sc,f.t)))}</p>`;return el}
-function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro();closeDrawer();stopFilm(true);if(!$('#fbar')){const b=document.createElement('div');b.id='fbar';b.className='fbar float';document.body.appendChild(b)}
+function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro();closeDrawer();stopFilm(true);document.body.classList.add('filming');if(!$('#fbar')){const b=document.createElement('div');b.id='fbar';b.className='fbar float';document.body.appendChild(b)}
  setTrack(f.t);FP={f,i,t:null,paused:false};showScene()}
 function showScene(){const {f,i}=FP;const sc=f.s[i];if(FP.mk)FP.mk.remove();
  const from=S.yf;const to=sc.y;const t0=performance.now(),dur=RM?0:2600;S.play=false;
@@ -1054,7 +1092,7 @@ function showScene(){const {f,i}=FP;const sc=f.s[i];if(FP.mk)FP.mk.remove();
  $('#fPP').onclick=()=>{FP.paused=!FP.paused;sched();$('#fPP').textContent=FP.paused?'▶':'❚❚'};sched()}
 function sched(){clearTimeout(FP.t);if(!FP.paused)FP.t=setTimeout(nextScene,RM?9000:9500)}
 function nextScene(){if(!FP)return;if(FP.i<FP.f.s.length-1){FP.i++;showScene()}else{FP.paused=true;clearTimeout(FP.t);$('#fPP').textContent='↺';$('#fPP').onclick=()=>playFilm(FP.f.k)}}
-function stopFilm(keep){if(!FP)return;clearTimeout(FP.t);if(FP.mk)FP.mk.remove();FP=null;if(!keep&&$('#fbar'))$('#fbar').remove()}
+function stopFilm(keep){if(!FP)return;clearTimeout(FP.t);if(FP.mk)FP.mk.remove();FP=null;if(!keep){if($('#fbar'))$('#fbar').remove();document.body.classList.remove('filming');setYear(YMAX)}}
 function renderStory(){$('#p-story').innerHTML=`<p class="pulse">뜬 상권이 어떻게 자랐는지 영상처럼 본다. 카메라가 동네를 옮겨 다니고, 장면마다 그해의 숫자와 기획자의 해석이 카드로 뜬다.</p>
  <div class="films">${FILMS.map(f=>`<button class="film" data-k="${f.k}"><span class="fp">▶</span><span><b>${f.n}</b><small>${f.sub} · ${f.s[0].y}~${f.s[f.s.length-1].y} · ${f.s.length}장면</small></span></button>`).join('')}</div>
  <p class="mini">숫자는 인허가 기준 반경 약 600m 안 영업 중 독립 가게. 몫 변화는 같은 권역 안 새 독립 가게 비중(백테스트). 공실률은 쿠시먼앤드웨이크필드 2025년 4분기.</p>`;
@@ -1068,37 +1106,40 @@ const ONB=[
  {k:'시간 여행',h:'아래 막대를 끌어 2000년으로',p:'타임바를 마우스로 좌우로 끌면 2000년부터 지금까지 동네가 자라는 모습이 부드럽게 바뀐다. 왼쪽 스토리 탭에는 홍대·성수·을지로 같은 상권이 어떻게 컸는지 보여주는 이야기 영상이 있다.',v:'time'},
  {k:'렌즈',h:'데이터를 겹쳐서 왜 여기인지 본다',p:'오른쪽 렌즈 버튼에서 유동인구 온도, 창작자 작업실, 노포, 가설 겹쳐 보기를 켤 수 있다. 다섯 가설 중 네 개 이상 겹치는 칸이 제2의 ○○ 후보다. 지수 탭에서는 동네 주가판처럼 순위와 추이만 볼 수 있다.',v:'lens'},
  {k:'동네 페이지',h:'칸을 누르면 그 동네 이야기가 열린다',p:'기획자 시선의 해석, 구역을 끌고 가는 가게, 유동 흐름 재생, 업종·매출·평당 거래가가 한 페이지에 있다. 숫자는 초안이고, 들어갈 때인지 판정은 답사한 기획자가 남긴다.',v:'page'}];
-let onbI=0;
+let onbI=0,onbSkip=false;
 function showOnb(force){if(!force){try{if(localStorage.getItem('cfm-onb-skip')===new Date().toDateString())return}catch(e){}}
  onbI=0;let el=$('#onb');if(!el){el=document.createElement('div');el.id='onb';el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','CITY FLOW MAP 안내');document.body.appendChild(el)}
  el.hidden=false;drawOnb()}
 function onbVis(v){const C={hero:`<div class="ov hero"><b>CITY<br>FLOW<br>MAP</b><span>서울 2000~2026</span></div>`,
  col:`<div class="ov col">${[3,5,4,8,6,11,7,14,9].map((h,i)=>`<i style="height:${h*7}px;${i===7?'background:#FF6A3C':''}"></i>`).join('')}</div>`,
  time:`<div class="ov time">${Array.from({length:14},(_,i)=>`<i style="height:${10+i*3+(i%3)*6}px"></i>`).join('')}<em></em></div>`,
- lens:`<div class="ov lens"><i style="background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)"></i><i style="background:#BB93E6"></i><i style="background:#E7B349"></i><i style="background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)"></i></div>`,
+ lens:`<div class="ov lens"><i style="background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)"></i><i style="background:#F28DB2"></i><i style="background:#E7B349"></i><i style="background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)"></i></div>`,
  page:`<div class="ov page"><i></i><i></i><i></i><i class="s"></i></div>`};return C[v]}
 function drawOnb(){const s=ONB[onbI],last=onbI===ONB.length-1;$('#onb').innerHTML=`<div class="onbc">${onbVis(s.v)}<div class="ob"><span class="lab">${onbI+1} / ${ONB.length} · ${s.k}</span><h2>${s.h}</h2><p>${s.p}</p>
  <div class="odots">${ONB.map((_,k)=>`<i class="${k===onbI?'on':''}"></i>`).join('')}</div>
- <div class="oact"><label><input type="checkbox" id="onbSkip"> 오늘 하루 안 보기</label><span>${onbI?'<button class="btn ghost" id="onbPrev">이전</button>':'<button class="btn ghost" id="onbX">건너뛰기</button>'}<button class="btn" id="onbNext">${last?'지도 시작하기':'다음'}</button></span></div></div></div>`;
- $('#onbNext').onclick=()=>{if(last)closeOnb();else{onbI++;drawOnb()}};if($('#onbPrev'))$('#onbPrev').onclick=()=>{onbI--;drawOnb()};if($('#onbX'))$('#onbX').onclick=closeOnb;$('#onbNext').focus()}
+ <div class="oact"><label><input type="checkbox" id="onbSkip" ${onbSkip?'checked':''}> 오늘 하루 안 보기</label><span>${onbI?'<button class="btn ghost" id="onbPrev">이전</button>':'<button class="btn ghost" id="onbX">건너뛰기</button>'}<button class="btn" id="onbNext">${last?'지도 시작하기':'다음'}</button></span></div></div></div>`;
+ $('#onbNext').onclick=()=>{if(last)closeOnb();else{onbI++;drawOnb()}};if($('#onbPrev'))$('#onbPrev').onclick=()=>{onbI--;drawOnb()};if($('#onbX'))$('#onbX').onclick=closeOnb;$('#onbSkip').onchange=e=>onbSkip=e.target.checked;$('#onbNext').focus()}
 function addHelp(){const b=document.createElement('button');b.className='helpb';b.textContent='사용법';b.setAttribute('aria-label','사용법 다시 보기');b.onclick=()=>showOnb(true);const br=document.querySelector('#rail .brand');if(br)br.appendChild(b)}
-function closeOnb(){try{if($('#onbSkip')&&$('#onbSkip').checked)localStorage.setItem('cfm-onb-skip',new Date().toDateString())}catch(e){}$('#onb').hidden=true}
+function closeOnb(){try{if(onbSkip)localStorage.setItem('cfm-onb-skip',new Date().toDateString())}catch(e){}$('#onb').hidden=true}
 document.addEventListener('keydown',e=>{const o=$('#onb');if(o&&!o.hidden){if(e.key==='Escape')closeOnb();else if(e.key==='ArrowRight'&&onbI<ONB.length-1){onbI++;drawOnb()}else if(e.key==='ArrowLeft'&&onbI>0){onbI--;drawOnb()}e.stopPropagation()}},true);
 
 // ---------------------------------------------------------------- search
 let SIDX=[];
 function buildSearch(){const best={};for(const c of cells){const n=c.short;const v=(c.A?c.A.s[YMAX-Y0]:0)+(c.B?c.B.s[YMAX-Y0]:0);if(!best[n]||best[n].v<v)best[n]={c,v}}
- SIDX=Object.entries(best).map(([n,o])=>({n,c:o.c,v:o.v,g:(o.c.dong||'').split(' ')[0]}));for(const id in DESK)if(byId[id])SIDX.push({n:DESK[id].n,c:byId[id],v:999,g:'데스크 판정'})}
+ SIDX=Object.entries(best).map(([n,o])=>({n,c:o.c,v:o.v,g:(o.c.dong||'').split(' ')[0]}));const cnt=c=>(c.A?c.A.s[YMAX-Y0]:0)+(c.B?c.B.s[YMAX-Y0]:0);
+ for(const id in DESK)if(byId[id])SIDX.push({n:DESK[id].n+(DESK[id].a?' '+DESK[id].a:''),c:byId[id],v:cnt(byId[id]),g:'데스크 판정'});
+ const AL={'홍대':'마포구 서교동','홍대입구':'마포구 서교동','연트럴파크':'마포구 연남동','망리단길':'마포구 망원동','해방촌':'용산구 용산동2가','경리단길':'용산구 이태원동','용리단길':'용산구 한강로2가','가로수길':'강남구 신사동','성수':'성동구 성수동2가','서울숲':'성동구 성수동1가','익선동':'종로구 익선동','서촌':'종로구 통인동','북촌':'종로구 가회동','을지로':'중구 을지로3가','힙지로':'중구 을지로3가','샤로수길':'관악구 봉천동','송리단길':'송파구 송파동','문래':'영등포구 문래동3가','금리단길':'성동구 금호동3가','신당':'중구 신당동','선유도':'영등포구 양평동5가','경동시장':'동대문구 용두동','이태원':'용산구 이태원동','건대':'광진구 화양동','강남역':'강남구 역삼동','압구정':'강남구 신사동','청담':'강남구 청담동'};
+ for(const k in AL){let b=null,bv=-1;for(const c of cells)if(c.dong===AL[k]){const v=cnt(c);if(v>bv){bv=v;b=c}}if(b)SIDX.push({n:k,c:b,v:bv,g:AL[k]+' 쪽'})}}
 let qsel=0;
 function doSearch(){const q=$('#q').value.trim().replace(/\s/g,'');const r=$('#qres');if(!q){r.hidden=true;return}
- const m=SIDX.filter(x=>x.n.replace(/\s/g,'').includes(q)||(x.g+x.n).includes(q)).sort((a,b)=>(b.n.startsWith(q)-a.n.startsWith(q))||b.v-a.v);
+ const m=SIDX.filter(x=>x.n.replace(/\s/g,'').includes(q)||(x.g+x.n).replace(/\s/g,'').includes(q)).sort((a,b)=>(b.n.startsWith(q)-a.n.startsWith(q))||b.v-a.v);
  const seen=new Set(),L=m.filter(x=>{if(seen.has(x.c.id))return false;seen.add(x.c.id);return true}).slice(0,8);qsel=0;
- r.innerHTML=L.length?L.map((x,i)=>`<button data-id="${esc(x.c.id)}" class="${i?'':'on'}" role="option"><span>${esc(x.n)}</span><small>${esc(x.g)} · 독립 가게 ${x.v===999?'':x.v+'곳'}</small></button>`).join(''):'<p class="mini" style="padding:6px 10px">찾는 동네가 없어. 법정동 이름으로 쳐 줘.</p>';r.hidden=false;
+ r.innerHTML=L.length?L.map((x,i)=>`<button data-id="${esc(x.c.id)}" class="${i?'':'on'}" role="option"><span>${esc(x.n)}</span><small>${esc(x.g)} · 독립 가게 ${x.v}곳</small></button>`).join(''):'<p class="mini" style="padding:6px 10px">찾는 동네가 없다. 연남동 같은 법정동 이름이나 홍대·해방촌 같은 동네 이름으로 찾는다.</p>';r.hidden=false;
  r.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.id))}
 function pick(id){const c=byId[id];if(!c)return;stopIntro();$('#qres').hidden=true;$('#q').value='';$('#q').blur();openCell(c,'story');flyCell(c)}
 
 // ---------------------------------------------------------------- gear
-const GR=[['rel','배수 기준 (4년 전 대비 서울 점유율)',1.1,3,.1,v=>v.toFixed(1)+'배 이상'],['fr','프랜차이즈 비중 상한',.05,.6,.05,v=>Math.round(v*100)+'% 이하'],['churn','폐업/개업 상한 (최근 3년)',.3,1.5,.05,v=>v.toFixed(2)+' 이하'],['min','지금 최소 점포 수',4,30,1,v=>v+'곳 이상'],['min0','4년 전 최소 점포 수',2,15,1,v=>v+'곳 이상']];
+const GR=[['rel','서울 몫 변화 기준 (4년 전보다 몇 배)',1.1,3,.1,v=>v.toFixed(1)+'배 이상'],['fr','프랜차이즈 비중 상한',.05,.6,.05,v=>Math.round(v*100)+'% 이하'],['churn','폐업/개업 상한 (최근 3년)',.3,1.5,.05,v=>v.toFixed(2)+' 이하'],['min','지금 최소 점포 수',4,30,1,v=>v+'곳 이상'],['min0','4년 전 최소 점포 수',2,15,1,v=>v+'곳 이상']];
 function buildGear(){$('#gearRows').innerHTML=GR.map(([k,l,a,b,s])=>`<div class="gr"><label for="g_${k}"><span>${l}</span><b id="gv_${k}"></b></label><input type="range" id="g_${k}" min="${a}" max="${b}" step="${s}"></div>`).join('');
  GR.forEach(([k,,a,b,,f])=>{const r=$('#g_'+k);r.value=S.th[k];const sp=()=>r.style.setProperty('--p',((+r.value-a)/(b-a)*100)+'%');sp();$('#gv_'+k).textContent=f(S.th[k]);r.oninput=()=>{S.th[k]=+r.value;sp();$('#gv_'+k).textContent=f(+r.value);updateCells(true);if(S.sel)renderDrawer()}})}
 function setTrack(t){S.t=t;document.querySelectorAll('#track button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));syncHistTrack();updateCells(true);updateShops();if(S.sel&&S.dtab==='num')renderDrawer()}
@@ -1123,6 +1164,7 @@ async function init(){
   updateCells(true);updateShops();updatePins();buildHist();buildLens();showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);requestAnimationFrame(loop);ensureFlow();
   S.intro=false;setYear(YMAX);
+  {const m=location.hash.match(/c=(\d+_\d+)/);if(m&&byId[m[1]]){const c=byId[m[1]];if($('#onb'))$('#onb').hidden=true;openCell(c,'story');flyCell(c)}}
  });
  const hitL=()=>[S.mode==='3d'?'cell3d':'cell2d','pin',...(LS.hyp?['hyp']:[])];
  map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['pin',...hitL()]});stopIntro();
@@ -1148,7 +1190,8 @@ $('#yrange').oninput=e=>{stopIntro();setYear(+e.target.value)};$('#yrange').onch
 $('#dClose').onclick=closeDrawer;
 $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();$('#zall').onclick=()=>{stopIntro();fitB(SEOUL,1000)};
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopIntro();setMode(b.dataset.m)}});
-$('#gearBtn').onclick=()=>{const g=$('#gear');g.hidden=!g.hidden;$('#gearBtn').setAttribute('aria-pressed',!g.hidden)};
+$('#gearBtn').onclick=()=>{const g=$('#gear');g.hidden=!g.hidden;$('#gearBtn').setAttribute('aria-pressed',!g.hidden);if(!g.hidden&&$('#lensP')){$('#lensP').hidden=true;$('#shopBtn').setAttribute('aria-pressed','false')}};
+$('#dShare').onclick=async()=>{const u=location.origin+location.pathname+'#c='+(S.sel?S.sel.id:'');try{await navigator.clipboard.writeText(u);$('#dShare').textContent='복사됨'}catch(e){$('#dShare').textContent='주소창 복사'}setTimeout(()=>$('#dShare').textContent='링크 복사',1600)};
 $('#gearClose').onclick=()=>{$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')};
 $('#gearReset').onclick=()=>{S.th={...TH0};buildGear();updateCells(true);if(S.sel)renderDrawer()};
 $('#clkStop').onclick=()=>stopFlow();
