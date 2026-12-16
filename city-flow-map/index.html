@@ -530,6 +530,8 @@ body.dopen .walkp{right:480px}
  .rvpin span{display:none}.rvpin{padding:3px}
 }
 @media (max-width:760px){#mapctl button{white-space:nowrap}}
+.subp b{font-size:15px}.subp p{margin:4px 0 8px;font-size:13px;line-height:1.5}.subp .hb{display:flex;align-items:flex-end;gap:2px;height:42px}.subp .hb i{flex:1;background:#ff8a3c;border-radius:2px 2px 0 0}.subp small{color:#8aa;font-size:10.5px}
+.maplibregl-popup-content{background:#121a20;color:#e8f0ef;border-radius:12px;box-shadow:0 10px 30px #0009}.maplibregl-popup-tip{border-top-color:#121a20!important;border-bottom-color:#121a20!important}.maplibregl-popup-close-button{color:#9bb;font-size:20px;min-width:32px;min-height:32px}
 </style>
 </head>
 <body>
@@ -614,7 +616,7 @@ body.dopen .walkp{right:480px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797445157';
+const VER='1797445369';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -809,7 +811,7 @@ function fitB(b,dur=1400){map.fitBounds(b,{padding:pad(),duration:RM?0:dur,pitch
 function flyCell(c,z=15.6){const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z,pitch:S.mode==='3d'?58:0,bearing:S.mode==='3d'?-12:0,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],duration:RM?0:1600})}
 
 // ---------------------------------------------------------------- time
-function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();updateShift();if(LS.ind&&['chain','risk','young','night'].includes(IND[indK][0]))clearTimeout(window._iT),window._iT=setTimeout(buildInd,250);if(S.sel&&S.dtab==='num')renderDrawer()}
+function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();updateShift();updateSub();yrNote();if(LS.land&&LAND&&map.getSource('land')){clearTimeout(window._lT);window._lT=setTimeout(()=>{map.removeLayer('land-l');map.removeLayer('land');map.removeSource('land');map.removeSource('land-top');buildLand()},300)}if(LS.ind&&['chain','risk','young','night'].includes(IND[indK][0]))clearTimeout(window._iT),window._iT=setTimeout(buildInd,250);if(S.sel&&S.dtab==='num')renderDrawer()}
 let lastY=null;
 function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.value=S.yf.toFixed(2);r.style.setProperty('--p',((S.yf-YMIN)/(YMAX-YMIN)*100)+'%');const n_=YMAX-YMIN+1,w_=100/n_,s_=Math.max(0,S.yf-4-YMIN);$('#winbox').style.left=`${s_*w_}%`;$('#winbox').style.width=`${(S.yf-YMIN-s_+1)*w_}%`;$('#win').textContent=`${Y-4}년과 비교`;
  if(Y!==lastY){lastY=Y;[...$('#hist').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('cur',YMIN+i===Y));
@@ -835,7 +837,7 @@ function updateShift(force){if(!map||!map.getSource)return;const Y=Math.round(S.
   map.addLayer({id:'sh-glow',type:'line',source:'sh',layout:{visibility:vis,'line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,['+',9,['*',16,['get','w']]],14,['+',14,['*',26,['get','w']]]],'line-blur':9,'line-opacity':.6,'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(90,40,140,0)',.5,'#B07CFF',1,'#FFE6A8']}},bf);
   map.addLayer({id:'sh-line',type:'line',source:'sh',layout:{visibility:vis,'line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,['+',2,['*',3.5,['get','w']]],14,['+',3,['*',6,['get','w']]]],'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(176,124,255,0.05)',.6,'#C9A2FF',1,'#FFF3D1']}},bf);
   map.addLayer({id:'sh-dot',type:'circle',source:'shd',layout:{visibility:vis},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,3,14,6],'circle-color':'#FFF3D1','circle-blur':.4,'circle-opacity':['get','o']}},bf);
-  map.addLayer({id:'sh-l',type:'symbol',source:'shl',minzoom:11,layout:{visibility:vis,'text-field':['get','n'],'text-size':12,'text-offset':[0,1.2],'text-font':['Noto Sans Regular']},paint:{'text-color':'#FFE6A8','text-halo-color':'#120a1c','text-halo-width':1.6}})}
+  map.addLayer({id:'sh-l',type:'symbol',source:'shl',minzoom:11,layout:{visibility:vis,'text-field':['get','n'],'text-size':12,'text-offset':[0,1.2],'text-font':['Barlow SemiBold']},paint:{'text-color':'#FFE6A8','text-halo-color':'#120a1c','text-halo-width':1.6}})}
  else{map.getSource('sh').setData(fc);map.getSource('shl').setData(lab)}}
 function shiftTick(now){const F=[];for(let j=0;j<SH.arcs.length;j++){const P=SH.arcs[j].P;for(let k=0;k<3;k++){const t=((now/2600)+k/3+j*.137)%1,i=Math.min(P.length-2,Math.floor(t*(P.length-1))),f=t*(P.length-1)-i;F.push({type:'Feature',properties:{o:Math.sin(t*Math.PI)},geometry:{type:'Point',coordinates:[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]}})}}
  const s=map.getSource('shd');s&&s.setData({type:'FeatureCollection',features:F})}
@@ -1179,7 +1181,7 @@ function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=el/H
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}})})}
 
 // ---------------------------------------------------------------- lenses (도시 읽기 렌즈)
-let LENS=null,HEAT=null;const LS={ind:false,cols:true,ring:true,pins:true,rev:true,bld3:true,roads:true,labels:true,gu:true,clouds:true,gone:false,born:false,sat:true,shift:true,cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
+let LENS=null,HEAT=null;const LS={sub:false,ind:false,cols:true,ring:true,pins:true,rev:true,bld3:true,roads:true,labels:true,gu:true,clouds:true,gone:false,born:false,sat:true,shift:true,cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
 const HYP=[
  ['취향 가게 신호','독립 양식·일식·카페가 4년 새 서울 몫 1.5배+'],
  ['창작자 작업실','디자인·갤러리·공방·인쇄·공연장 3곳+'],
@@ -1196,7 +1198,7 @@ let POP=null;function buildHeat(){return POP?Promise.resolve():getJSON('pop.json
 function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
  map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
  $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h})}
-function setLens(k,on){LS[k]=on;const L={ind:['ind'],cols:['cell3d','cell2d'],ring:['ring'],pins:['pin','pin-l'],rev:[],bld3:['bld3'],roads:['path','minor-c','mid-c','major-c','minor','mid','major','hwy-c','hwy','rail'],labels:['road-l','dong-l','gu-l'],gu:['gu'],clouds:[],gone:['gone'],born:['born'],sat:['sat'],shift:['sh-glow','sh-line','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
+function setLens(k,on){LS[k]=on;const L={sub:['sub','sub-l'],ind:['ind'],cols:['cell3d','cell2d'],ring:['ring'],pins:['pin','pin-l'],rev:[],bld3:['bld3'],roads:['path','minor-c','mid-c','major-c','minor','mid','major','hwy-c','hwy','rail'],labels:['road-l','dong-l','gu-l'],gu:['gu'],clouds:[],gone:['gone'],born:['born'],sat:['sat'],shift:['sh-glow','sh-line','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
  if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on)updateHeat();else heatPlay=false}
@@ -1205,6 +1207,8 @@ function setLens(k,on){LS[k]=on;const L={ind:['ind'],cols:['cell3d','cell2d'],ri
  if(k==='hyp'&&on)ensureLens().then(updateHyp);
  if(k==='shift'&&on)updateShift(true);
  if(k==='ind'){$('#indBox').hidden=!on;if(on)buildInd()}
+ if(k==='sub'){$('#subLeg').hidden=!on;if(on)buildSub().then(updateSub)}
+ yrNote();
  if(k==='rev')RVM.forEach(m=>m.getElement().style.display=on?'':'none');
  if(k==='clouds'||k==='sat'){const cl=$('#clouds');if(cl)cl.style.display=LS.clouds?'':'none'}
  if(k==='sat')document.querySelectorAll('#base button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.b==='sat')===on));
@@ -1214,17 +1218,19 @@ function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now
 function buildLens(){const el=document.createElement('div');el.id='lensP';el.className='lensp float';el.hidden=true;
  const row=(k,t,p,sw)=>`<button class="lrow" data-k="${k}" aria-pressed="${k==='shops'?S.shops:LS[k]}"><i class="sw" style="${sw}"></i><span><b>${t}</b><small>${p}</small></span></button>`;
  el.innerHTML=`<div class="lh"><span class="lab">레이어</span><button id="lensX" aria-label="닫기">×</button></div>
- <p class="lp">무엇이든 켜고 끈다. 겹쳐 볼수록 '왜 여기인가'가 보인다.</p>
+ <p class="lp">무엇이든 켜고 끈다. 아래 타임바 연도를 따라 함께 바뀐다.</p><p class="mini yrn" id="yrNote"></p>
  <h5 class="lgh">흐름과 신호</h5>
  ${row('cols','독립 가게 기둥','300m 칸마다 그해 영업 중인 독립 가게 수. 높을수록 많다','background:linear-gradient(90deg,#1d4d48,#3FC3B4,#BFF5EC)')}
  ${row('ring','신호 켜진 칸','4년 사이 서울 몫이 1.5배 넘게 커진 칸의 주황 테두리','background:#FF6A3C')}
  ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
  ${row('shift','흐름 이동','6년 사이 취향 가게가 어느 중심 상권에서 옆 동네로 번졌는지. 빛이 흐르는 방향이 다음 자리다(홍대에서 연남·망원으로)','background:linear-gradient(90deg,#3a1d5c,#B07CFF,#FFE6A8)')}
  <h5 class="lgh">분석 지표 (하나씩 골라 칠하기)</h5>
- ${row('ind','지표 지도','300m 칸을 고른 지표로 칠한다. 다섯 단계, 진할수록 높다','background:linear-gradient(90deg,#24324a,#3d6fa8,#e0b04a,#ff6a3c)')}
+ ${row('ind','지표 지도','300m 칸을 고른 지표로 칠한다. 다섯 단계, 진할수록 높다. 가게 지표는 연도를 따라가고, 매출은 2026년 2분기, 유입은 2023년 대비 2026년','background:linear-gradient(90deg,#24324a,#3d6fa8,#e0b04a,#ff6a3c)')}
  <div id="indBox" hidden><div class="indc">${IND.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===indK}">${x[1]}</button>`).join('')}</div><p class="mini" id="indTx"></p><div class="lleg" id="indLeg"></div></div>
  <h5 class="lgh">사람과 돈</h5>
- ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
+ ${row('sub','지하철역 내리는 사람','역마다 하루 평균 하차 인원(원 크기)과 4년 전 대비 변화(색). 누르면 시간대 그래프. 자료 2015~2026','background:linear-gradient(90deg,#4a7bd6,#cfd8d6,#ff8a3c)')}
+ <div id="subLeg" class="lleg" hidden><span>줄어듦</span><span>그대로</span><span>늘어남</span></div>
+ ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다. 자료 2026년 7월','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
  <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
  <h5 class="lgh">가게와 장소</h5>
@@ -1233,7 +1239,7 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  ${row('cr','창작자 작업실','디자인 사무소·갤러리·공방·인쇄소·공연장. 작업실이 가게보다 먼저 온다(홍대·문래·성수 초기)','background:#F28DB2')}
  ${row('old','노포','2005년 이전부터 영업 중인 독립 가게. 남아 있으면 임대료가 버틸 만하고 장소의 이야기가 있다(을지로·익선)','background:#E7B349')}
  ${row('shops','가게 점','영업 중인 음식점. 흰 점은 프랜차이즈. 흰 점이 골목 안까지 들어오면 늦은 신호','background:#3FC3B4')}
- ${row('land','땅값 온도','동네별 평당 거래가(아파트 빼고 단독·연립·오피스텔, 2024~26 중앙값). <span id="landTop"></span>','background:linear-gradient(90deg,#1d2b4a,#3d5fa8,#8f7bd6,#e98ab8,#ffd3a3)')}
+ ${row('land','땅값 온도','동네별 평당 거래가(아파트 빼고 단독·연립·오피스텔, 해마다 중앙값). 자료 2024~2026. <span id="landTop"></span>','background:linear-gradient(90deg,#1d2b4a,#3d5fa8,#8f7bd6,#e98ab8,#ffd3a3)')}
  <div id="landLeg" class="lleg" hidden><span>1,500</span><span>2,500</span><span>3,500</span><span>5,000</span><span>8,000만원+</span></div>
  ${row('poi','랜드마크·브랜드','역·공원·문화시설·브랜드 매장. 앵커가 어디 있는지','background:#62A8DA')}
  <h5 class="lgh">사람의 판단</h5>
@@ -1279,9 +1285,20 @@ async function buildInd(){if(!map)return;await Promise.all([ensureBiz(),ensureFl
  if(!map.getSource('ind')){map.addSource('ind',{type:'geojson',data:fc});map.addLayer({id:'ind',type:'fill',source:'ind',paint:{'fill-color':col,'fill-opacity':zi([[9,.75],[13,.6],[15,.35]],1),'fill-outline-color':'rgba(0,0,0,.25)'}},map.getLayer('cell2d')?'cell2d':undefined)}
  else{map.getSource('ind').setData(fc);map.setPaintProperty('ind','fill-color',col);map.setLayoutProperty('ind','visibility','visible')}
  $('#indTx').textContent=tx+` (${F.length.toLocaleString()}칸)`;$('#indLeg').innerHTML=[V[0],...q,V[V.length-1]].map((v,i)=>i<5?`<span style="border-top:4px solid ${IC[i]}">${fmt(v)}~</span>`:'').join('')}
+// ---- 지하철
+let SUB=null,subY=0;function subFC(){const Y=Math.max(SUB.y0,Math.min(YMAX,Yi()));subY=Y;const i=Y-SUB.y0,F=[];for(const [n,lon,lat,,, ,ev,h,yr] of SUB.s){const t=yr[i];if(!t)continue;let b=0;for(let k=4;k<=6&&!b;k++)b=yr[i-k]||0;F.push({type:'Feature',properties:{n,t,g:b?(t/b-1)*100:0,y4:b,ev,h:JSON.stringify(h)},geometry:{type:'Point',coordinates:[lon,lat]}})}return {type:'FeatureCollection',features:F}}
+function updateSub(){if(!SUB||!map.getSource('sub'))return;const Y=Math.max(SUB.y0,Math.min(YMAX,Yi()));if(Y!==subY)map.getSource('sub').setData(subFC())}
+async function buildSub(){if(!map)return;if(!SUB)SUB=await getJSON('subway.json').catch(()=>null);if(!SUB||map.getSource('sub'))return;
+ map.addSource('sub',{type:'geojson',data:subFC()});
+ map.addLayer({id:'sub',type:'circle',source:'sub',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['interpolate',['linear'],['sqrt',['get','t']],0,1.5,150,4,400,12],14,['interpolate',['linear'],['sqrt',['get','t']],0,4,150,12,400,34]],'circle-color':['interpolate',['linear'],['get','g'],-30,'#4a7bd6',0,'#cfd8d6',30,'#ff8a3c'],'circle-opacity':.75,'circle-stroke-color':'#0b1517','circle-stroke-width':1}},map.getLayer('pin')?'pin':undefined);
+ map.addLayer({id:'sub-l',type:'symbol',source:'sub',minzoom:12,layout:{'text-field':['concat',['get','n'],'역'],'text-size':11,'text-font':['Barlow SemiBold'],'text-offset':[0,1.4],'text-optional':true},paint:{'text-color':'#e8eef0','text-halo-color':'#0b1517','text-halo-width':1.4}});
+ map.on('click','sub',e=>{const p=e.features[0].properties,h=JSON.parse(p.h),mx=Math.max(...h,1);const bars=h.map((v,i)=>`<i style="height:${Math.round(v/mx*40)+1}px" title="${i+4}시"></i>`).join('');
+  new maplibregl.Popup({closeButton:true,maxWidth:'280px'}).setLngLat(e.lngLat).setHTML(`<div class="subp"><b>${esc(p.n)}역</b><p>${subY}년 ${SUB.asof.slice(6)} 하루 평균 ${(+p.t).toLocaleString()}명이 내린다${+p.y4?`. 4년쯤 전보다 ${p.g>0?'+':''}${Math.round(p.g)}%`:''}. 저녁 6~10시 비중 ${p.ev}%</p><div class="hb">${bars}</div><small>시간대 그래프: ${esc(SUB.asof)} 기준 (4시~24시)</small></div>`).addTo(map)});
+ map.on('mouseenter','sub',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','sub',()=>map.getCanvas().style.cursor='')}
+function yrNote(){const el=$('#yrNote');if(!el)return;const Y=Yi(),L=[];if(LS.heat&&Y!==2026)L.push('유동인구 2026년');if(LS.land&&Y<2024)L.push('땅값 2024년');if(LS.sub&&Y<2015)L.push('지하철 2015년');if(LS.ind&&!['chain','risk','young','night'].includes(IND[indK][0])&&Y!==2026)L.push(IND[indK][1]+' 2026년');el.textContent=L.length?`${Y}년 자료가 없는 레이어는 가장 가까운 해로 보여 준다: ${L.join(', ')}`:''}
 function buildLand(){if(!LAND||!map)return;if(map.getSource('land')){['land','land-l'].forEach(l=>map.setLayoutProperty(l,'visibility',LS.land?'visible':'none'));return}
  const last=r=>{for(let i=r.length-1;i>=0;i--)if(r[i])return r[i];return null};const f=[],by={};
- for(const c of cells){const k0=(c.dong||'').split(' ').pop(),k=LAND.d[c.dong]?c.dong:k0,r=LAND.d[k];if(!r)continue;const v=last(r);if(!v)continue;f.push({type:'Feature',properties:{v,n:k},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,150)}});if(!by[k])by[k]={v,c}}
+ for(const c of cells){const k0=(c.dong||'').split(' ').pop(),k=LAND.d[c.dong]?c.dong:k0,r=LAND.d[k];if(!r)continue;const yi=Math.max(0,Math.min(LAND.years.length-1,Yi()-LAND.years[0]));const v=r[yi]||last(r);if(!v)continue;f.push({type:'Feature',properties:{v,n:k},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,150)}});if(!by[k])by[k]={v,c}}
  map.addSource('land',{type:'geojson',data:{type:'FeatureCollection',features:f}});
  const bf=map.getLayer('cell2d')?'cell2d':undefined;
  map.addLayer({id:'land',type:'fill',source:'land',layout:{visibility:'visible'},paint:{'fill-color':['interpolate',['linear'],['get','v'],1500,'#1d2b4a',2500,'#3d5fa8',3500,'#8f7bd6',5000,'#e98ab8',8000,'#ffd3a3'],'fill-opacity':.72,'fill-outline-color':'rgba(0,0,0,.25)'}},bf);
