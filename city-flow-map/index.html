@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0A1315">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CITY FLOW MAP</title>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열린다. 상권 분석 지도, 동네 관측소.">
@@ -412,6 +413,15 @@ body.dopen .fbar{left:calc(50% - 200px)}
  .mkh{padding:14px 14px 10px;gap:10px}.mkh p{font-size:12px}.mkh>button{flex:none;padding:0 10px}
 }
 .cdm{margin:2px 0 6px}.cdm summary{cursor:pointer;padding:8px 10px;border-radius:9px;font-size:12.5px;color:var(--ink2);list-style:none}.cdm summary::-webkit-details-marker{display:none}.cdm summary:before{content:'+ ';color:var(--accent)}.cdm[open] summary:before{content:'– '}.cdm summary:hover{background:var(--raised)}
+/* method-finder: Vercel WIG + gis-ui-ux-pro */
+.cd,.mkr .px,.m b,.nm,.it .nm,.hn,.cx,#yr{font-variant-numeric:tabular-nums}
+.drawer .db,#rscroll,.mkls,.mkr2,.cdm{overscroll-behavior:contain}
+@media (max-width:760px){.lnk,.helpb,.fbar button,.mkh>button{min-height:40px;min-width:40px}.cd{min-height:48px}}
+.lgd{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:14px;font-size:12px;color:var(--ink3)}
+.lgd i{display:none}.lgd span{color:var(--ink2)}
+.lgd b{width:64px;height:8px;border-radius:4px;background:linear-gradient(90deg,#173230,#1F5F58,#2C9A8B,#4FC9B5,#BDF3E5)}
+.lgd small{font-size:11px}
+@media (max-width:1100px){.lgd{display:none}}
 </style>
 </head>
 <body>
@@ -477,7 +487,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
       <button id="pp" aria-label="재생"></button>
       <div class="seg sm" id="speed"><button data-s="1" aria-pressed="false">1x</button><button data-s="2" aria-pressed="true">2x</button><button data-s="4" aria-pressed="false">4x</button></div>
     </div>
-    <div class="lit"><span class="ring"></span><span id="lit"></span></div>
+    <div class="lgd" aria-label="기둥 범례"><i></i><span>기둥: 독립 가게 수</span><small>적음</small><b></b><small>많음</small></div><div class="lit"><span class="ring"></span><span id="lit"></span></div>
   </div>
   <div class="hist" id="hist"><div class="win" id="winbox"></div></div>
   <div class="ticks" id="ticks"></div>
@@ -494,7 +504,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797441260';
+const VER='1797441367';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -737,14 +747,14 @@ function buildToday(){
 }
 function candRows(){if(!LENS)return null;const R=[];for(const c of cells){const h=hypOf(c);if(!h)continue;const n=h.filter(Boolean).length;const d=DESK[c.id];if(n<4&&!d)continue;const g=sig(c,'A',YMAX);R.push({c,n,h,rel:g&&g.rel,b:g?g.b:0,d})}
  return R.sort((a,b)=>(b.n-a.n)||((b.rel||0)-(a.rel||0)))}
-function candHTML(){const R=candRows();if(!R)return '<h4>제2의 성수·홍대 후보</h4><p class="mini">후보를 세는 중</p>';
+function candHTML(){const R=candRows();if(!R)return '<h4>제2의 성수·홍대 후보</h4><p class="mini">후보를 세는 중…</p>';
  const V={real:['진짜 흐름','good'],mixed:['섞임','warn'],noise:['잡음','']};
  const top=R.filter(r=>r.n>=4),desk=R.filter(r=>r.n<4);
  const row=r=>`<button class="cd" data-id="${esc(r.c.id)}"><b>${esc(nameOf(r.c))}<small>${esc((r.c.dong||'').split(' ')[0])} · 독립 가게 ${r.b}곳</small></b><span class="hn n${r.n}">${r.n}<small>/5</small></span><span class="cx">${r.rel?r.rel.toFixed(1)+'배':'–'}</span><span class="cv">${r.d?`<i class="chip ${V[r.d.v][1]}">${V[r.d.v][0]}</i>`:'<i class="chip ghost">미판정</i>'}</span></button>`;
  return `<h4>제2의 성수·홍대 후보 ${top.length}곳 <button class="lnk" id="candCopy">표 복사</button></h4>
  <p class="mini">가설 다섯 개 중 네 개 이상 맞는 곳, 그리고 데스크에서 따로 본 곳. 숫자와 데스크 판정이 엇갈리면 그곳부터 걸어 본다.</p>
  <div class="cdh"><span>동네</span><span>가설</span><span>서울 몫</span><span>판정</span></div>
- <div class="cdl">${top.slice(0,6).map(row).join('')}</div>${top.length>6?`<details class="cdm"><summary>후보 ${top.length-6}곳 더 보기</summary><div class="cdl">${top.slice(6).map(row).join('')}</div></details>`:''}${desk.length?`<details class="cdm"><summary>데스크가 따로 본 곳 ${desk.length}곳 (가설 3개 이하)</summary><div class="cdl">${desk.map(row).join('')}</div></details>`:''}<p class="mini" id="candMsg"></p>`}
+ <div class="cdl">${top.slice(0,6).map(row).join('')}</div>${top.length>6?`<details class="cdm"><summary>후보 ${top.length-6}곳 더 보기</summary><div class="cdl">${top.slice(6).map(row).join('')}</div></details>`:''}${desk.length?`<details class="cdm"><summary>데스크가 따로 본 곳 ${desk.length}곳 (가설 3개 이하)</summary><div class="cdl">${desk.map(row).join('')}</div></details>`:''}<p class="mini" id="candMsg" aria-live="polite"></p>`}
 function bindCand(){const el=$('#cand');if(!el)return;el.querySelectorAll('.cd').forEach(b=>b.onclick=()=>{stopIntro();const c=byId[b.dataset.id];setYear(YMAX);openCell(c,'story');flyCell(c)});
  const cp=$('#candCopy');if(cp)cp.onclick=async()=>{const R=candRows()||[];const rows=[['동네','구','가설(5개 중)','4년 새 서울 몫','지금 독립 가게','데스크 판정']].concat(R.map(r=>[nameOf(r.c),(r.c.dong||'').split(' ')[0],r.n,r.rel?r.rel.toFixed(2):'',r.b,r.d?{real:'진짜 흐름',mixed:'섞임',noise:'잡음'}[r.d.v]:'']));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#candMsg').textContent='복사됐다. 시트에 바로 붙여 넣으면 된다.'}catch(e){$('#candMsg').textContent='이 브라우저에선 복사가 막혀 있다.'}}}
@@ -754,7 +764,7 @@ function buildRec(){
  const n=v=>ids.filter(id=>judg(id).v===v).length;
  $('#p-rec').innerHTML=`<p class="pulse">판정 ${ids.length}곳 · 진짜 흐름 <b>${n('real')}</b> · 섞임 <b>${n('mixed')}</b> · 잡음 <b>${n('noise')}</b></p>
  ${ids.map(id=>{const j=judg(id),c=byId[id],age=(new Date(TODAY)-new Date(j.d))/864e5;return `<button class="rec" data-id="${esc(id)}"><b>${esc(nameOf(c))}</b><span class="vchip ${j.v}">${VERD.find(v=>v[0]===j.v)[1]}</span><em>${esc((j.m||'').split('\n')[0])}</em><small>${j.src==='desk'?'데스크 조사 · 현장 미확인':'내 판정 · '+esc(j.a)} · ${esc(fd(j.d))}${age>180?' · 6개월 지남':''}${DESK[id]&&DESK[id].p&&j.src==='desk'?` · 답사 ${DESK[id].p}순위`:''}</small></button>`}).join('')}
- <div class="seg2"><button class="btn ghost" id="recCopy">표로 복사</button></div><p class="mini" id="recMsg">판정은 이 브라우저에만 저장된다. 표로 복사해 시트에 붙여 팀과 나누면 된다.</p>`;
+ <div class="seg2"><button class="btn ghost" id="recCopy">표로 복사</button></div><p class="mini" id="recMsg" aria-live="polite">판정은 이 브라우저에만 저장된다. 표로 복사해 시트에 붙여 팀과 나누면 된다.</p>`;
  $('#p-rec').querySelectorAll('.rec').forEach(b=>b.onclick=()=>{const c=byId[b.dataset.id];openCell(c,'judge');flyCell(c)});
  $('#recCopy').onclick=async()=>{const rows=[['격자','동네','판정','잡음 유형','메모','작성자','확인일']].concat(ids.map(id=>{const j=judg(id);return [id,nameOf(byId[id]),VERD.find(v=>v[0]===j.v)[1],j.z.join(','),(j.m||'').replace(/\n/g,' / '),j.a,j.d]}));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('#recMsg').textContent='복사됐다. 시트에 바로 붙여 넣으면 된다.'}catch(e){$('#recMsg').textContent='이 브라우저에선 복사가 막혀 있다.'}};
@@ -765,10 +775,11 @@ function setPane(p){S.pane=p;document.querySelectorAll('#nav button').forEach(b=
  if(p==='rec')buildRec();$('#rscroll').scrollTop=0}
 
 // ---------------------------------------------------------------- 동네 페이지
-function openCell(c,tab){S.sel=c;if(tab)S.dtab=tab;try{history.replaceState(null,'','#c='+c.id)}catch(e){}$('#drawer').hidden=false;document.body.classList.add('dopen');syncDtabs();renderDrawer();updateSel();
+function openCell(c,tab){S.sel=c;if(tab)S.dtab=tab;$('#drawer').hidden=false;document.body.classList.add('dopen');syncDtabs();renderDrawer();updateSel();
  if(innerWidth<=760)$('#rail').style.display='none'}
 function closeDrawer(){S.sel=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(map&&map.getSource('lb'))map.getSource('lb').setData({type:'FeatureCollection',features:[]});$('#drawer').hidden=true;document.body.classList.remove('dopen');updateSel();stopFlow();$('#rail').style.display=''}
-function syncDtabs(){document.querySelectorAll('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dtab))}
+function syncDtabs(){if(S.sel)try{history.replaceState(null,'','#c='+S.sel.id+(S.dtab&&S.dtab!=='story'?'&t='+S.dtab:''))}catch(e){}
+document.querySelectorAll('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dtab))}
 const admOf=c=>FL&&FL.cell[c.id];
 function renderDrawer(){
  const c=S.sel;if(!c)return;const dk=DESK[c.id];const st=SC[c.id];
@@ -831,7 +842,7 @@ function storyHTML(c,st){
  ${st.nb.length?`<div class="sec"><div class="sh"><h3>이웃 권역</h3><span>1.2km 안, 4년 전과 지금</span></div><div class="nbl">${st.nb.map(([id,d,a,b])=>{const n=byId[id];return n?`<button data-go="${esc(id)}"><span>${esc(nameOf(n))} <i>${d}km</i></span><i class="${b>a?'up':b<a?'dn':''}">${a}→${b}곳</i></button>`:''}).join('')}</div><p class="mini">옆 권역이 먼저 오르고 여기가 뒤따르면 흐름이 넘어오는 중일 수 있다. 현장에서 길이 이어지는지 확인.</p></div>`:''}
  ${dk&&dk.m?`<div class="sec p"><div class="sh"><h3>데스크 조사 메모</h3><span>현장 미확인</span></div><p class="lede" style="font-size:13.5px;white-space:pre-line">${esc(dk.m)}</p></div>`:''}
  <div class="sec"><div class="sh"><h3>현장에서 볼 것</h3><span>답사 체크</span></div><ul class="checks">${checks(c,st).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <div class="sec p"><div class="sh"><h3>제안서에 옮길 문장</h3><span>출처 포함</span></div><div class="cite" id="cite">${esc(citeText(c))}</div><div class="seg2"><button class="btn" id="citeCopy">문장 복사</button></div><p class="mini" id="citeMsg"></p></div>`;
+ <div class="sec p"><div class="sh"><h3>제안서에 옮길 문장</h3><span>출처 포함</span></div><div class="cite" id="cite">${esc(citeText(c))}</div><div class="seg2"><button class="btn" id="citeCopy">문장 복사</button></div><p class="mini" id="citeMsg" aria-live="polite"></p></div>`;
 }
 function numHTML(c){
  const Y=Yi();const gA=sig(c,'A',Y),gB=sig(c,'B',Y);const i=Y-Y0;
@@ -862,7 +873,7 @@ function judgeHTML(c){
  <span class="fl">잡음 유형</span><div class="noise" style="margin-top:0">${NOISE.map(([k,l])=>`<label><input type="checkbox" value="${k}" ${j.z.includes(k)?'checked':''}>${k} ${l}</label>`).join('')}</div>
  <label class="fl" for="jm">현장 메모 세 줄</label><textarea id="jm" rows="4" maxlength="240" placeholder="골목에서 본 것, 사람, 경사, 공실">${esc(j.m)}</textarea>
  <div class="row2"><div><label class="fl" for="ja">작성자</label><input class="in" id="ja" value="${esc(j.src==='desk'?'':j.a)}" placeholder="${j.src==='desk'?esc(j.a):'이름'}"></div><div><label class="fl" for="jd">확인일</label><input class="in" type="date" id="jd" value="${esc(j.src==='desk'?TODAY:j.d)}"></div></div>
- <div class="save"><button class="btn" id="jsave">판정 저장</button>${MY[c.id]?'<button class="btn ghost" id="jreset">'+(dk?'데스크 조사로 되돌리기':'판정 지우기')+'</button>':''}<span class="note" id="jmsg"></span></div>
+ <div class="save"><button class="btn" id="jsave">판정 저장</button>${MY[c.id]?'<button class="btn ghost" id="jreset">'+(dk?'데스크 조사로 되돌리기':'판정 지우기')+'</button>':''}<span class="note" id="jmsg" aria-live="polite"></span></div>
  <p class="note">이 브라우저에만 저장된다. 왼쪽 '판정 기록'에서 표로 복사해 팀과 나눈다.${j.src==='desk'?` 위 판정은 ${esc(j.a)}(${esc(fd(j.d))}) 초안이다.`:''}</p></div>`}
 function bindDrawer(c){
  const B=$('#dBody');
@@ -1023,7 +1034,7 @@ function buildMK(){const by={};for(const c of cells){const k=c.dong||c.short;(by
  for(const k in by){const s=new Array(n).fill(0),f=new Array(n).fill(0);for(const c of by[k]){const d=c[mkT];if(!d)continue;for(let i=0;i<n;i++){s[i]+=d.s[i]||0;f[i]+=d.f[i]||0}}
   const now=s[n-1];if(now<12)continue;const ix=s.map((v,i)=>tot[i]?v/tot[i]*10000:0);
   const a4=ix[n-5],a1=ix[n-2];const best=by[k].reduce((a,c)=>((c[mkT]?.s[n-1]||0)>(a[mkT]?.s[n-1]||0)?c:a),by[k][0]);
-  MK.push({k,short:k.split(' ').pop(),gu:k.split(' ')[0],ix,now,mom:a4?(ix[n-1]/a4-1)*100:null,d1:a1?(ix[n-1]/a1-1)*100:null,fr:f[n-1]/(f[n-1]+now||1)*100,c:best})}}
+  MK.push({k,then:s[n-5],short:k.split(' ').pop(),gu:k.split(' ')[0],ix,now,mom:a4?(ix[n-1]/a4-1)*100:null,d1:a1?(ix[n-1]/a1-1)*100:null,fr:f[n-1]/(f[n-1]+now||1)*100,c:best})}}
 function mkRows(){const n=YMAX-Y0+1;const key={mom:r=>r.mom??-1e9,ix:r=>r.ix[n-1],d1:r=>r.d1??-1e9}[mkSort];return [...MK].sort((a,b)=>key(b)-key(a))}
 function mkSpark(r,w=96,h=30){const ys=r.ix.slice(YMIN-Y0);const mx=Math.max(...ys,.01),mn=Math.min(...ys);const X=i=>i/(ys.length-1)*w,Yv=v=>h-2-(v-mn)/(mx-mn||1)*(h-4);
  const up=(r.mom||0)>=0;return `<svg viewBox="0 0 ${w} ${h}" class="mks"><path d="${ys.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yv(v).toFixed(1)).join('')}" fill="none" stroke="${up?'#FF6A3C':'#62A8DA'}" stroke-width="1.6"/></svg>`}
@@ -1035,7 +1046,7 @@ function mkChart(){const n=YMAX-Y0+1,ys=Array.from({length:YMAX-YMIN+1},(_,i)=>Y
  const lines=sel.map((r,j)=>{const pts=ys.map(y=>`${X(y).toFixed(1)},${Yv(r.ix[y-Y0]).toFixed(1)}`);return `<path d="M${pts.join('L')}" fill="none" stroke="${C[j]}" stroke-width="2.4"/><circle cx="${X(YMAX)}" cy="${Yv(r.ix[n-1])}" r="4" fill="${C[j]}"/>`}).join('');
  return `<svg viewBox="0 0 ${W} ${H}" class="mkc">${g}${lines}</svg><div class="mkleg">${sel.map((r,j)=>`<button data-rm="${esc(r.k)}"><i style="background:${C[j]}"></i>${esc(r.short)} <b>${r.ix[n-1].toFixed(1)}</b> <em class="${(r.mom||0)>=0?'up':'dn'}">${mpct(r.mom)}</em> ×</button>`).join('')}</div>`}
 function renderMK(){if(!MK)buildMK();const n=YMAX-Y0+1;const rows=mkRows().slice(0,60);
- $('#mkList').innerHTML=rows.map((r,i)=>`<button class="mkr${mkSel.includes(r.k)?' on':''}" data-k="${esc(r.k)}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(r.short)}</b><small>${esc(r.gu)} · 독립 가게 ${r.now}곳 · 프랜차이즈 ${Math.round(r.fr)}%</small></span>${mkSpark(r)}<span class="px"><b>${r.ix[n-1].toFixed(1)}</b><em class="${(r[mkSort==='d1'?'d1':'mom']||0)>=0?'up':'dn'}">${mpct(mkSort==='d1'?r.d1:r.mom)}</em></span></button>`).join('');
+ $('#mkList').innerHTML=rows.map((r,i)=>`<button class="mkr${mkSel.includes(r.k)?' on':''}" data-k="${esc(r.k)}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(r.short)}</b><small>${esc(r.gu)} · 독립 가게 ${r.then}→${r.now}곳 · 프랜차이즈 ${Math.round(r.fr)}%</small></span>${mkSpark(r)}<span class="px"><b>${r.ix[n-1].toFixed(1)}</b><em class="${(r[mkSort==='d1'?'d1':'mom']||0)>=0?'up':'dn'}">${mpct(mkSort==='d1'?r.d1:r.mom)}</em></span></button>`).join('');
  $('#mkChart').innerHTML=mkChart();
  $('#mkChart').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mkSel=mkSel.filter(k=>k!==b.dataset.rm);renderMK()})}
 function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id='mk';el.className='mk';el.innerHTML=`<div class="mkh"><div><span class="lab">CITY FLOW 지수</span><h2>동네 주가판</h2><p>지수는 서울 전체 독립 가게 가운데 이 동네가 차지하는 몫이다(1만 곳 중 몇 곳꼴). 주가처럼 오르면 사람들이 이 동네에 가게를 더 내고 있다는 뜻이다. 작은 수가 부풀지 않게 독립 가게 12곳 이상인 법정동만.</p></div><button id="mkX" aria-label="지도로 돌아가기">지도로 ×</button></div>
@@ -1164,7 +1175,7 @@ async function init(){
   updateCells(true);updateShops();updatePins();buildHist();buildLens();showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);requestAnimationFrame(loop);ensureFlow();
   S.intro=false;setYear(YMAX);
-  {const m=location.hash.match(/c=(\d+_\d+)/);if(m&&byId[m[1]]){const c=byId[m[1]];if($('#onb'))$('#onb').hidden=true;openCell(c,'story');flyCell(c)}}
+  {const m=location.hash.match(/c=(\d+_\d+)/),t=(location.hash.match(/t=(\w+)/)||[])[1];if(m&&byId[m[1]]){const c=byId[m[1]];if($('#onb'))$('#onb').hidden=true;openCell(c,['flow','biz','num','judge'].includes(t)?t:'story');flyCell(c)}}
  });
  const hitL=()=>[S.mode==='3d'?'cell3d':'cell2d','pin',...(LS.hyp?['hyp']:[])];
  map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['pin',...hitL()]});stopIntro();
@@ -1191,7 +1202,7 @@ $('#dClose').onclick=closeDrawer;
 $('#zin').onclick=()=>map.zoomIn();$('#zout').onclick=()=>map.zoomOut();$('#zall').onclick=()=>{stopIntro();fitB(SEOUL,1000)};
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopIntro();setMode(b.dataset.m)}});
 $('#gearBtn').onclick=()=>{const g=$('#gear');g.hidden=!g.hidden;$('#gearBtn').setAttribute('aria-pressed',!g.hidden);if(!g.hidden&&$('#lensP')){$('#lensP').hidden=true;$('#shopBtn').setAttribute('aria-pressed','false')}};
-$('#dShare').onclick=async()=>{const u=location.origin+location.pathname+'#c='+(S.sel?S.sel.id:'');try{await navigator.clipboard.writeText(u);$('#dShare').textContent='복사됨'}catch(e){$('#dShare').textContent='주소창 복사'}setTimeout(()=>$('#dShare').textContent='링크 복사',1600)};
+$('#dShare').onclick=async()=>{const u=location.origin+location.pathname+'#c='+(S.sel?S.sel.id:'')+(S.dtab&&S.dtab!=='story'?'&t='+S.dtab:'');try{await navigator.clipboard.writeText(u);$('#dShare').textContent='복사됨'}catch(e){$('#dShare').textContent='주소창 복사'}setTimeout(()=>$('#dShare').textContent='링크 복사',1600)};
 $('#gearClose').onclick=()=>{$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')};
 $('#gearReset').onclick=()=>{S.th={...TH0};buildGear();updateCells(true);if(S.sel)renderDrawer()};
 $('#clkStop').onclick=()=>stopFlow();
