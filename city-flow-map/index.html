@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CITY FLOW MAP</title>
-<meta name="claude:search" content="서울 골목 20년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열린다. 상권 분석 지도, 동네 관측소.">
+<meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열린다. 상권 분석 지도, 동네 관측소.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -387,7 +387,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 .ov.time{align-items:flex-end;gap:4px}.ov.time i{width:9px;border-radius:2px;background:#2C9A8B}.ov.time em{position:absolute;left:26px;right:26px;bottom:18px;height:3px;border-radius:2px;background:var(--accent)}
 .ov.lens{flex-direction:column;align-items:stretch;justify-content:center;gap:10px}.ov.lens i{height:26px;border-radius:8px;opacity:.9}
 .ov.page{flex-direction:column;align-items:stretch;justify-content:center;gap:10px}.ov.page i{height:16px;border-radius:5px;background:#1C2D31}.ov.page i.s{height:70px;background:linear-gradient(135deg,#3A2017,#FF6A3C)}
-.helpb{margin-left:auto;height:28px;padding:0 10px;border-radius:8px;font:600 12px/1 var(--font);color:var(--ink2);box-shadow:0 0 0 1px var(--line)}
+.helpb{margin-left:auto;height:28px;padding:0 10px;border-radius:8px;font:600 12px/1 var(--font);color:var(--ink2);white-space:nowrap;flex:none;box-shadow:0 0 0 1px var(--line)}
 @media (max-width:760px){.onbc{grid-template-columns:1fr}.ov{min-height:120px}.ov.hero b{font-size:34px}.ob p{min-height:0}}
 </style>
 </head>
@@ -397,7 +397,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 <aside id="rail" aria-label="CITY FLOW MAP 패널">
   <div class="brand">
     <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <div><h1>CITY FLOW MAP</h1><p>서울 골목 20년, 인허가와 생활이동으로 다시 보기</p></div>
+    <div><h1>CITY FLOW MAP</h1><p>서울 골목 26년, 인허가와 생활이동으로 다시 보기</p></div>
   </div>
   <div class="search">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -463,7 +463,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 </footer>
 
 <div class="tip" id="tip"></div>
-<div class="load" id="load"><div><b>CITY FLOW MAP</b><span id="loadTxt">서울 지도와 골목 20년을 불러오는 중</span></div></div>
+<div class="load" id="load"><div><b>CITY FLOW MAP</b><span id="loadTxt">서울 지도와 골목 26년을 불러오는 중</span></div></div>
 
 <p style="position:fixed;right:14px;bottom:2px;z-index:4;margin:0;font-size:10.5px;color:#6B7D80">지도 © OpenStreetMap 기여자 · Overture Maps · 서울 열린데이터</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min.js"></script>
@@ -471,10 +471,10 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797414997';
+const VER='1797415358';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
-const TN={A:'취향 F&B',B:'야간 주점'};
+const TN={A:'취향 가게',B:'야간 주점'};
 const NOISE=[['A','대학가'],['B','신축 상가·지산'],['C','역세권 복합개발'],['D','정비구역'],['E','외국인 상권'],['F','오피스 점심']];
 const VERD=[['real','진짜 흐름'],['mixed','섞임'],['noise','잡음']];
 const TH0={rel:1.5,fr:.25,churn:.9,min:10,min0:4};
@@ -502,7 +502,7 @@ const CH=[
  {t:'A',b:[[127.036,37.534],[127.083,37.553]],y:[2006,2026],h:'건대 앞에서 성수 공장 골목으로',p:'성수권의 새 독립 가게는 화양동(건대 앞)과 자양동에서 성수동 1·2가로 무게가 넘어갔다. 2018~21년에 성수 쪽 몫이 처음으로 절반을 넘었다.',l:['2006~09','2022~26'],bars:[['화양동',36,18],['자양동',45,28],['성수동1가',7,26],['성수동2가',12,28]]},
  {t:'B',b:[[126.99,37.546],[127.027,37.572]],y:[2008,2026],h:'을지로는 밥집보다 술집이 먼저 켜졌다',p:'야간 주점 트랙으로 바꿨다. 을지로3가의 새 독립 주점 비중은 2010~13년 9%에서 2018~21년 31%로 뛰었다. 노포·산업형 골목은 취향 음식점보다 주점 신호로 읽어야 한다. 표본은 구간마다 33~45곳으로 작다.',l:['2010~13','2018~21'],bars:[['을지로3가',9,31],['신당동',39,36],['황학동',6,10]]},
  {t:'A',b:[[126.962,37.524],[127.0,37.556]],y:[2006,2026],h:'이태원에서 해방촌·용리단길로 번지는 중',p:'용산권에서 이태원동 몫이 줄고 해방촌(용산동2가)이 네 배 가까이 늘었다. 해방촌은 지금도 오르는 중이고, 그 낙수가 후암동 골목으로 번진다.',l:['2006~09','2022~26'],bars:[['이태원동',52,34],['한남동',22,25],['해방촌',4,15],['후암동',4,6]]},
- {t:'A',b:SEOUL,y:[2026,2026],h:'지금 켜진 곳, 그리고 정직한 숫자',p:'2022→2026년 기준으로 신호가 켜진 격자 중 12곳을 데스크 조사로 감별했다. 진짜 흐름 2곳, 섞임 6곳, 잡음 4곳. 백테스트 정밀도가 20%라 이 중 2~3곳만 실제로 뜰 것으로 읽는다. 어느 곳인지는 현장에서 기획자가 가린다.',end:true}
+ {t:'A',b:SEOUL,y:[2026,2026],h:'지금 켜진 곳과 실제로 뜰 확률',p:'2022년과 2026년을 비교해 신호가 켜진 격자 중 12곳을 데스크 조사로 감별했다. 진짜 흐름 2곳, 섞임 6곳, 잡음 4곳. 백테스트 정밀도가 20%라 이 중 2~3곳만 실제로 뜰 것으로 읽는다. 어느 곳인지는 현장에서 기획자가 가린다.',end:true}
 ];
 const S={mode:'3d',t:'A',yf:YMAX,play:false,speed:2,sel:null,th:{...TH0},story:-1,intro:true,target:YMAX,pane:'today',dtab:'story',shops:true};
 let D,IN,SC={},LOC={},SALES=null,LAND=null,FL=null,TOT,HIST,map,MAN;const cells=[],byId={};
@@ -656,7 +656,7 @@ function flyCell(c,z=15.6){const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z
 // ---------------------------------------------------------------- time
 function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();if(S.sel&&S.dtab==='num')renderDrawer()}
 let lastY=null;
-function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.value=S.yf.toFixed(2);r.style.setProperty('--p',((S.yf-YMIN)/(YMAX-YMIN)*100)+'%');const n_=YMAX-YMIN+1,w_=100/n_,s_=Math.max(0,S.yf-4-YMIN);$('#winbox').style.left=`${s_*w_}%`;$('#winbox').style.width=`${(S.yf-YMIN-s_+1)*w_}%`;$('#win').textContent=`${Y-4}→${Y} 비교`;
+function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.value=S.yf.toFixed(2);r.style.setProperty('--p',((S.yf-YMIN)/(YMAX-YMIN)*100)+'%');const n_=YMAX-YMIN+1,w_=100/n_,s_=Math.max(0,S.yf-4-YMIN);$('#winbox').style.left=`${s_*w_}%`;$('#winbox').style.width=`${(S.yf-YMIN-s_+1)*w_}%`;$('#win').textContent=`${Y-4}년과 비교`;
  if(Y!==lastY){lastY=Y;[...$('#hist').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('cur',YMIN+i===Y));
   updateShops()}}
 function setPlay(on){S.play=on;$('#pp').innerHTML=on?'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';$('#pp').setAttribute('aria-label',on?'멈춤':'재생')}
@@ -670,7 +670,7 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
 function onPlayEnd(){if(S.intro){S.intro=false;const c=byId['673_1498'];if(c){openCell(c);flyCell(c)}}}
 const stopIntro=()=>{S.intro=false};
 function buildHist(){const h=$('#hist');const mA=Math.max(...HIST.A.slice(4)),mB=Math.max(...HIST.B.slice(4));
- let html='';for(let y=YMIN;y<=YMAX;y++){const i=y-Y0;html+=`<button data-y="${y}" aria-label="${y}년, 취향 F&B ${HIST.A[i]}곳, 야간 주점 ${HIST.B[i]}곳 개업"><i class="a" style="height:${HIST.A[i]/mA*100}%"></i><i class="b" style="height:${HIST.B[i]/mB*100}%"></i></button>`}
+ let html='';for(let y=YMIN;y<=YMAX;y++){const i=y-Y0;html+=`<button data-y="${y}" aria-label="${y}년, 취향 가게 ${HIST.A[i]}곳, 야간 주점 ${HIST.B[i]}곳 개업"><i class="a" style="height:${HIST.A[i]/mA*100}%"></i><i class="b" style="height:${HIST.B[i]/mB*100}%"></i></button>`}
  h.insertAdjacentHTML('beforeend',html);
  let drag=false,raf=0,want=null;const at=e=>{const r=h.getBoundingClientRect();return YMIN-.5+(e.clientX-r.left)/r.width*(YMAX-YMIN+1)};
  const go=()=>{raf=0;if(want!=null)setYear(want)};
@@ -753,7 +753,7 @@ function lede(c,st){
  else if(has(['양식','일식','이국 음식','까페형 음식점','감성주점']))P.push(`요즘 새 가게는 ${top.slice(0,2).join('·')} 중심이다. 카페가 먼저 깔린 뒤 비스트로·바가 따라 들어오는 두 번째 단계의 업종이라, 동네가 '한 끼 하러 가는 곳'으로 바뀌는 중일 수 있다.`);
  else if(top.length)P.push(`요즘 새 가게는 ${top.slice(0,2).join('·')} 중심이다. 뜨는 동네가 처음 거치는 카페·디저트 단계로 읽힌다. 다음에 비스트로나 작은 바가 붙는지가 관건이다.`);
  const L=LOC[c.id]||[];const lb=L.find(r=>r[2]>=2)||L[0];
- if(lb)P.push(lb[2]>=2?`이 구역을 끌고 가는 이름으로는 ${lb[0]}${jo(lb[0],'을','를')} 먼저 본다. 서울에 ${lb[2]}곳까지 늘어난 동네 출신 브랜드${lb[3]?'이고 여기가 출발점이다':'다'}. 검증된 점주가 2호점을 내는 건 상권이 버틸 만하다는 가장 좋은 신호다.`:`이 구역을 끌고 가는 이름으로는 ${lb[0]}(${lb[1]}~)${jo(lb[0],'을','를')} 먼저 본다. 아직 지점을 낸 동네 브랜드는 없어서, 누가 1세대가 될지 정해지지 않은 상태다.`);
+ if(lb)P.push(lb[2]>=2?`이 구역을 끌고 가는 이름으로는 ${lb[0]}${jo(lb[0],'을','를')} 먼저 본다. 서울에 ${lb[2]}곳까지 늘어난 동네 출신 브랜드${lb[3]?'이고 여기가 출발점이다':'다'}. 장사가 된 점주가 근처에 2호점을 낸다면 이 상권이 버틴다고 본 것이다.`:`이 구역을 끌고 가는 이름으로는 ${lb[0]}(${lb[1]}~)${jo(lb[0],'을','를')} 먼저 본다. 아직 지점을 낸 동네 브랜드는 없어서, 누가 1세대가 될지 정해지지 않은 상태다.`);
  const nb=(st.nb||[]).filter(n=>byId[n[0]]&&n[3]>=n[2]*1.2).sort((a,b)=>b[3]-a[3])[0];
  if(nb)P.push(`${nb[1]}km 옆 ${nameOf(byId[nb[0]])} 권역이 4년 새 ${nb[2]}곳에서 ${nb[3]}곳으로 커졌다. 그쪽 임대료가 오르면 열기가 이쪽으로 번질 수 있다.`);
  P.push(st.br.length?`최근 5년 사이 ${st.br.slice(0,2).map(b=>b[0]).join(', ')} 같은 프랜차이즈가 들어왔다. 동네가 이미 '발견'됐다는 뜻이다.`:`최근 5년 동안 들어온 프랜차이즈는 거의 없다. 아직 임대료가 작은 가게를 받아 줄 수 있다는 뜻일 수 있다.`);
@@ -791,7 +791,7 @@ function storyHTML(c,st){
  <p class="mini">굵은 이름은 그 시기에 문을 열어 지금도 영업 중이거나(폐업 표시 없음) 그 시기를 대표하는 가게. 상호는 인허가 그대로.</p></div>
  ${st.old.length?`<div class="sec"><div class="sh"><h3>오래 버틴 가게</h3><span>2015년 이전 개업, 지금 영업</span></div><div class="kv">${st.old.map(o=>`<div><span>${esc(o[0])}</span><i>${o[1]}~ · ${esc(o[2])}</i></div>`).join('')}</div></div>`:''}
  ${st.br.length||st.lost.length?`<div class="sec" style="--c:var(--ink3)"><div class="sh"><h3>들어온 것과 나간 것</h3><span>최근</span></div><div class="kv">${st.br.map(b=>`<div><span>프랜차이즈 ${esc(b[0])}</span><i>${b[1]} 입점</i></div>`).join('')}${st.lost.map(o=>`<div><span>${esc(o[0])}</span><i>${o[1]}~${o[2]} 폐업</i></div>`).join('')}</div></div>`:''}
- ${st.nb.length?`<div class="sec"><div class="sh"><h3>이웃 권역</h3><span>1.2km 안 · 4년 전→지금</span></div><div class="nbl">${st.nb.map(([id,d,a,b])=>{const n=byId[id];return n?`<button data-go="${esc(id)}"><span>${esc(nameOf(n))} <i>${d}km</i></span><i class="${b>a?'up':b<a?'dn':''}">${a}→${b}곳</i></button>`:''}).join('')}</div><p class="mini">옆 권역이 먼저 오르고 여기가 뒤따르면 흐름이 넘어오는 중일 수 있다. 현장에서 길이 이어지는지 확인.</p></div>`:''}
+ ${st.nb.length?`<div class="sec"><div class="sh"><h3>이웃 권역</h3><span>1.2km 안, 4년 전과 지금</span></div><div class="nbl">${st.nb.map(([id,d,a,b])=>{const n=byId[id];return n?`<button data-go="${esc(id)}"><span>${esc(nameOf(n))} <i>${d}km</i></span><i class="${b>a?'up':b<a?'dn':''}">${a}→${b}곳</i></button>`:''}).join('')}</div><p class="mini">옆 권역이 먼저 오르고 여기가 뒤따르면 흐름이 넘어오는 중일 수 있다. 현장에서 길이 이어지는지 확인.</p></div>`:''}
  ${dk&&dk.m?`<div class="sec p"><div class="sh"><h3>데스크 조사 메모</h3><span>현장 미확인</span></div><p class="lede" style="font-size:13.5px;white-space:pre-line">${esc(dk.m)}</p></div>`:''}
  <div class="sec"><div class="sh"><h3>현장에서 볼 것</h3><span>답사 체크</span></div><ul class="checks">${checks(c,st).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
  <div class="sec p"><div class="sh"><h3>제안서에 옮길 문장</h3><span>출처 포함</span></div><div class="cite" id="cite">${esc(citeText(c))}</div><div class="seg2"><button class="btn" id="citeCopy">문장 복사</button></div><p class="mini" id="citeMsg"></p></div>`;
@@ -803,7 +803,7 @@ function numHTML(c){
  const m=(cls,lab,val,sub,on)=>`<div class="m ${cls}${on?' on':''}"><small>${lab}</small><b>${val}</b><em>${sub}</em></div>`;
  const mx=(g,t)=>g&&g.rel!=null?m(t.toLowerCase(),TN[t]+' 배수',fmtX(g.rel),`${g.a}→${g.b}곳 · ${g.on?'신호 켜짐':'기준 '+S.th.rel+'배'}`,g.on):m(t.toLowerCase(),TN[t]+' 배수','–','4년 전 점포가 없음',false);
  const nm=[...(c.names.A||[]).map(x=>[...x,'A']),...(c.names.B||[]).map(x=>[...x,'B'])].sort((a,b)=>b[1]-a[1]).slice(0,12);
- return `<div class="sec"><div class="sh"><h3>기계의 눈</h3><span>${Y-4}→${Y} 인허가 기준</span></div>
+ return `<div class="sec"><div class="sh"><h3>기계의 눈</h3><span>${Y-4}년과 ${Y}년 인허가 비교</span></div>
  <div class="mgrid">${mx(gA,'A')}${mx(gB,'B')}${m('','프랜차이즈 비중',frs==null?'–':Math.round(frs*100)+'%',`${Y}년 영업 중 · 상한 ${Math.round(S.th.fr*100)}%`,false)}${m('','폐업/개업',ch==null?'–':ch.toFixed(2),gA?`${Y-2}~${Y} 취향 F&B ${gA.cl}/${gA.op}곳`:'자료 없음',false)}</div>
  ${spark(c)}
  ${nm.length?`<span class="fl">2022년 이후 문 연 독립 점포</span><div class="names">${nm.map(x=>`<span><span class="dot ${x[2].toLowerCase()}" style="width:6px;height:6px;margin-right:5px"></span>${esc(x[0])}<i>${x[1]}</i></span>`).join('')}</div>`:''}
@@ -861,7 +861,7 @@ function bizHTML(c){if(!SALES||!FL){Promise.all([ensureBiz(),ensureFlow()]).then
  <div class="sec"><div class="sh"><h3>주요 업종</h3><span>매출 비중</span></div>${d.top.map(t=>`<div class="orow"><span>${esc(t[0])}</span><div><i style="width:${t[1]/d.top[0][1]*100}%"></i></div><em>${t[1]}%</em></div>`).join('')}</div>
  <div class="sec"><div class="sh"><h3>언제 쓰나</h3><span>시간대별 매출</span></div><div class="tbars">${d.tb.map((v,i)=>`<div><i style="height:${v/mt*100}%"></i><b>${v}%</b><span>${tbN[i]}</span></div>`).join('')}</div>
  <div class="kv"><div><span>주말 비중</span><i>${d.we}%</i></div><div><span>여성 비중</span><i>${d.fe}%</i></div><div><span>20·30대 비중</span><i>${d.y2}%</i></div><div><span>외식 업종 비중</span><i>${d.fnb}%</i></div></div>
- <p class="mini">서울시 상권분석서비스 추정매출(행정동·업종별, 카드 결제 기반 추정). 행정동 단위라 300m 격자보다 넓다.</p></div>${L}`}
+ <p class="mini">서울시 상권분석서비스 추정매출(행정동·업종별, 카드 결제로 추정). 행정동 단위라 300m 격자보다 넓다.</p></div>${L}`}
 function landHTML(c){if(!LAND)return '';const k=(c.dong||'').split(' ').pop();const r=LAND.d[k];if(!r)return '';const ys=LAND.years;const S_=LAND.seoul;
  const vals=r.filter(v=>v!=null);if(vals.length<2)return '';const mx=Math.max(...vals,...S_.filter(v=>v!=null)),w=300,h=90;const X=i=>i/(ys.length-1)*w,Yv=v=>h-6-(v/mx)*(h-14);
  const path=a=>a.map((v,i)=>v==null?'':`${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).filter(Boolean).map((p,i)=>(i?'L':'M')+p).join('');
@@ -890,10 +890,10 @@ function flowHTML(c){
  <div class="fleg"><span><i style="background:var(--accent)"></i>${FL.asof} ${k==='w'?'평일':'토요일'}</span><span><i style="background:#6E8285"></i>2023년 같은 달</span><span><i style="background:var(--ink);opacity:.35"></i>${k==='w'?'토요일':'평일'}</span></div>
  <p class="mini">가장 붐비는 때는 ${pk}시대. 오는 목적은 일·학교 ${Math.round((pur[0])/ps*100)}%, 놀러·볼일·기타 ${Math.round((pur[1])/ps*100)}%.</p>
  <div class="seg2"><button class="btn" id="fplay">지도에서 하루 흐름 재생</button></div></div>
- <div class="sec"><div class="sh"><h3>어디서 오나</h3><span>동 밖 유입 ${Math.round(ext/T*100)}% · 2023→지금</span></div>
+ <div class="sec"><div class="sh"><h3>어디서 오나</h3><span>동 밖에서 오는 비율 ${Math.round(ext/T*100)}%</span></div>
  ${os.map(o=>{const sh=o.n/ext*100,sh23=ext23?o.n23/ext23*100:0,dd=ext23?sh-sh23:0;return `<div class="orow"><span>${esc(dn(o.c))}</span><div><i style="width:${o.n/mxo*100}%"></i></div><em class="${dd>0.5?'up':dd<-0.5?'dn':''}">${sh.toFixed(1)}%${Math.abs(dd)>=.5?` ${dd>0?'▲':'▼'}`:''}</em></div>`}).join('')}
  <p class="mini">▲▼는 2023년 같은 달보다 몫이 0.5%p 넘게 바뀐 곳. 몫이 커진 동네 사람들이 새로 찾기 시작한 것일 수 있다.</p></div>
- <div class="sec" style="--c:var(--warn)"><div class="sh"><h3>자료의 한계</h3></div><p class="gap">서울 생활이동은 2023년 1월부터만 있다. 그 전 20년 흐름은 인허가로만 본다. 단위는 행정동이라 300m 권역보다 넓다. 표본 날짜는 ${esc(FL.days)}. 목적 코드는 시간대 모양으로 확인한 해석(1 출근, 3 귀가)이다. KT 통신 기반 추정값이라 작은 수는 흔들린다.</p></div>`}
+ <div class="sec" style="--c:var(--warn)"><div class="sh"><h3>자료의 한계</h3></div><p class="gap">서울 생활이동은 2023년 1월부터만 있다. 그 전 20년 흐름은 인허가로만 본다. 단위는 행정동이라 300m 권역보다 넓다. 표본 날짜는 ${esc(FL.days)}. 목적 코드는 시간대 모양으로 확인한 해석(1 출근, 3 귀가)이다. KT 휴대폰 신호로 추정한 값이라 작은 수는 흔들린다.</p></div>`}
 function fchart(a,b,c2){const w=340,h=120,mx=Math.max(...a,...b,...c2)*1.08||1;const X=i=>i/23*w,Y=v=>h-14-v/mx*(h-22);
  const ln=(arr,col,ex)=>`<path d="${arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2" ${ex||''} vector-effect="non-scaling-stroke"/>`;
  return `<svg class="fchart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="시간대별 유입">${[0,6,12,18,23].map(i=>`<text x="${X(i)}" y="${h-2}" font-size="10" fill="#7E9395" text-anchor="${i===0?'start':i===23?'end':'middle'}">${i}시</text>`).join('')}${ln(c2,'rgba(214,236,232,.3)')}${ln(b,'#6E8285','stroke-dasharray="4 3"')}${ln(a,ACC)}</svg>`}
@@ -959,7 +959,7 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  const row=(k,t,p,sw)=>`<button class="lrow" data-k="${k}" aria-pressed="${k==='shops'?S.shops:LS[k]}"><i class="sw" style="${sw}"></i><span><b>${t}</b><small>${p}</small></span></button>`;
  el.innerHTML=`<div class="lh"><span class="lab">도시 읽기 렌즈</span><button id="lensX" aria-label="닫기">×</button></div>
  <p class="lp">기둥은 늘 켜져 있다. 렌즈를 겹쳐서 '왜 여기인가'를 본다.</p>
- ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 = 제2의 ○○ 후보 <b id="hypN">·</b>곳','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
+ ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 ○○ 후보로 본다. <b id="hypN">·</b>곳','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
  ${row('heat','유동인구 온도','서울 생활이동, 시간대별로 각 동에 들어오는 사람. 붉을수록 많다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
  ${row('cr','창작자 작업실','디자인 사무소·갤러리·공방·인쇄소·공연장. 작업실이 가게보다 먼저 온다(홍대·문래·성수 초기)','background:#BB93E6')}
@@ -1000,7 +1000,7 @@ function renderMK(){if(!MK)buildMK();const n=YMAX-Y0+1;const rows=mkRows().slice
  $('#mkList').innerHTML=rows.map((r,i)=>`<button class="mkr${mkSel.includes(r.k)?' on':''}" data-k="${esc(r.k)}"><span class="rk">${i+1}</span><span class="nm"><b>${esc(r.short)}</b><small>${esc(r.gu)} · 독립 가게 ${r.now}곳 · 프랜차이즈 ${Math.round(r.fr)}%</small></span>${mkSpark(r)}<span class="px"><b>${r.ix[n-1].toFixed(1)}</b><em class="${(r[mkSort==='d1'?'d1':'mom']||0)>=0?'up':'dn'}">${mpct(mkSort==='d1'?r.d1:r.mom)}</em></span></button>`).join('');
  $('#mkChart').innerHTML=mkChart();
  $('#mkChart').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mkSel=mkSel.filter(k=>k!==b.dataset.rm);renderMK()})}
-function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id='mk';el.className='mk';el.innerHTML=`<div class="mkh"><div><span class="lab">CITY FLOW 지수</span><h2>동네 주가판</h2><p>지수 = 서울 전체 독립 가게 중 이 동네 몫(만분율). 주가처럼 오르면 사람들이 이 동네에 가게를 더 내고 있다는 뜻이다. 독립 가게 8곳 이상인 법정동만.</p></div><button id="mkX" aria-label="지도로 돌아가기">지도로 ×</button></div>
+function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id='mk';el.className='mk';el.innerHTML=`<div class="mkh"><div><span class="lab">CITY FLOW 지수</span><h2>동네 주가판</h2><p>지수는 서울 전체 독립 가게 가운데 이 동네가 차지하는 몫이다(만분율). 주가처럼 오르면 사람들이 이 동네에 가게를 더 내고 있다는 뜻이다. 독립 가게 8곳 이상인 법정동만.</p></div><button id="mkX" aria-label="지도로 돌아가기">지도로 ×</button></div>
  <div class="mkb"><div class="mkl"><div class="mkctl"><div class="seg" id="mkSort"><button data-s="mom" aria-pressed="true">4년 상승률</button><button data-s="d1" aria-pressed="false">1년 변동</button><button data-s="ix" aria-pressed="false">지수 크기</button></div><div class="seg" id="mkTr"><button data-t="A" aria-pressed="true">취향 가게</button><button data-t="B" aria-pressed="false">밤 골목</button></div></div><div id="mkList" class="mkls"></div></div>
  <div class="mkr2"><div id="mkChart"></div><div class="mknote"><b>읽는 법</b><p>4년 상승률이 높고 지수가 아직 작은 동네가 '제2의 ○○' 후보다. 지수가 크고 상승률이 꺾이면 과열이나 정점일 수 있다. 백테스트에서 4년 새 1.5배 오른 동네가 6년 안에 목적지가 된 비율은 약 5곳 중 1곳이다. 숫자는 출발점이고 판정은 답사로.</p><button class="btn" id="mkOpen" hidden>이 동네 지도에서 보기</button></div></div></div>`;
   document.body.appendChild(el);
@@ -1018,26 +1018,26 @@ const FILMS=[
   {y:2008,c:[126.9226,37.5536],z:14.6,p:55,b:-5,h:'서교동이 정점을 찍다',x:'홍대권에서 새로 연 독립 가게의 절반 넘게(51%)가 서교동에 몰렸다. 반경 안 {n}곳. 사람이 몰리면 임대료가 따라온다.'},
   {y:2014,c:[126.9246,37.5605],z:15,p:58,b:20,h:'철길이 공원이 되다',x:'경의선 폐선 부지가 숲길로 바뀌며 연남동 주택가 1층이 열린다. 서교의 높은 임대료를 피해 온 가게들이 골목 안쪽으로 들어온다. 연남 반경 {n}곳.'},
   {y:2016,c:[126.9055,37.5560],z:15,p:58,b:-30,h:'망원동, 시장 옆 골목',x:'연남 다음은 한강 쪽 망원. 망원시장이라는 생활 앵커 옆에 작은 카페와 식당이 붙는다. 반경 {n}곳.'},
-  {y:2026,c:[126.9170,37.5580],z:13.6,p:50,b:-10,h:'열기는 서쪽으로 흘렀다',x:'새 가게 몫은 서교 51%에서 27%로 줄고, 연남은 4%에서 22%, 망원은 5%에서 14%로 늘었다. 임대료 낙수가 경계를 한 칸씩 밀어낸 전형적인 확장형이다.'}]},
+  {y:2026,c:[126.9170,37.5580],z:13.6,p:50,b:-10,h:'열기는 서쪽으로 흘렀다',x:'새 가게 몫은 서교 51%에서 27%로 줄고, 연남은 4%에서 22%, 망원은 5%에서 14%로 늘었다. 홍대 임대료가 오를 때마다 가게들이 한 블록씩 바깥으로 밀려난 셈이다.'}]},
  {k:'seongsu',n:'성수',sub:'건대 앞에서 공장 골목으로',t:'A',s:[
   {y:2004,c:[127.0705,37.5445],z:14.4,p:50,b:-10,h:'처음엔 건대 앞이었다',x:'성수권 새 독립 가게의 절반(49%)이 화양동 건대 앞 먹자골목에 있었다. 반경 {n}곳. 성수동은 구두 공방과 인쇄·금속 공장의 동네였다.'},
   {y:2012,c:[127.0560,37.5430],z:15,p:60,b:15,h:'공장과 창고가 비기 시작하다',x:'제조업이 빠진 넓은 공장·창고가 싸게 남는다. 디자이너와 로스터리가 큰 공간을 찾아 들어온다. 반경 {n}곳.'},
   {y:2016,c:[127.0447,37.5445],z:15.2,p:60,b:-15,h:'서울숲 옆, 성수1가',x:'서울숲이라는 앵커와 리노베이션 공장 카페가 만나 성수가 목적지가 된다. 반경 {n}곳. 장소 자산을 연출해 사람을 부르는 유형이다.'},
-  {y:2026,c:[127.0520,37.5440],z:13.8,p:50,b:-5,h:'지금의 성수',x:'성수1가 몫은 18%에서 35%로, 건대 앞은 49%에서 21%로. 팝업과 대형 브랜드가 들어와도 공실률은 2.5%(2025년 4분기)로 낮다. 다만 이제는 들어갈 때가 아니라 기준 사례로 쓸 때다.'}]},
+  {y:2026,c:[127.0520,37.5440],z:13.8,p:50,b:-5,h:'지금의 성수',x:'성수1가 몫은 18%에서 35%로, 건대 앞은 49%에서 21%로. 팝업과 대형 브랜드가 들어와도 공실률은 2.5%(2025년 4분기)로 낮다. 새로 들어가기엔 늦었고, 다른 동네를 잴 때 기준으로 쓴다.'}]},
  {k:'euljiro',n:'을지로',sub:'인쇄 골목의 밤',t:'B',s:[
   {y:2005,c:[126.9920,37.5662],z:15,p:55,b:0,h:'낮에는 인쇄소, 밤에는 노가리',x:'을지로3가 골목은 인쇄·조명 가게와 오래된 맥줏집의 동네. 반경 밤 골목 가게 {n}곳. 노포가 남아 있다는 건 임대료가 아직 버틸 만하다는 뜻이다.'},
   {y:2016,c:[126.9935,37.5670],z:15.6,p:62,b:25,h:'2층과 지하에 문이 열리다',x:'간판도 없는 2층·지하에 작은 바와 카페가 생긴다. 찾아가야 보이는 가게가 오히려 사람을 부른다. 반경 {n}곳.'},
-  {y:2019,c:[126.9920,37.5662],z:15,p:58,b:-20,h:'힙지로가 되다',x:'노포와 새 술집이 한 골목에 겹치는 이중 시간대 상권. 반경 {n}곳. 낮의 산업과 밤의 소비가 같이 사는 유형이다.'},
-  {y:2026,c:[126.9945,37.5680],z:14.6,p:50,b:0,h:'재개발이라는 변수',x:'세운 일대 재개발이 골목의 물리적 여백을 줄이고 있다. 노포가 사라지면 이 동네의 이야기도 같이 사라진다. 지금 반경 {n}곳.'}]},
+  {y:2019,c:[126.9920,37.5662],z:15,p:58,b:-20,h:'힙지로가 되다',x:'노포와 새 술집이 한 골목에 겹치는 이중 시간대 상권. 반경 {n}곳. 낮엔 인쇄소가, 밤엔 술집이 같은 골목을 쓴다.'},
+  {y:2026,c:[126.9945,37.5680],z:14.6,p:50,b:0,h:'재개발이라는 변수',x:'세운 일대 재개발이 골목의 낡고 싼 건물을 줄이고 있다. 노포가 헐리면 이 골목을 찾을 이유도 줄어든다. 지금 반경 {n}곳.'}]},
  {k:'yongsan',n:'용산권',sub:'이태원에서 해방촌·용리단길로',t:'A',s:[
   {y:2008,c:[126.9946,37.5345],z:14.6,p:55,b:0,h:'이태원이 중심이던 때',x:'용산권 새 독립 가게의 47%가 이태원동. 반경 {n}곳. 외국 음식과 밤 문화의 동네.'},
   {y:2017,c:[126.9870,37.5435],z:15.4,p:60,b:-25,h:'언덕 위 해방촌',x:'이태원 임대료를 피해 남산 자락 해방촌 구옥에 작은 가게들이 오른다. 반경 {n}곳. 경사가 확장을 늦추지만 그만큼 오래 간다.'},
-  {y:2021,c:[126.9720,37.5300],z:15,p:58,b:10,h:'용리단길',x:'용산 업무지구와 신축 오피스 옆 구옥 골목. 앵커 자본과 평일 직장인 수요가 같이 만든 압축 발화. 반경 {n}곳.'},
+  {y:2021,c:[126.9720,37.5300],z:15,p:58,b:10,h:'용리단길',x:'용산 업무지구와 신축 오피스 옆 구옥 골목. 큰 회사 사옥과 평일 직장인 수요가 몇 년 만에 골목을 띄웠다. 반경 {n}곳.'},
   {y:2026,c:[126.9830,37.5380],z:13.8,p:50,b:-5,h:'번지는 중',x:'이태원 몫은 47%에서 32%로, 해방촌은 6%에서 18%로. 아직 올라가는 중이라 다음 칸이 어디일지 보는 게 기획자의 일이다.'}]},
  {k:'garosu',n:'가로수길',sub:'뜨고 지는 한 바퀴',t:'A',s:[
   {y:2003,c:[127.0230,37.5205],z:15,p:58,b:-15,h:'갤러리와 작은 카페',x:'신사동 가로수길은 화랑과 작은 디자이너 숍의 길이었다. 반경 {n}곳.'},
   {y:2010,c:[127.0230,37.5205],z:15.4,p:60,b:10,h:'모두가 아는 길',x:'방송과 SNS로 전국구가 된다. 반경 {n}곳. 사람이 몰리자 대형 브랜드 플래그십이 1층을 사들인다.'},
-  {y:2026,c:[127.0230,37.5205],z:14.8,p:55,b:-10,h:'공실률 45%',x:'2025년 4분기 공실률 45.2%. 반경 {n}곳. 1세대 가게가 떠나고 브랜드만 남으면 동네의 이유가 사라진다. 다음 동네를 볼 때 피해야 할 끝장면이다.'}]}
+  {y:2026,c:[127.0230,37.5205],z:14.8,p:55,b:-10,h:'공실률 45%',x:'2025년 4분기 공실률 45.2%. 반경 {n}곳. 1세대 가게가 떠나고 브랜드 매장만 남자 사람도 빠졌다. 다음 동네에서 이 장면이 보이면 끝물로 읽는다.'}]}
 ];
 let FP=null;
 function filmN(sc,t){const R=.006;let n=0;const i=Math.round(sc.y)-Y0;for(const c of cells){if(Math.abs(c.lon-sc.c[0])>R*1.25||Math.abs(c.lat-sc.c[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
@@ -1072,7 +1072,7 @@ let onbI=0;
 function showOnb(force){if(!force){try{if(localStorage.getItem('cfm-onb-skip')===new Date().toDateString())return}catch(e){}}
  onbI=0;let el=$('#onb');if(!el){el=document.createElement('div');el.id='onb';el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','CITY FLOW MAP 안내');document.body.appendChild(el)}
  el.hidden=false;drawOnb()}
-function onbVis(v){const C={hero:`<div class="ov hero"><b>CITY<br>FLOW<br>MAP</b><span>서울 2000→2026</span></div>`,
+function onbVis(v){const C={hero:`<div class="ov hero"><b>CITY<br>FLOW<br>MAP</b><span>서울 2000~2026</span></div>`,
  col:`<div class="ov col">${[3,5,4,8,6,11,7,14,9].map((h,i)=>`<i style="height:${h*7}px;${i===7?'background:#FF6A3C':''}"></i>`).join('')}</div>`,
  time:`<div class="ov time">${Array.from({length:14},(_,i)=>`<i style="height:${10+i*3+(i%3)*6}px"></i>`).join('')}<em></em></div>`,
  lens:`<div class="ov lens"><i style="background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)"></i><i style="background:#BB93E6"></i><i style="background:#E7B349"></i><i style="background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)"></i></div>`,
