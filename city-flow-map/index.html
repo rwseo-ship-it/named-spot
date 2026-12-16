@@ -466,6 +466,14 @@ body.dopen .fbar{left:calc(50% - 200px)}
  .tb-top{flex-wrap:nowrap;gap:10px}.lit{width:auto;margin-left:auto;font-size:12px;white-space:nowrap}.lit b{font-size:18px}
  .yr span{display:none}.ticks{font-size:10px}
 }
+.fcard{width:320px}
+.fph{margin:-14px -16px 12px;border-radius:13px 13px 0 0;overflow:hidden;background:var(--sunk)}
+.fph img{display:block;width:100%;height:170px;object-fit:cover;animation:kb 9s ease-out both}
+.fph figcaption{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-size:11px;color:var(--ink3);background:rgba(0,0,0,.35)}
+.fph a{color:var(--ink3);pointer-events:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (max-width:760px){.fcard{width:260px}.fph img{height:120px}}
+@media (prefers-reduced-motion:reduce){.fph img{animation:none}}
 </style>
 </head>
 <body>
@@ -549,7 +557,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797441648';
+const VER='1797442212';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1106,6 +1114,7 @@ function openMK(){if(!$('#mk')){const el=document.createElement('section');el.id
 function closeMK(){$('#mk').hidden=true;document.body.classList.remove('mkopen');document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===S.pane))}
 
 // ---------------------------------------------------------------- 상권 이야기 영상 (카드 + 카메라)
+const FPH={"hongdae": [["Hongdae Playground.JPG", "홍대 놀이터 앞 거리(2012)", "Michaela den", "CC BY-SA 3.0"], ["Hongdae Party District at Night, Seoul.jpg", "밤의 홍대 앞(2014)", "Ken Eckert", "CC BY-SA 4.0"], ["Yeonnam-dong Gyeongui Line Forest Park (2).jpg", "연남동 경의선숲길(2018)", "한국관광공사 이범수", "공공누리 1유형"], ["Mercado Mangwon en Seúl.jpg", "망원시장(2023)", "Enamoradadecorea", "CC0"], ["연남동 (20240803) 2.jpg", "연남동 골목(2024)", "azer0", "CC BY 2.0 KR"]], "seongsu": [["From Seoul subway (first half or 2013) 18.JPG", "건대입구 쪽 2호선 고가(2013)", "Piotrus", "CC BY-SA 3.0"], ["A closed shop in Seongsu-dong.jpg", "성수동 옛 공장 건물(2020)", "CartoonChess", "CC BY-SA 4.0"], ["Seoulforest path01.jpg", "서울숲(2009)", "Enigma7seven", "CC BY-SA 3.0"], ["Seongsu-dong storefronts.jpg", "지금의 성수동 가게들(2022)", "CartoonChess", "CC BY-SA 4.0"]], "euljiro": [["A printing company in Euljiro printing alley.jpg", "을지로 인쇄 골목의 인쇄소(2021)", "Aaaatu", "CC BY-SA 4.0"], null, ["Night of Euljiro Alley.jpg", "을지로 노가리 골목의 밤(2023)", "서울관광재단", "공공누리 1유형"], ["Korea-Sewoon Sangga-01.jpg", "세운상가(2008)", "themaum", "CC BY-SA 2.0"]], "yongsan": [["Itaewon Nov 2020.jpg", "이태원 거리(2020)", "Bonnielou2013", "CC BY-SA 4.0"], ["Seoul-Yongsan.gu-01.jpg", "남산 자락 해방촌 언덕(2006)", "m-louis", "CC BY-SA 2.0"], null, ["Haebangchon (55192500745).jpg", "해방촌 신흥시장(2026)", "이정우/문화체육관광부", "CC BY-SA 4.0"]], "garosu": [["Sinsadong Garosu-gil Road.jpg", "신사동 가로수길(2017)", "IR Studio", "공공누리 1유형"], ["Garosu-gil at night.jpg", "가로수길의 밤(2009)", "sellyourseoul", "CC BY 2.0"], null]};
 const FILMS=[
  {k:'hongdae',n:'홍대권',sub:'서교에서 연남·망원으로',t:'A',s:[
   {y:2000,c:[126.9226,37.5536],z:14.2,p:50,b:-20,h:'2000년, 홍대 앞',x:'싼 임대료와 미대생, 작은 클럽과 공연장. 지금 반경 600m 안 독립 취향 가게는 {n}곳. 이 동네를 처음 만든 건 가게보다 작업실과 무대였다.'},
@@ -1135,7 +1144,7 @@ const FILMS=[
 ];
 let FP=null;
 function filmN(sc,t){const R=.006;let n=0;const i=Math.round(sc.y)-Y0;for(const c of cells){if(Math.abs(c.lon-sc.c[0])>R*1.25||Math.abs(c.lat-sc.c[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
-function filmCard(f,i){const sc=f.s[i];const el=document.createElement('div');el.className='fcard';el.innerHTML=`<span class="fk">${f.n} · ${i+1}/${f.s.length}</span><b class="fy">${sc.y}</b><h4>${esc(sc.h)}</h4><p>${esc(sc.x.replace('{n}',filmN(sc,f.t)))}</p>`;return el}
+function filmCard(f,i){const sc=f.s[i];const el=document.createElement('div');el.className='fcard';const ph=(FPH[f.k]||[])[i];el.innerHTML=`${ph?`<figure class="fph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(ph[0])}?width=640" alt="${esc(ph[1])}" loading="eager" onerror="this.parentNode.remove()"><figcaption>${esc(ph[1])}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ph[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">사진 ${esc(ph[2])} · ${esc(ph[3])}</a></figcaption></figure>`:''}<span class="fk">${f.n} · ${i+1}/${f.s.length}</span><b class="fy">${sc.y}</b><h4>${esc(sc.h)}</h4><p>${esc(sc.x.replace('{n}',filmN(sc,f.t)))}</p>`;return el}
 function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro();closeDrawer();stopFilm(true);document.body.classList.add('filming');if(!$('#fbar')){const b=document.createElement('div');b.id='fbar';b.className='fbar float';document.body.appendChild(b)}
  setTrack(f.t);FP={f,i,t:null,paused:false};showScene()}
 function showScene(){const {f,i}=FP;const sc=f.s[i];if(FP.mk)FP.mk.remove();
