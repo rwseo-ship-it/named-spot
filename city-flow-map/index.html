@@ -732,13 +732,13 @@ function flowHTML(c){
  const pur=f.p[k];const ps=sum(pur);
  return `<div class="sec p"><div class="sh"><h3>이 동으로 오는 사람</h3><span>${esc(FL.dong[adm]?FL.dong[adm][0].split(' ').pop():'')} · 귀가 제외</span></div>
  <div class="seg sm" id="fday" style="margin-bottom:12px"><button data-k="w" aria-pressed="${k==='w'}">평일</button><button data-k="s" aria-pressed="${k==='s'}">토요일</button></div>
- <div class="mgrid">${`<div class="m"><small>하루 들어오는 이동</small><b>${Math.round(T).toLocaleString()}</b><em>${FL.asof} ${k==='w'?'평일':'토요일'} 하루 평균</em></div><div class="m${ch!=null&&ch>0?' on':''}"><small>2023년 같은 달 대비</small><b>${ch==null?'–':(ch>0?'+':'')+ch+'%'}</b><em>${Math.round(T23).toLocaleString()}건 → ${Math.round(T).toLocaleString()}건</em></div>`}</div>
+ <div class="mgrid">${`<div class="m"><small>하루 들어오는 이동</small><b>${Math.round(T).toLocaleString()}</b><em>${FL.asof} ${k==='w'?'평일':'토요일'} 하루 평균</em></div><div class="m${ch!=null&&ch>0?' on':''}"><small>2023년 같은 달 대비</small><b>${ch==null?'–':(ch>0?'+':'')+ch+'%'}</b><em>${T23>0?Math.round(T23).toLocaleString()+'건 → '+Math.round(T).toLocaleString()+'건':'2023년 토요일 자료는 아직 없음'}</em></div>`}</div>
  ${fchart(tot,cmp,f[k==='w'?'s':'w'])}
  <div class="fleg"><span><i style="background:var(--accent)"></i>${FL.asof} ${k==='w'?'평일':'토요일'}</span><span><i style="background:#9AA5A6"></i>2023년 같은 달</span><span><i style="background:var(--ink);opacity:.35"></i>${k==='w'?'토요일':'평일'}</span></div>
  <p class="mini">가장 붐비는 때는 ${pk}시대. 오는 목적은 일·학교 ${Math.round((pur[0])/ps*100)}%, 놀러·볼일·기타 ${Math.round((pur[1])/ps*100)}%.</p>
  <div class="seg2"><button class="btn" id="fplay">지도에서 하루 흐름 재생</button></div></div>
  <div class="sec"><div class="sh"><h3>어디서 오나</h3><span>동 밖 유입 ${Math.round(ext/T*100)}% · 2023→지금</span></div>
- ${os.map(o=>{const sh=o.n/ext*100,sh23=ext23?o.n23/ext23*100:0,dd=sh-sh23;return `<div class="orow"><span>${esc(dn(o.c))}</span><div><i style="width:${o.n/mxo*100}%"></i></div><em class="${dd>0.5?'up':dd<-0.5?'dn':''}">${sh.toFixed(1)}%${Math.abs(dd)>=.5?` ${dd>0?'▲':'▼'}`:''}</em></div>`}).join('')}
+ ${os.map(o=>{const sh=o.n/ext*100,sh23=ext23?o.n23/ext23*100:0,dd=ext23?sh-sh23:0;return `<div class="orow"><span>${esc(dn(o.c))}</span><div><i style="width:${o.n/mxo*100}%"></i></div><em class="${dd>0.5?'up':dd<-0.5?'dn':''}">${sh.toFixed(1)}%${Math.abs(dd)>=.5?` ${dd>0?'▲':'▼'}`:''}</em></div>`}).join('')}
  <p class="mini">▲▼는 2023년 같은 달보다 몫이 0.5%p 넘게 바뀐 곳. 몫이 커진 동네 사람들이 새로 찾기 시작한 것일 수 있다.</p></div>
  <div class="sec" style="--c:var(--warn)"><div class="sh"><h3>자료의 한계</h3></div><p class="gap">서울 생활이동은 2023년 1월부터만 있다. 그 전 20년 흐름은 인허가로만 본다. 단위는 행정동이라 300m 권역보다 넓다. 표본 날짜는 ${esc(FL.days)}. 목적 코드는 시간대 모양으로 확인한 해석(1 출근, 3 귀가)이다. KT 통신 기반 추정값이라 작은 수는 흔들린다.</p></div>`}
 function fchart(a,b,c2){const w=340,h=120,mx=Math.max(...a,...b,...c2)*1.08||1;const X=i=>i/23*w,Y=v=>h-14-v/mx*(h-22);
