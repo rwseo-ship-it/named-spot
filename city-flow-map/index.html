@@ -474,6 +474,9 @@ body.dopen .fbar{left:calc(50% - 200px)}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (max-width:760px){.fcard{width:260px}.fph img{height:120px}}
 @media (prefers-reduced-motion:reduce){.fph img{animation:none}}
+.lleg{display:flex;justify-content:space-between;margin:-2px 2px 8px 34px;padding-top:4px;font:600 10.5px/1 var(--cond);color:var(--ink3);border-top:3px solid transparent;border-image:linear-gradient(90deg,#1d2b4a,#3d5fa8,#8f7bd6,#e98ab8,#ffd3a3) 1}
+.lleg[hidden]{display:none}
+.lleg.heat{border-image:linear-gradient(90deg,rgba(255,224,138,.5),#FFC15A,#FF8A3C,#E8452C,#B31535,#7A0C2A) 1}
 </style>
 </head>
 <body>
@@ -557,7 +560,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797442316';
+const VER='1797443384';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -671,7 +674,7 @@ function buildStyle(){
   {id:'hwy',type:'line',source:'v','source-layer':'roads',filter:['==',kind,'hwy'],paint:{'line-color':'#4A4230','line-width':zi([[7,.6],[9,1.2],[12,2.6],[14,6],[18,28]])}},
   {id:'rail',type:'line',source:'v','source-layer':'roads',minzoom:10,filter:['==',kind,'rail'],paint:{'line-color':'#3D4A4C','line-width':zi([[10,.6],[15,1.6]]),'line-dasharray':[5,2]}},
   {id:'gu',type:'line',source:'v','source-layer':'bounds',paint:{'line-color':'#4C6266','line-width':zi([[9,.8],[14,1.6]]),'line-dasharray':[3,2],'line-opacity':.8}},
-  {id:'heat',type:'heatmap',source:'heat',layout:{visibility:'none'},paint:{'heatmap-weight':['interpolate',['linear'],['get','w'],0,0,60,.3,200,.75,450,1],'heatmap-intensity':zi([[9,.55],[12,.8],[15,1.3]],1),'heatmap-radius':zi([[9,14],[12,34],[14,70],[16,140]],1.6),'heatmap-opacity':.78,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(0,0,0,0)',.12,'rgba(255,224,138,.35)',.35,'#FFC15A',.55,'#FF8A3C',.75,'#E8452C',.92,'#B31535',1,'#7A0C2A']}},
+  {id:'heat',type:'heatmap',source:'heat',layout:{visibility:'none'},paint:{'heatmap-weight':['interpolate',['linear'],['get','w'],0,0,60,.3,200,.75,450,1],'heatmap-intensity':zi([[9,.35],[12,1],[14,2],[16,2.6]],1),'heatmap-radius':zi([[9,5],[12,14],[14,38],[16,90]],1.6),'heatmap-opacity':.78,'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(0,0,0,0)',.12,'rgba(255,224,138,.35)',.35,'#FFC15A',.55,'#FF8A3C',.75,'#E8452C',.92,'#B31535',1,'#7A0C2A']}},
   {id:'hyp',type:'fill',source:'hyp',layout:{visibility:'none'},paint:{'fill-color':['match',['get','n'],2,'#4A2316',3,'#A8401E',4,'#FF6A3C','#FFD08A'],'fill-opacity':['match',['get','n'],2,.45,3,.6,.85],'fill-outline-color':'rgba(0,0,0,.5)'}},
   {id:'cell2d',type:'fill',source:'cells2d',layout:{visibility:'none'},paint:{'fill-color':['case',['==',['get','t'],'B'],colExpr('B'),colExpr('A')],'fill-opacity':zi([[10,.85],[14,.55],[16,.12]],1),'fill-outline-color':'rgba(0,0,0,.45)'}},
   {id:'ring',type:'line',source:'cells2d',filter:['==',['get','on'],1],paint:{'line-color':ACC,'line-width':zi([[10,1.2],[15,2.6]],1),'line-opacity':zi([[10,.95],[16,.5]],1)}},
@@ -963,7 +966,7 @@ function bizHTML(c){if(!SALES||!FL){Promise.all([ensureBiz(),ensureFlow()]).then
  <div class="sec"><div class="sh"><h3>언제 쓰나</h3><span>시간대별 매출</span></div><div class="tbars">${d.tb.map((v,i)=>`<div><i style="height:${v/mt*100}%"></i><b>${v}%</b><span>${tbN[i]}</span></div>`).join('')}</div>
  <div class="kv"><div><span>주말 비중</span><i>${d.we}%</i></div><div><span>여성 비중</span><i>${d.fe}%</i></div><div><span>20·30대 비중</span><i>${d.y2}%</i></div><div><span>외식 업종 비중</span><i>${d.fnb}%</i></div></div>
  <p class="mini">서울시 상권분석서비스 추정매출(행정동·업종별, 카드 결제로 추정). 행정동 단위라 300m 격자보다 넓다.</p></div>${L}`}
-function landHTML(c){if(!LAND)return '';const k=(c.dong||'').split(' ').pop();const r=LAND.d[k];if(!r)return '';const ys=LAND.years;const S_=LAND.seoul;
+function landHTML(c){if(!LAND)return '';const k=LAND.d[c.dong]?c.dong:(c.dong||'').split(' ').pop();const r=LAND.d[k];if(!r)return '';const ys=LAND.years;const S_=LAND.seoul;
  const vals=r.filter(v=>v!=null);if(vals.length<2)return '';const mx=Math.max(...vals,...S_.filter(v=>v!=null)),w=300,h=90;const X=i=>i/(ys.length-1)*w,Yv=v=>h-6-(v/mx)*(h-14);
  const path=a=>a.map((v,i)=>v==null?'':`${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).filter(Boolean).map((p,i)=>(i?'L':'M')+p).join('');
  const li=r.length-1-[...r].reverse().findIndex(v=>v!=null),fi=r.findIndex(v=>v!=null);const now=r[li],ago=r.findIndex((v,i)=>i>=li-5&&v!=null);
@@ -1029,7 +1032,7 @@ function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=el/H
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}})})}
 
 // ---------------------------------------------------------------- lenses (도시 읽기 렌즈)
-let LENS=null,HEAT=null;const LS={cr:false,old:false,heat:false,hyp:false,poi:true};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
+let LENS=null,HEAT=null;const LS={cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
 const HYP=[
  ['취향 가게 신호','독립 양식·일식·카페가 4년 새 서울 몫 1.5배+'],
  ['창작자 작업실','디자인·갤러리·공방·인쇄·공연장 3곳+'],
@@ -1041,32 +1044,34 @@ function hypOf(c){const l=LENS&&LENS[c.id];if(!l)return null;const g=sig(c,'A',Y
 function ensureLens(){if(LENS)return Promise.resolve();return Promise.all([getJSON('lens.json'),ensureFlow()]).then(([l])=>{LENS=l}).catch(()=>{LENS={}})}
 function updateHyp(){if(!map||!LENS)return;const f=[];for(const c of cells){const h=hypOf(c);if(!h)continue;const n=h.filter(Boolean).length;if(n<2)continue;
  f.push({type:'Feature',properties:{n,id:c.id},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,146,0)}})}
- map.getSource('hyp').setData({type:'FeatureCollection',features:f});$('#hypN').textContent=f.filter(x=>x.properties.n>=4).length}
-function buildHeat(){if(HEAT||!FL)return;const by={};for(const id in FL.cell){const a=FL.cell[id];(by[a]=by[a]||[]).push(id)}
- HEAT=[];for(const a in FL.d){const ids=(by[a]||[]).filter(i=>byId[i]);const d=FL.d[a];
-  if(ids.length)ids.forEach(i=>HEAT.push({c:[byId[i].lon,byId[i].lat],d,k:1/ids.length}));else if(FL.dong[a])HEAT.push({c:[FL.dong[a][1],FL.dong[a][2]],d,k:1})}}
-function updateHeat(){if(!map||!LS.heat)return;buildHeat();if(!HEAT)return;const h=Math.floor(heatH);
- map.getSource('heat').setData({type:'FeatureCollection',features:HEAT.map(p=>({type:'Feature',properties:{w:(p.d[heatDay]||p.d.w)[h]*p.k},geometry:{type:'Point',coordinates:p.c}}))});
- $('#heatClk').textContent=`${String(h).padStart(2,'0')}:00`;$('#heatR').value=h}
-function setLens(k,on){LS[k]=on;const L={cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
+ map.getSource('hyp').setData({type:'FeatureCollection',features:f});$('#hypN').textContent=f.filter(x=>x.properties.n>=4).length+'곳'}
+let POP=null;function buildHeat(){return POP?Promise.resolve():getJSON('pop.json').then(d=>{POP=d;map.getSource('heat').setData({type:'FeatureCollection',features:d.p.map(p=>{const pr={};p[2].forEach((v,k)=>pr['w'+k]=v);p[3].forEach((v,k)=>pr['s'+k]=v);return {type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[p[0],p[1]]}}})})}).catch(()=>{$('#heatClk').textContent='자료 없음'})}
+function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
+ map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
+ $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h})}
+function setLens(k,on){LS[k]=on;const L={land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
- if(k==='heat'){$('#heatCtl').hidden=!on;if(on)ensureFlow().then(()=>{updateHeat()});else heatPlay=false}
+ if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on)updateHeat();else heatPlay=false}
  if(k==='heat'||k==='hyp'){const dim=LS.heat||LS.hyp;
   ['cell3d','cell2d','ring'].forEach(l=>map.setPaintProperty(l,l==='cell3d'?'fill-extrusion-opacity':l==='ring'?'line-opacity':'fill-opacity',dim?(LS.hyp&&!LS.heat?.08:.15):(l==='cell3d'?zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1):l==='ring'?zi([[10,.95],[16,.5]],1):zi([[10,.85],[14,.55],[16,.12]],1))))}
  if(k==='hyp'&&on)ensureLens().then(updateHyp);
+ if(k==='land'){$('#landLeg').hidden=!on;if(on)ensureBiz().then(buildLand)}
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
 function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;const h=Math.floor(heatH);if(h!==updateHeat._h){updateHeat._h=h;updateHeat()}}
 function buildLens(){const el=document.createElement('div');el.id='lensP';el.className='lensp float';el.hidden=true;
  const row=(k,t,p,sw)=>`<button class="lrow" data-k="${k}" aria-pressed="${k==='shops'?S.shops:LS[k]}"><i class="sw" style="${sw}"></i><span><b>${t}</b><small>${p}</small></span></button>`;
  el.innerHTML=`<div class="lh"><span class="lab">도시 읽기 렌즈</span><button id="lensX" aria-label="닫기">×</button></div>
  <p class="lp">기둥은 늘 켜져 있다. 렌즈를 겹쳐서 '왜 여기인가'를 본다.</p>
- ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>곳','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
- ${row('heat','유동인구 온도','서울 생활이동, 시간대별로 각 동에 들어오는 사람. 붉을수록 많다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
+ ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
+ ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
+ <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
  <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
  ${row('cr','창작자 작업실','디자인 사무소·갤러리·공방·인쇄소·공연장. 작업실이 가게보다 먼저 온다(홍대·문래·성수 초기)','background:#F28DB2')}
  ${row('old','노포','2005년 이전부터 영업 중인 독립 가게. 남아 있으면 임대료가 버틸 만하고 장소의 이야기가 있다(을지로·익선)','background:#E7B349')}
  ${row('shops','가게 점','영업 중인 음식점. 흰 점은 프랜차이즈. 흰 점이 골목 안까지 들어오면 늦은 신호','background:#3FC3B4')}
+ ${row('land','땅값 온도','동네별 평당 거래가(아파트 빼고 단독·연립·오피스텔, 2024~26 중앙값). <span id="landTop"></span>','background:linear-gradient(90deg,#1d2b4a,#3d5fa8,#8f7bd6,#e98ab8,#ffd3a3)')}
+ <div id="landLeg" class="lleg" hidden><span>1,500</span><span>2,500</span><span>3,500</span><span>5,000</span><span>8,000만원+</span></div>
  ${row('poi','랜드마크·브랜드','역·공원·문화시설·브랜드 매장. 앵커가 어디 있는지','background:#62A8DA')}`;
  document.body.appendChild(el);
  el.addEventListener('click',e=>{const b=e.target.closest('.lrow');if(b){const k=b.dataset.k;setLens(k,!(k==='shops'?S.shops:LS[k]))}});
@@ -1076,6 +1081,16 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  $('#heatDay').onclick=e=>{const b=e.target.closest('button');if(!b)return;heatDay=b.dataset.d;$('#heatDay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateHeat()};
  const sb=$('#shopBtn');sb.textContent='렌즈';sb.setAttribute('aria-label','도시 읽기 렌즈');sb.setAttribute('aria-pressed','false');
  sb.onclick=()=>{el.hidden=!el.hidden;sb.setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')}}}
+function buildLand(){if(!LAND||!map)return;if(map.getSource('land')){['land','land-l'].forEach(l=>map.setLayoutProperty(l,'visibility',LS.land?'visible':'none'));return}
+ const last=r=>{for(let i=r.length-1;i>=0;i--)if(r[i])return r[i];return null};const f=[],by={};
+ for(const c of cells){const k0=(c.dong||'').split(' ').pop(),k=LAND.d[c.dong]?c.dong:k0,r=LAND.d[k];if(!r)continue;const v=last(r);if(!v)continue;f.push({type:'Feature',properties:{v,n:k},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,150)}});if(!by[k])by[k]={v,c}}
+ map.addSource('land',{type:'geojson',data:{type:'FeatureCollection',features:f}});
+ const bf=map.getLayer('cell2d')?'cell2d':undefined;
+ map.addLayer({id:'land',type:'fill',source:'land',layout:{visibility:'visible'},paint:{'fill-color':['interpolate',['linear'],['get','v'],1500,'#1d2b4a',2500,'#3d5fa8',3500,'#8f7bd6',5000,'#e98ab8',8000,'#ffd3a3'],'fill-opacity':.72,'fill-outline-color':'rgba(0,0,0,.25)'}},bf);
+ const top=Object.entries(by).sort((a,b)=>b[1].v-a[1].v).slice(0,5);
+ map.addSource('land-top',{type:'geojson',data:{type:'FeatureCollection',features:top.map(([k,o])=>({type:'Feature',properties:{t:`${k} ${o.v.toLocaleString()}만`},geometry:{type:'Point',coordinates:[o.c.lon,o.c.lat]}}))}});
+ map.addLayer({id:'land-l',type:'symbol',source:'land-top',layout:{visibility:'visible','text-field':['get','t'],'text-font':F.semi,'text-size':12},paint:{'text-color':'#FFE6C9','text-halo-color':'#0B1517','text-halo-width':1.6}});
+ $('#landTop').textContent='가장 비싼 곳: '+top.slice(0,3).map(([k,o])=>`${k} ${o.v.toLocaleString()}만`).join(', ');}
 function hypHTML(c){const h=hypOf(c);if(!h)return '';const n=h.filter(Boolean).length;const l=LENS[c.id];
  const val=[null,`${l[0]}곳`,`${l[1]}곳`,l[2]==null?'자료 없음':`${l[2]}%`,l[3]==null?'자료 없음':`${l[3]>0?'+':''}${l[3]}%`];
  return `<div class="sec"><div class="sh"><h3>가설 체크 ${n}/5</h3><span>${n>=4?'제2의 성수·홍대 후보':n>=3?'지켜볼 곳':'아직 약함'}</span></div><div class="hyl">${HYP.map((x,i)=>`<div class="${h[i]?'ok':''}"><i>${h[i]?'✓':'–'}</i><span><b>${x[0]}</b><small>${x[1]}</small></span>${val[i]?`<em>${val[i]}</em>`:''}</div>`).join('')}</div></div>`}
