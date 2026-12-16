@@ -600,7 +600,7 @@ body.dopen .walkp{right:480px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797444515';
+const VER='1797444629';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -709,7 +709,7 @@ function buildStyle(){
   {id:'edu',type:'fill',source:'v','source-layer':'landuse',minzoom:12,filter:['in',kind,['literal',['edu','med','plaza']]],paint:{'fill-color':['match',kind,'plaza','#17262A','#172426'],'fill-opacity':.8}},
   {id:'water',type:'fill',source:'v','source-layer':'water',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#081114'}},
   {id:'river',type:'line',source:'v','source-layer':'water',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#081114','line-width':zi([[11,.6],[16,2.5]])}},
-  {id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':zi([[9,.95],[13,.85],[15,.45],[17,.25]],1),'raster-brightness-max':.62,'raster-saturation':-.15,'raster-contrast':.12,'raster-fade-duration':200}},
+  {id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':zi([[9,.95],[13,.85],[15,.45],[17,.25]],1),'raster-brightness-max':.9,'raster-saturation':-.1,'raster-contrast':.2,'raster-fade-duration':200}},
   {id:'bld',type:'fill',source:'v','source-layer':'buildings',minzoom:14,paint:{'fill-color':'#1A292C','fill-outline-color':'#22363A','fill-opacity':zi([[14,0],[15,1]],1)}},
   {id:'bld3',type:'fill-extrusion',source:'v','source-layer':'buildings',minzoom:14.2,paint:{'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.2,0,15.2,['coalesce',['get','h'],9]],'fill-extrusion-base':0,'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','h'],9],0,'#22343A',15,'#2E4850',40,'#41656E',90,'#6C93A0',200,'#A9C7CF'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
   {id:'path',type:'line',source:'v','source-layer':'roads2',minzoom:15,filter:['in',kind,['literal',['path','ped']]],paint:{'line-color':'#3B5053','line-width':zi([[15,.6],[18,2]]),'line-dasharray':[2,1.5]}},
