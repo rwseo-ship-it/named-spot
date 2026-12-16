@@ -557,7 +557,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797442212';
+const VER='1797442316';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1150,7 +1150,7 @@ function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro()
 function showScene(){const {f,i}=FP;const sc=f.s[i];if(FP.mk)FP.mk.remove();
  const from=S.yf;const to=sc.y;const t0=performance.now(),dur=RM?0:2600;S.play=false;
  const tw=now=>{if(!FP||FP.f!==f||FP.i!==i)return;const u=dur?Math.min(1,(now-t0)/dur):1;S.yf=from+(to-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2);syncTime();updateCells(true);if(u<1)requestAnimationFrame(tw)};requestAnimationFrame(tw);
- map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,duration:RM?0:3200,essential:true});
+ map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,offset:[innerWidth>760?190:0,Math.min(170,innerHeight*.2)],duration:RM?0:3200,essential:true});
  setTimeout(()=>{if(!FP||FP.f!==f||FP.i!==i)return;FP.mk=new maplibregl.Marker({element:filmCard(f,i),anchor:'bottom',offset:[0,-24]}).setLngLat(sc.c).addTo(map)},RM?0:1800);
  $('#fbar').innerHTML=`<b>${f.n}</b><div class="fdots">${f.s.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div><button id="fPrev" ${i?'':'disabled'} aria-label="이전 장면">‹</button><button id="fPP" aria-label="${FP.paused?'재생':'멈춤'}">${FP.paused?'▶':'❚❚'}</button><button id="fNext" aria-label="다음 장면">›</button><button id="fX" aria-label="이야기 닫기">닫기</button>`;
  $('#fPrev').onclick=()=>{FP.i=Math.max(0,FP.i-1);sched();showScene()};$('#fNext').onclick=()=>nextScene();$('#fX').onclick=()=>stopFilm();
