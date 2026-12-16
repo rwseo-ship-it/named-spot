@@ -616,7 +616,7 @@ body.dopen .walkp{right:480px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797445369';
+const VER='1797446459';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -811,7 +811,7 @@ function fitB(b,dur=1400){map.fitBounds(b,{padding:pad(),duration:RM?0:dur,pitch
 function flyCell(c,z=15.6){const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z,pitch:S.mode==='3d'?58:0,bearing:S.mode==='3d'?-12:0,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],duration:RM?0:1600})}
 
 // ---------------------------------------------------------------- time
-function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();updateShift();updateSub();yrNote();if(LS.land&&LAND&&map.getSource('land')){clearTimeout(window._lT);window._lT=setTimeout(()=>{map.removeLayer('land-l');map.removeLayer('land');map.removeSource('land');map.removeSource('land-top');buildLand()},300)}if(LS.ind&&['chain','risk','young','night'].includes(IND[indK][0]))clearTimeout(window._iT),window._iT=setTimeout(buildInd,250);if(S.sel&&S.dtab==='num')renderDrawer()}
+function setYear(y,stop=true){S.yf=Math.max(YMIN,Math.min(YMAX,y));if(stop)setPlay(false);syncTime();updateCells();updateShift();updateSub();yrNote();if(LS.heat&&popYear()!==popY){clearTimeout(window._hT);window._hT=setTimeout(updateHeat,300)}if(LS.land&&LAND&&map.getSource('land')){clearTimeout(window._lT);window._lT=setTimeout(()=>{map.removeLayer('land-l');map.removeLayer('land');map.removeSource('land');map.removeSource('land-top');buildLand()},300)}if(LS.ind&&['chain','risk','young','night'].includes(IND[indK][0]))clearTimeout(window._iT),window._iT=setTimeout(buildInd,250);if(S.sel&&S.dtab==='num')renderDrawer()}
 let lastY=null;
 function syncTime(){const Y=Yi();$('#yr').textContent=Y;const r=$('#yrange');r.value=S.yf.toFixed(2);r.style.setProperty('--p',((S.yf-YMIN)/(YMAX-YMIN)*100)+'%');const n_=YMAX-YMIN+1,w_=100/n_,s_=Math.max(0,S.yf-4-YMIN);$('#winbox').style.left=`${s_*w_}%`;$('#winbox').style.width=`${(S.yf-YMIN-s_+1)*w_}%`;$('#win').textContent=`${Y-4}년과 비교`;
  if(Y!==lastY){lastY=Y;[...$('#hist').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('cur',YMIN+i===Y));
@@ -1194,7 +1194,9 @@ function ensureLens(){if(LENS)return Promise.resolve();return Promise.all([getJS
 function updateHyp(){if(!map||!LENS)return;const f=[];for(const c of cells){const h=hypOf(c);if(!h)continue;const n=h.filter(Boolean).length;if(n<2)continue;
  f.push({type:'Feature',properties:{n,id:c.id},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,146,0)}})}
  map.getSource('hyp').setData({type:'FeatureCollection',features:f});$('#hypN').textContent=f.filter(x=>x.properties.n>=4).length+'곳'}
-let POP=null;function buildHeat(){return POP?Promise.resolve():getJSON('pop.json').then(d=>{POP=d;map.getSource('heat').setData({type:'FeatureCollection',features:d.p.map(p=>{const pr={};p[2].forEach((v,k)=>pr['w'+k]=v);p[3].forEach((v,k)=>pr['s'+k]=v);return {type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[p[0],p[1]]}}})})}).catch(()=>{$('#heatClk').textContent='자료 없음'})}
+let POP=null,popY=0;const POPYRS=[2018,2019,2020,2021,2022,2023,2024,2025,2026];
+function popYear(){const Y=Yi();let b=POPYRS[0];for(const y of POPYRS)if(y<=Y)b=y;return Math.max(b,POPYRS[0])}
+function buildHeat(){const y=popYear();if(POP&&popY===y)return Promise.resolve();popY=y;return getJSON(y===2026?'pop.json':`pop_${y}.json`).then(d=>{if(popY!==y)return;POP=d;map.getSource('heat').setData({type:'FeatureCollection',features:d.p.map(p=>{const pr={};p[2].forEach((v,k)=>pr['w'+k]=v);p[3].forEach((v,k)=>pr['s'+k]=v);return {type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[p[0],p[1]]}}})});const n=$('#heatYr');if(n)n.textContent=`${y}년 7월`}).catch(()=>{if(y!==2026){POPYRS.splice(POPYRS.indexOf(y),1);popY=0;return buildHeat()}$('#heatClk').textContent='자료 없음'})}
 function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
  map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
  $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h})}
@@ -1230,9 +1232,9 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  <h5 class="lgh">사람과 돈</h5>
  ${row('sub','지하철역 내리는 사람','역마다 하루 평균 하차 인원(원 크기)과 4년 전 대비 변화(색). 누르면 시간대 그래프. 자료 2015~2026','background:linear-gradient(90deg,#4a7bd6,#cfd8d6,#ff8a3c)')}
  <div id="subLeg" class="lleg" hidden><span>줄어듦</span><span>그대로</span><span>늘어남</span></div>
- ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다. 자료 2026년 7월','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
+ ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다. 자료 2018~2026년 7월, 타임바 연도를 따라 바뀐다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
- <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
+ <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><small id="heatYr" class="mini"></small><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
  <h5 class="lgh">가게와 장소</h5>
  ${row('born','새로 연 가게','올해와 지난해 문 연 가게. 확대하면 초록 점으로 반짝인다','background:#7CF29A')}
  ${row('gone','문 닫은 자리','최근 3년 사이 문 닫은 가게 자리. 빈 1층이 어디서 생기는지 본다','background:#FF5468')}
@@ -1295,7 +1297,7 @@ async function buildSub(){if(!map)return;if(!SUB)SUB=await getJSON('subway.json'
  map.on('click','sub',e=>{const p=e.features[0].properties,h=JSON.parse(p.h),mx=Math.max(...h,1);const bars=h.map((v,i)=>`<i style="height:${Math.round(v/mx*40)+1}px" title="${i+4}시"></i>`).join('');
   new maplibregl.Popup({closeButton:true,maxWidth:'280px'}).setLngLat(e.lngLat).setHTML(`<div class="subp"><b>${esc(p.n)}역</b><p>${subY}년 ${SUB.asof.slice(6)} 하루 평균 ${(+p.t).toLocaleString()}명이 내린다${+p.y4?`. 4년쯤 전보다 ${p.g>0?'+':''}${Math.round(p.g)}%`:''}. 저녁 6~10시 비중 ${p.ev}%</p><div class="hb">${bars}</div><small>시간대 그래프: ${esc(SUB.asof)} 기준 (4시~24시)</small></div>`).addTo(map)});
  map.on('mouseenter','sub',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','sub',()=>map.getCanvas().style.cursor='')}
-function yrNote(){const el=$('#yrNote');if(!el)return;const Y=Yi(),L=[];if(LS.heat&&Y!==2026)L.push('유동인구 2026년');if(LS.land&&Y<2024)L.push('땅값 2024년');if(LS.sub&&Y<2015)L.push('지하철 2015년');if(LS.ind&&!['chain','risk','young','night'].includes(IND[indK][0])&&Y!==2026)L.push(IND[indK][1]+' 2026년');el.textContent=L.length?`${Y}년 자료가 없는 레이어는 가장 가까운 해로 보여 준다: ${L.join(', ')}`:''}
+function yrNote(){const el=$('#yrNote');if(!el)return;const Y=Yi(),L=[];if(LS.heat&&Y<2018)L.push('유동인구 2018년');if(LS.land&&Y<2024)L.push('땅값 2024년');if(LS.sub&&Y<2015)L.push('지하철 2015년');if(LS.ind&&!['chain','risk','young','night'].includes(IND[indK][0])&&Y!==2026)L.push(IND[indK][1]+' 2026년');el.textContent=L.length?`${Y}년 자료가 없는 레이어는 가장 가까운 해로 보여 준다: ${L.join(', ')}`:''}
 function buildLand(){if(!LAND||!map)return;if(map.getSource('land')){['land','land-l'].forEach(l=>map.setLayoutProperty(l,'visibility',LS.land?'visible':'none'));return}
  const last=r=>{for(let i=r.length-1;i>=0;i--)if(r[i])return r[i];return null};const f=[],by={};
  for(const c of cells){const k0=(c.dong||'').split(' ').pop(),k=LAND.d[c.dong]?c.dong:k0,r=LAND.d[k];if(!r)continue;const yi=Math.max(0,Math.min(LAND.years.length-1,Yi()-LAND.years[0]));const v=r[yi]||last(r);if(!v)continue;f.push({type:'Feature',properties:{v,n:k},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,150)}});if(!by[k])by[k]={v,c}}
