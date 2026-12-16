@@ -506,6 +506,17 @@ body.dopen .walkp{right:480px}
 .rvcard p{font-size:14px;line-height:1.65;margin:0 0 8px}.rvcard ul{margin:0 0 8px 18px;padding:0;font-size:13.5px;line-height:1.7}
 .rvcard .idea{color:#cfe;font-size:13px}.rvf{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9bb}
 .chips.iq{display:flex;flex-wrap:wrap;gap:4px}.chips.iq button{flex:1 0 auto;height:auto;min-height:36px;padding:8px 10px;font-size:13px;line-height:1.2}
+#clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;transition:opacity .4s}
+#clouds i{position:absolute;width:46vw;height:30vw;border-radius:50%;background:radial-gradient(closest-side,rgba(235,240,248,.55),rgba(235,240,248,.18) 55%,transparent);filter:blur(18px);animation:cloud 140s linear infinite}
+#clouds i::after{content:'';position:absolute;left:8%;top:30%;width:80%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);transform:translate(4vw,6vw);filter:blur(16px)}
+#clouds i:nth-child(1){top:-6%;left:-20%;animation-duration:150s}
+#clouds i:nth-child(2){top:28%;left:-45%;width:34vw;height:20vw;animation-duration:120s;animation-delay:-40s}
+#clouds i:nth-child(3){top:58%;left:-30%;width:52vw;animation-duration:170s;animation-delay:-90s}
+#clouds i:nth-child(4){top:10%;left:-60%;width:28vw;height:16vw;animation-duration:110s;animation-delay:-70s;opacity:.7}
+#clouds i:nth-child(5){top:72%;left:-50%;width:30vw;height:18vw;animation-duration:130s;animation-delay:-20s;opacity:.6}
+#clouds i:nth-child(6){top:40%;left:-25%;width:40vw;height:22vw;animation-duration:160s;animation-delay:-120s;opacity:.5}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(190vw)}}
+@media (prefers-reduced-motion:reduce){#clouds i{animation:none;left:10%!important}}
 </style>
 </head>
 <body>
@@ -589,7 +600,7 @@ body.dopen .walkp{right:480px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797444399';
+const VER='1797444515';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -698,6 +709,7 @@ function buildStyle(){
   {id:'edu',type:'fill',source:'v','source-layer':'landuse',minzoom:12,filter:['in',kind,['literal',['edu','med','plaza']]],paint:{'fill-color':['match',kind,'plaza','#17262A','#172426'],'fill-opacity':.8}},
   {id:'water',type:'fill',source:'v','source-layer':'water',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#081114'}},
   {id:'river',type:'line',source:'v','source-layer':'water',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#081114','line-width':zi([[11,.6],[16,2.5]])}},
+  {id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':zi([[9,.95],[13,.85],[15,.45],[17,.25]],1),'raster-brightness-max':.62,'raster-saturation':-.15,'raster-contrast':.12,'raster-fade-duration':200}},
   {id:'bld',type:'fill',source:'v','source-layer':'buildings',minzoom:14,paint:{'fill-color':'#1A292C','fill-outline-color':'#22363A','fill-opacity':zi([[14,0],[15,1]],1)}},
   {id:'bld3',type:'fill-extrusion',source:'v','source-layer':'buildings',minzoom:14.2,paint:{'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.2,0,15.2,['coalesce',['get','h'],9]],'fill-extrusion-base':0,'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','h'],9],0,'#22343A',15,'#2E4850',40,'#41656E',90,'#6C93A0',200,'#A9C7CF'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
   {id:'path',type:'line',source:'v','source-layer':'roads2',minzoom:15,filter:['in',kind,['literal',['path','ped']]],paint:{'line-color':'#3B5053','line-width':zi([[15,.6],[18,2]]),'line-dasharray':[2,1.5]}},
@@ -741,7 +753,7 @@ function buildStyle(){
   {id:'fend-l',type:'symbol',source:'fend',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':['case',['==',['get','d'],1],14,12],'text-anchor':'top','text-offset':[0,.9],'text-allow-overlap':false},paint:{'text-color':'#E6EEEC','text-halo-color':'#0B1517','text-halo-width':2}}
  ];
  return {version:8,glyphs:'cfm://g/{fontstack}/{range}',
-  sources:{v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},
+  sources:{sat:{type:'raster',tiles:['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg'],tileSize:256,maxzoom:14,attribution:'Sentinel-2 cloudless 2023 by EOX (Copernicus Sentinel data 2023)'},v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},
    cells2d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},lb:{type:'geojson',data:{type:'FeatureCollection',features:[]}},hyp:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heat:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cr:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cells3d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
    sel:empty,pins:empty,farc:empty,fdot:empty,fend:empty},layers:L};
 }
@@ -1150,7 +1162,7 @@ function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=el/H
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}})})}
 
 // ---------------------------------------------------------------- lenses (도시 읽기 렌즈)
-let LENS=null,HEAT=null;const LS={shift:true,cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
+let LENS=null,HEAT=null;const LS={sat:true,shift:true,cr:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
 const HYP=[
  ['취향 가게 신호','독립 양식·일식·카페가 4년 새 서울 몫 1.5배+'],
  ['창작자 작업실','디자인·갤러리·공방·인쇄·공연장 3곳+'],
@@ -1167,7 +1179,7 @@ let POP=null;function buildHeat(){return POP?Promise.resolve():getJSON('pop.json
 function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
  map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
  $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h})}
-function setLens(k,on){LS[k]=on;const L={shift:['sh-glow','sh-line','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
+function setLens(k,on){LS[k]=on;const L={sat:['sat'],shift:['sh-glow','sh-line','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],heat:['heat'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
  if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on)updateHeat();else heatPlay=false}
@@ -1183,6 +1195,7 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  el.innerHTML=`<div class="lh"><span class="lab">도시 읽기 렌즈</span><button id="lensX" aria-label="닫기">×</button></div>
  <p class="lp">기둥은 늘 켜져 있다. 렌즈를 겹쳐서 '왜 여기인가'를 본다.</p>
  ${row('hyp','가설 겹쳐 보기','처음 세운 다섯 가설 중 몇 개가 겹치나. 네 개 이상 겹치는 곳을 제2의 성수·홍대 후보로 본다. <b id="hypN">세는 중</b>','background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)')}
+ ${row('sat','위성 바탕','실제 하늘에서 본 서울(Sentinel-2 위성, 2023). 산·강·녹지·공단이 그대로 보인다','background:linear-gradient(90deg,#2d3b2a,#5c6b4a,#8a8f7a)')}
  ${row('shift','흐름 이동','6년 사이 취향 가게가 어느 중심 상권에서 옆 동네로 번졌는지. 빛이 흐르는 방향이 다음 자리다(홍대에서 연남·망원으로)','background:linear-gradient(90deg,#3a1d5c,#B07CFF,#FFE6A8)')}
  ${row('heat','유동인구 온도','서울 생활인구, 집계구(동네 안 작은 블록) 1만9천 곳의 시간대별 인구. 확대하면 골목 단위로 보인다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
  <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
@@ -1422,7 +1435,7 @@ async function init(){
   maxBounds:[[126.45,37.25],[127.5,37.88]],attributionControl:false,fadeDuration:150,
   localIdeographFontFamily:"'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"});
  map.on('load',()=>{
-  updateCells(true);updateShops();updatePins();updateRevPins();loadTeamRev();buildHist();buildLens();try{map.setSky({'sky-color':'#0b1020','horizon-color':'#3a2a55','fog-color':'#0e1222','sky-horizon-blend':.6,'horizon-fog-blend':.7,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],9,1,14,.4]});map.setLight({anchor:'map',position:[1.4,200,40],color:'#ffe9cf',intensity:.45})}catch(e){}updateShift(true);showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
+  updateCells(true);updateShops();updatePins();updateRevPins();loadTeamRev();{const cl=document.createElement('div');cl.id='clouds';cl.setAttribute('aria-hidden','true');cl.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';$('#map').appendChild(cl);const cz=()=>{const z=map.getZoom();cl.style.opacity=Math.max(0,Math.min(1,(12.2-z)/1.6))*(LS.sat?1:.5)};map.on('zoom',cz);cz()}buildHist();buildLens();try{map.setSky({'sky-color':'#0b1020','horizon-color':'#3a2a55','fog-color':'#0e1222','sky-horizon-blend':.6,'horizon-fog-blend':.7,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],9,1,14,.4]});map.setLight({anchor:'map',position:[1.4,200,40],color:'#ffe9cf',intensity:.45})}catch(e){}updateShift(true);showOnb();addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
   $('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);requestAnimationFrame(loop);ensureFlow();
   S.intro=false;setYear(YMAX);
   {const w=location.hash.match(/w=([\d.]+),([\d.]+),([\d.]+),([\d.]+)/);if(w){if($('#onb'))$('#onb').hidden=true;WALK.a=[+w[1],+w[2]];WALK.b=[+w[3],+w[4]];ensureLens().then(()=>{walkOpen();walkRoute()})}}
