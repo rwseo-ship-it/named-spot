@@ -552,6 +552,39 @@ button:active,.btn:active{transform:scale(.96)}
 #hist button{transition:height .35s var(--ease2),background-color .2s,opacity .2s}
 #rscroll>*{animation:secin .45s var(--ease2) both}
 @media (prefers-reduced-motion:reduce){#dBody>*,.onbc .ob>*,.onbc .ov,.onbc .ov i,#rscroll>*{animation:none!important}}
+#clkSpark{display:flex;align-items:center}#clkSpark svg{display:block}
+@media (max-width:760px){#clkSpark{display:none}}
+/* 발표 모드: 이야기 재생 중엔 지도와 내용만 */
+body.filming #rail,body.filming #mapctl,body.filming .timebar,body.filming #mapLeg,body.filming #lensP,body.filming #gear,body.filming #drawer,body.filming .maplibregl-ctrl-top-right,body.filming .maplibregl-ctrl-bottom-left{display:none!important}
+body.filming .fbar{top:auto;bottom:22px;left:50%;transform:translateX(-50%)}
+body.filming .clock{top:22px;left:auto;right:24px;transform:none}
+.pcard{position:fixed;z-index:8;left:28px;top:50%;transform:translateY(-50%);width:min(420px,34vw);max-height:calc(100vh - 120px);overflow:auto;border-radius:18px;background:rgba(10,19,21,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--sh3);color:var(--ink)}
+.pcard.in{animation:pcin .7s var(--ease) both}
+@keyframes pcin{from{opacity:0;transform:translate(-14px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+.pcard .fph{margin:0;border-radius:18px 18px 0 0}
+.pcard .fph img{height:230px}
+.pcard .pbody{padding:16px 20px 20px}
+.pcard .fk{font:600 11px/1 var(--cond);letter-spacing:.12em;color:var(--ink3)}
+.pcard .fy{display:block;font:700 52px/1 var(--cond);color:var(--accent);margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.pcard h4{margin:0 0 10px;font:700 21px/1.32 var(--font)}
+.pcard p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+.pcard p b.pn{color:var(--ink);font-variant-numeric:tabular-nums}
+.pchart{margin:4px 0 12px}.pchart svg{display:block;width:100%;height:70px}
+.pax{display:flex;justify-content:space-between;font:600 10.5px/1 var(--cond);color:var(--ink3);margin-top:4px}
+.plb{display:grid;gap:7px;margin:4px 0 14px}
+.plb>div{display:grid;grid-template-columns:64px 44px 1fr;align-items:center;gap:8px;font-size:13px}
+.plb span{color:var(--ink2)}.plb b{text-align:right;font:700 16px/1 var(--cond);font-variant-numeric:tabular-nums}
+.plb i{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}.plb u{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.film.main{box-shadow:0 0 0 1px var(--accent) inset}
+@media (max-width:760px){
+ .pcard{left:10px;right:10px;width:auto;top:auto;bottom:76px;transform:none;max-height:46vh}
+ .pcard.in{animation:pcinm .6s var(--ease) both}
+ @keyframes pcinm{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ .pcard .fph img{height:120px}.pcard .fy{font-size:36px}.pcard h4{font-size:17px}.pcard p{font-size:13.5px}
+ body.filming .fbar{bottom:12px;max-width:calc(100vw - 20px)}
+ body.filming .clock{top:12px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){.pcard.in{animation:none}}
 </style>
 </head>
 <body>
@@ -638,7 +671,7 @@ button:active,.btn:active{transform:scale(.96)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797485127';
+const VER='1797486543';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -778,6 +811,7 @@ function buildStyle(){
   {id:'sel',type:'line',source:'sel',paint:{'line-color':'#E6EEEC','line-width':2.2}},
   {id:'farcg',type:'line',source:'farc',layout:{'line-cap':'round'},paint:{'line-color':ACC,'line-width':['interpolate',['linear'],['get','w'],0,6,1,22],'line-blur':10,'line-opacity':.22}},
   {id:'farc',type:'line',source:'farc',layout:{'line-cap':'round'},paint:{'line-color':ACC,'line-width':['interpolate',['linear'],['get','w'],0,1.2,1,5],'line-opacity':.6}},
+  {id:'fstream',type:'line',source:'farc',layout:{'line-cap':'round'},paint:{'line-width':['interpolate',['linear'],['get','w'],0,1.5,1,9],'line-blur':1.5,'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(255,170,120,0)',1,'rgba(255,170,120,0)']}},
   {id:'fglow',type:'circle',source:'fdot',filter:['==',['get','h'],1],paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,9,14,16],'circle-color':'#FF9A6A','circle-blur':1,'circle-opacity':['*',.5,['get','a']]}},
   {id:'fdot',type:'circle',source:'fdot',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['*',3,['get','r']],14,['*',5.5,['get','r']]],'circle-color':['case',['==',['get','h'],1],'#FFD2B8',ACC],'circle-stroke-color':'#0B1517','circle-stroke-width':['case',['==',['get','h'],1],1,0],'circle-opacity':['get','a'],'circle-stroke-opacity':['get','a']}},
   {id:'fend',type:'circle',source:'fend',paint:{'circle-radius':['case',['==',['get','d'],1],9,4],'circle-color':['case',['==',['get','d'],1],ACC,'#0B1517'],'circle-stroke-color':['case',['==',['get','d'],1],'#0B1517',ACC],'circle-stroke-width':2}},
@@ -799,7 +833,7 @@ function buildStyle(){
  return {version:8,glyphs:'cfm://g/{fontstack}/{range}',
   sources:{sat:{type:'raster',tiles:['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg'],tileSize:256,maxzoom:14,attribution:'Sentinel-2 cloudless 2023 by EOX (Copernicus Sentinel data 2023)'},v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:5,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},
    cells2d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},lb:{type:'geojson',data:{type:'FeatureCollection',features:[]}},hyp:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heat:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heatA:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cr:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cells3d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
-   sel:empty,pins:empty,farc:empty,fdot:empty,fend:empty},layers:L};
+   sel:empty,pins:empty,farc:{type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:[]}},fdot:empty,fend:empty},layers:L};
 }
 
 // ---------------------------------------------------------------- cells → geojson
@@ -1272,27 +1306,34 @@ function bindFlow(c){document.querySelectorAll('#fday button').forEach(b=>b.oncl
  if(flowPlayWhenReady&&FL){flowPlayWhenReady=false;startFlow(c)}}
 function bez(a,b,n=24){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];const cx=mx-dy*.25,cy=my+dx*.25;const pts=[];
  for(let i=0;i<=n;i++){const t=i/n,u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]])}return pts}
-function startFlow(c){
- const adm=admOf(c),f=adm&&FL&&FL.d[adm];if(!f||!FL.dong[adm])return;stopFlow(true);
- const dest=[FL.dong[adm][1],FL.dong[adm][2]];const k=fday;
+function startFlow(c){startFlowAdm(admOf(c),fday)}
+function startFlowAdm(adm,k,o={}){
+ const f=adm&&FL&&FL.d[adm];if(!f||!FL.dong[adm])return;stopFlow(true);
+ const dest=[FL.dong[adm][1],FL.dong[adm][2]];
  const os=f.o.map(o=>({c:o[0],n:k==='w'?o[1]:o[2],hr:k==='w'?o[5]:o[6]})).filter(o=>FL.dong[o.c]).sort((a,b)=>b.n-a.n).slice(0,12);
  const mxn=Math.max(...os.map(o=>o.n));
  const arcs=os.map(o=>({...o,p:bez([FL.dong[o.c][1],FL.dong[o.c][2]],dest)}));
  map.getSource('farc').setData({type:'FeatureCollection',features:arcs.map(a=>({type:'Feature',properties:{w:a.n/mxn},geometry:{type:'LineString',coordinates:a.p}}))});
  map.getSource('fend').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{d:1,n:FL.dong[adm][0].split(' ').pop()},geometry:{type:'Point',coordinates:dest}},...arcs.slice(0,8).map(a=>({type:'Feature',properties:{d:0,n:dn(a.c).split(' ').pop()},geometry:{type:'Point',coordinates:a.p[0]}}))]});
  const xs=[dest[0],...arcs.map(a=>a.p[0][0])],ys=[dest[1],...arcs.map(a=>a.p[0][1])];
- map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:pad(),duration:RM?0:1400,pitch:S.mode==='3d'?45:0,maxZoom:14});
+ map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:o.film?filmPad():pad(),duration:RM?0:1400,pitch:S.mode==='3d'?45:0,maxZoom:14});
  const hrMax=Math.max(1,...arcs.flatMap(a=>a.hr));
- FA={arcs,t0:performance.now()+900,hrMax,dots:[],tot:f[k],day:k};$('#clock').hidden=false;
+ FA={arcs,t0:performance.now()+900,hrMax,dots:[],tot:f[k],day:k,mxn,film:o.film};$('#clock').hidden=false;
+ {const T=f[k],M=Math.max(...T),W=168,H=34,pts=T.map((v,i)=>`${(i/23*W).toFixed(1)},${(H-2-v/M*(H-6)).toFixed(1)}`).join(' ');let sp=$('#clkSpark');if(!sp){sp=document.createElement('div');sp.id='clkSpark';$('#clock').insertBefore(sp,$('#clkStop'))}
+  sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="spg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF6A3C" stop-opacity=".55"/><stop offset="1" stop-color="#FF6A3C" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#spg)"/><polyline points="${pts}" fill="none" stroke="#FF9A6A" stroke-width="1.5"/><line id="spCur" x1="0" x2="0" y1="0" y2="${H}" stroke="#fff" stroke-width="1.2"/><circle id="spDot" r="3" fill="#fff"/></svg>`}
 }
 function stopFlow(keepLayers){FA=null;$('#clock').hidden=true;if(!map)return;map.getSource('fdot').setData({type:'FeatureCollection',features:[]});
  if(!keepLayers){map.getSource('farc').setData({type:'FeatureCollection',features:[]});map.getSource('fend').setData({type:'FeatureCollection',features:[]})}}
 const HOURMS=1100;let lastSpawn=0;
 function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=el/HOURMS;
- if(hf>=24){$('#clk').textContent='24:00';$('#clkTxt').textContent='하루 끝. 다시 재생하려면 동네 페이지의 버튼을 눌러 주세요.';FA=null;setTimeout(()=>{if(!FA&&map)map.getSource('fdot').setData({type:'FeatureCollection',features:[]})},1500);return}
+ if(hf>=24){$('#clk').textContent='24:00';$('#clkTxt').textContent=A.film?'하루 끝':'하루 끝. 다시 재생하려면 동네 페이지의 버튼을 눌러 주세요.';FA=null;setTimeout(()=>{if(!FA&&map)map.getSource('fdot').setData({type:'FeatureCollection',features:[]})},1500);return}
+ if(now-(A.lw||0)>120){A.lw=now;const h0=Math.floor(hf)%24,h1=(h0+1)%24,fr=hf-Math.floor(hf);map.getSource('farc').setData({type:'FeatureCollection',features:A.arcs.map(a=>({type:'Feature',properties:{w:Math.min(1,((a.hr[h0]*(1-fr)+a.hr[h1]*fr)/A.hrMax)*1.15)},geometry:{type:'LineString',coordinates:a.p}}))});
+  const cx=hf/24*168,T=A.tot,tv=T[h0]*(1-fr)+T[h1]*fr,M=Math.max(...T),c=$('#spCur'),d=$('#spDot');if(c){c.setAttribute('x1',cx);c.setAttribute('x2',cx);d.setAttribute('cx',cx);d.setAttribute('cy',34-2-tv/M*28)}}
+ {const ph=(now/1400)%1,st=[];for(let q=0;q<=40;q++){const x=q/40;let a=0;for(let k=0;k<3;k++){let dd=(ph+k/3-x)%1;if(dd<0)dd+=1;a=Math.max(a,dd<.16?Math.pow(1-dd/.16,2.2):0)}st.push(x,`rgba(255,${170+Math.round(70*a)},${120+Math.round(100*a)},${(a*.95).toFixed(3)})`)}map.setPaintProperty('fstream','line-gradient',['interpolate',['linear'],['line-progress'],...st])}
+ if(map.getLayer('fend'))map.setPaintProperty('fend','circle-radius',['case',['==',['get','d'],1],9+3.5*Math.sin(now/380),4]);
  const h=Math.floor(hf);$('#clk').textContent=`${String(h).padStart(2,'0')}:${String(Math.floor((hf-h)*60)).padStart(2,'0')}`;
  const tv=A.tot[h];$('#clkTxt').textContent=`${A.day==='w'?'평일':'토요일'} 이 시간 이 동으로 오는 이동 약 ${Math.round(tv).toLocaleString()}건`;
- if(now-lastSpawn>60){lastSpawn=now;for(const a of A.arcs){const r=a.hr[h]/A.hrMax*1.6;let n=Math.floor(r)+(Math.random()<r%1?1:0);while(n-->0)A.dots.push({a,t:now})}}
+ if(now-lastSpawn>60){lastSpawn=now;for(const a of A.arcs){const r=a.hr[h]/A.hrMax*.9;let n=Math.floor(r)+(Math.random()<r%1?1:0);while(n-->0)A.dots.push({a,t:now})}}
  const DUR=1500;A.dots=A.dots.filter(d=>now-d.t<DUR);
  map.getSource('fdot').setData({type:'FeatureCollection',features:A.dots.map(d=>{const u=(now-d.t)/DUR,e=u<.5?2*u*u:1-(-2*u+2)**2/2,p=d.a.p,fi=e*(p.length-1),i=Math.min(p.length-2,Math.floor(fi)),q=fi-i;
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}}).flatMap((f,j)=>{const d=A.dots[j],u=(now-d.t)/DUR,out=[{...f,properties:{...f.properties,r:1,h:1}}];for(let m=1;m<6;m++){const uu=u-m*.022;if(uu<=0)break;const e=uu<.5?2*uu*uu:1-(-2*uu+2)**2/2;out.push({type:'Feature',properties:{a:f.properties.a*(1-m/6)**1.5,r:1-m/7,h:0},geometry:{type:'Point',coordinates:ptAt(d.a.p,e)}})}return out})})}
@@ -1315,7 +1356,7 @@ let POP=null,popY=0;const POPYRS=[2018,2019,2020,2021,2022,2023,2024,2025,2026];
 function popYear(){const Y=Yi();let b=POPYRS[0];for(const y of POPYRS)if(y<=Y)b=y;return Math.max(b,POPYRS[0])}
 function buildHeat(){const y=popYear();if(POP&&popY===y)return Promise.resolve();popY=y;return getJSON(y===2026?'pop.json':`pop_${y}.json`).then(d=>{if(popY!==y)return;POP=d;map.getSource('heat').setData({type:'FeatureCollection',features:d.p.map(p=>{const pr={};p[2].forEach((v,k)=>pr['w'+k]=v);p[3].forEach((v,k)=>pr['s'+k]=v);return {type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[p[0],p[1]]}}})});const n=$('#heatYr');if(n)n.textContent=`${y}년 7월`}).catch(()=>{if(y!==2026){POPYRS.splice(POPYRS.indexOf(y),1);popY=0;return buildHeat()}$('#heatClk').textContent='자료 없음'})}
 function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
- map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['get',k],0,0,300,.12,1000,.4,3000,.75,8000,1]);
+ heatWeight();
  $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h;updateHeatA(b).then(updateLegend)})}
 const HAC=['#1b1233','#3a1858','#6a1f6e','#a3305f','#d9503f','#ff9440','#ffd27a','#fff6d6'];let HAQ=[];
 function updateHeatA(b){return ensureAdm().then(()=>{const ks=Object.keys(ADM.pop).map(Number).sort();const y=popYear();let yy=ks[0];for(const k of ks)if(k<=y)yy=k;const P=ADM.pop[yy][heatDay==='s'?'s':'w'];
@@ -1338,7 +1379,9 @@ function setLens(k,on){LS[k]=on;const L={sub:['sub','sub-l'],ind:['ind'],cols:['
  if(k==='sat')document.querySelectorAll('#base button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.b==='sat')===on));
  if(k==='land'){$('#landLeg').hidden=!on;if(on)ensureBiz().then(buildLand)}
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
-function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;const h=Math.floor(heatH);if(h!==updateHeat._h){updateHeat._h=h;updateHeat()}}
+function heatWeight(){if(!POP||!map.getLayer('heat'))return;const x=heatH/2,b0=Math.floor(x)%12,b1=(b0+1)%12,f=heatPlay?x-Math.floor(x):0,p=heatDay==='s'?'s':'w';
+ map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['+',['*',['get',p+b0],1-f],['*',['get',p+b1],f]],0,0,300,.12,1000,.4,3000,.75,8000,1])}
+let hwT=0;function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;if(now-hwT>70){hwT=now;heatWeight();const c=$('#heatClk'),h=Math.floor(heatH);if(c)c.textContent=`${String(h).padStart(2,'0')}:${String(Math.floor((heatH-h)*60)).padStart(2,'0')}`}const b=Math.floor(heatH/2);if(b!==updateHeat._h){updateHeat._h=b;updateHeat()}}
 function buildLens(){const el=document.createElement('div');el.id='lensP';el.className='lensp float';el.hidden=true;
  const row=(k,t,p,sw)=>`<button class="lrow" data-k="${k}" aria-pressed="${k==='shops'?S.shops:LS[k]}"><i class="sw" style="${sw}"></i><span><b>${t}</b><small>${p}</small></span></button>`;
  el.innerHTML=`<div class="lh"><span class="lab">레이어</span><button id="lensX" aria-label="닫기">×</button></div>
@@ -1497,26 +1540,70 @@ const FILMS=[
   {y:2010,c:[127.0230,37.5205],z:15.4,p:60,b:10,h:'모두가 아는 길',x:'방송과 SNS로 전국구가 됩니다. 반경 {n}곳. 사람이 몰리자 대형 브랜드 플래그십이 1층을 사들입니다.'},
   {y:2026,c:[127.0230,37.5205],z:14.8,p:55,b:-10,h:'공실률 45%',x:'2025년 4분기 공실률 45.2%. 반경 {n}곳. 1세대 가게가 떠나고 브랜드 매장만 남자 사람도 빠졌습니다. 다음 동네에서 이 장면이 보이면 끝물로 읽습니다.'}]}
 ];
-let FP=null;
-function filmN(sc,t){const R=.006;let n=0;const i=Math.round(sc.y)-Y0;for(const c of cells){if(Math.abs(c.lon-sc.c[0])>R*1.25||Math.abs(c.lat-sc.c[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
-function filmCard(f,i){const sc=f.s[i];const el=document.createElement('div');el.className='fcard';const ph=(FPH[f.k]||[])[i];el.innerHTML=`${ph?`<figure class="fph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(ph[0])}?width=640" alt="${esc(ph[1])}" loading="eager" onerror="this.parentNode.remove()"><figcaption>${esc(ph[1])}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ph[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">사진 ${esc(ph[2])} · ${esc(ph[3])}</a></figcaption></figure>`:''}<span class="fk">${f.n} · ${i+1}/${f.s.length}</span>${f.k==='walk'?'':`<b class="fy">${sc.y}</b>`}<h4>${esc(sc.h)}</h4><p>${esc(sc.x.replace('{n}',filmN(sc,f.t)))}</p>`;return el}
-function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro();closeDrawer();stopFilm(true);document.body.classList.add('filming');if(!$('#fbar')){const b=document.createElement('div');b.id='fbar';b.className='fbar float';document.body.appendChild(b)}
- setTrack(f.t);FP={f,i,t:null,paused:false};showScene()}
-function showScene(){const {f,i}=FP;const sc=f.s[i];if(FP.mk)FP.mk.remove();
- const from=S.yf;const to=sc.y;const t0=performance.now(),dur=RM?0:2600;S.play=false;
- const tw=now=>{if(!FP||FP.f!==f||FP.i!==i)return;const u=dur?Math.min(1,(now-t0)/dur):1;S.yf=from+(to-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2);syncTime();updateCells(true);if(u<1)requestAnimationFrame(tw)};requestAnimationFrame(tw);
- map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,offset:[innerWidth>760?190:0,Math.min(170,innerHeight*.2)],duration:RM?0:3600,curve:1.25,easing:EZ,essential:true});
- if(!RM)map.once('moveend',()=>{if(!FP||FP.f!==f||FP.i!==i||FP.paused)return;map.easeTo({bearing:map.getBearing()+(S.mode==='3d'?9:0),zoom:map.getZoom()+.25,duration:8200,easing:t=>t,essential:true})});
- setTimeout(()=>{if(!FP||FP.f!==f||FP.i!==i)return;FP.mk=new maplibregl.Marker({element:filmCard(f,i),anchor:'bottom',offset:[0,-24]}).setLngLat(sc.c).addTo(map)},RM?0:1800);
- $('#fbar').innerHTML=`<b>${f.n}</b><div class="fdots">${f.s.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div><button id="fPrev" ${i?'':'disabled'} aria-label="이전 장면">‹</button><button id="fPP" aria-label="${FP.paused?'재생':'멈춤'}">${FP.paused?'▶':'❚❚'}</button><button id="fNext" aria-label="다음 장면">›</button><button id="fX" aria-label="이야기 닫기">닫기</button>`;
- $('#fPrev').onclick=()=>{FP.i=Math.max(0,FP.i-1);sched();showScene()};$('#fNext').onclick=()=>nextScene();$('#fX').onclick=()=>stopFilm();
- $('#fPP').onclick=()=>{FP.paused=!FP.paused;sched();$('#fPP').textContent=FP.paused?'▶':'❚❚'};sched()}
-function sched(){clearTimeout(FP.t);if(!FP.paused)FP.t=setTimeout(nextScene,RM?9000:9500)}
-function nextScene(){if(!FP)return;if(FP.i<FP.f.s.length-1){FP.i++;showScene()}else{FP.paused=true;clearTimeout(FP.t);$('#fPP').textContent='↺';$('#fPP').onclick=()=>playFilm(FP.f.k)}}
-function stopFilm(keep){if(!FP)return;clearTimeout(FP.t);if(FP.mk)FP.mk.remove();FP=null;if(!keep){if($('#fbar'))$('#fbar').remove();document.body.classList.remove('filming');setYear(YMAX)}}
-function renderStory(){$('#p-story').innerHTML=`<p class="pulse">뜬 상권이 어떻게 자랐는지 영상처럼 봅니다. 카메라가 동네를 옮겨 다니고, 장면마다 그해의 숫자와 기획자의 해석이 카드로 뜹니다.</p>
- <div class="films">${FILMS.filter(f=>!f.hide).map(f=>`<button class="film" data-k="${f.k}"><span class="fp">▶</span><span><b>${f.n}</b><small>${f.sub} · ${f.s[0].y}~${f.s[f.s.length-1].y} · ${f.s.length}장면</small></span></button>`).join('')}</div>
- <p class="mini">숫자는 인허가 기준 반경 약 600m 안 영업 중 독립 가게. 몫 변화는 같은 권역 안 새 독립 가게 비중(백테스트). 공실률은 쿠시먼앤드웨이크필드 2025년 4분기.</p>`;
+let FP=null,FPrev=null;
+const SEOULF={k:'seoul',n:'서울 상권 흐름',sub:'26년 동안 가게가 어디서 켜지고 어디로 번졌나',t:'A',s:[
+ {y:2000,ya:[2000,2026],dur:16000,c:[126.985,37.552],z:10.7,p:40,b:0,chart:1,h:'26년 동안 서울에 불이 붙은 자리',x:'기둥 하나가 300m 칸 하나, 높이는 그 칸에서 영업 중인 독립 가게 수입니다. 체인이 아닌 양식·일식·이국 음식점과 카페만 셉니다. 이 해 서울 전체 {S}곳, 새로 문 연 가게 {O}곳. 기획자가 먼저 보는 건 총량이 아니라 불이 새로 붙는 자리입니다.'},
+ {y:2004,ya:[2004,2026],dur:15000,c:[126.919,37.5575],z:13.6,p:50,b:-12,ph:['hongdae',4],lb:[['서교',126.9215,37.5530],['연남',126.9245,37.5625],['망원',126.9050,37.5560],['합정',126.9135,37.5495]],h:'홍대권, 임대료를 피해 한 블록씩',x:'서교동이 먼저 찼습니다. 2015년 경의선숲길이 열리자 연남동 주택가 1층이 하나둘 가게가 됐고, 어반플레이가 연남장을 연 곳도 이 골목입니다. 그다음 칸이 망원입니다. 위 숫자는 동네별 반경 약 600m 안 영업 중 가게입니다.'},
+ {y:2006,ya:[2006,2026],dur:15000,c:[127.0560,37.5445],z:13.7,p:52,b:10,ph:['seongsu',3],lb:[['건대 앞',127.0705,37.5420],['성수1가',127.0447,37.5455],['성수2가',127.0580,37.5430],['뚝섬',127.0480,37.5395]],h:'성수권, 공장이 비자 가게가 들어왔습니다',x:'처음 불은 건대 앞 먹자골목이었습니다. 구두 공방과 인쇄 공장이 빠진 큰 창고를 로스터리와 디자이너가 먼저 채웠고, 서울숲이 주말 사람을 불렀습니다. 공간의 옛 쓰임을 그대로 살려 목적지가 된 동네입니다.'},
+ {y:2005,ya:[2005,2026],dur:14000,t:'B',c:[126.9935,37.5665],z:14.6,p:55,b:15,ph:['euljiro',2],lb:[['을지로3가',126.9920,37.5662],['을지로4가',126.9980,37.5668],['충무로',126.9945,37.5615]],h:'을지로, 낮과 밤이 다른 골목',x:'이 장면만 야간 주점 기준입니다. 낮엔 인쇄소가, 밤엔 노가리집과 간판 없는 2층 바가 같은 골목을 씁니다. 노포가 버티는 동안 이 골목의 매력도 남습니다. 세운 일대 재개발로 낡고 싼 건물이 줄면 찾아올 이유도 같이 줄어듭니다.'},
+ {y:2008,ya:[2008,2026],dur:14000,c:[126.9860,37.5370],z:13.8,p:50,b:-8,ph:['yongsan',3],lb:[['이태원',126.9946,37.5345],['해방촌',126.9870,37.5435],['용리단길',126.9720,37.5300]],h:'용산권, 언덕 위와 사옥 옆',x:'이태원이 비싸지자 가게들은 두 방향으로 갔습니다. 남산 자락 해방촌의 구옥과, 용산 업무지구 옆 용리단길입니다. 해방촌은 경사 때문에 천천히 차는 동네이고, 지금도 오르는 중입니다.'},
+ {y:2026,fl:['11200690','s'],dur:27000,c:[127.05829,37.54613],ph:['seongsu',1],h:'토요일, 성수로 오는 사람들',x:'2026년 11월 토요일 하루, 성수2가3동으로 들어오는 이동입니다. 선이 굵을수록 그 시간에 많이 옵니다. 하루 약 {F}건. 큰 출발지 가운데 같은 성동구 안에서 오는 몫은 {G}뿐입니다. 강 건너 먼 구에서 일부러 찾아오는 동네, 그게 목적지 상권입니다.'},
+ {y:2026,fl:['11440710','s'],dur:27000,c:[126.92261,37.56237],ph:['hongdae',2],h:'같은 토요일, 연남은 다릅니다',x:'연남동으로는 하루 약 {F}건이 들어옵니다. 큰 출발지 가운데 같은 마포구 안에서 오는 몫이 {G}입니다. 걸어서, 버스 몇 정거장으로 오는 동네 손님이 받쳐 주는 상권입니다. 성수와 숫자를 나란히 놓으면 두 동네의 체질이 보입니다.'},
+ {y:2026,c:[126.985,37.552],z:10.9,p:45,b:0,chart:1,sig:1,h:'다음은 어디일까',x:'지금 신호가 켜진 칸은 {L}곳입니다. 4년 전보다 독립 취향 가게의 서울 몫이 1.5배 넘게 커진 칸입니다. 지난 자료로 재 보면 이런 칸 다섯 중 하나가 6년 안에 목적지가 됐습니다. 나머지 넷을 걸러내는 건 골목을 직접 걸어 본 기획자의 몫입니다. 이야기를 닫고 오늘 탭 목록에서 한 곳을 골라 들어가 보세요.'}]};
+FILMS.unshift(SEOULF);
+function filmN(c0,t,y){const R=.006;let n=0;const i=Math.round(y)-Y0;for(const c of cells){if(Math.abs(c.lon-c0[0])>R*1.25||Math.abs(c.lat-c0[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
+function seoulN(t,y){const i=Math.round(y)-Y0;let s=0,o=0;for(const c of cells){const d=c[t];if(d){s+=d.s[i]||0;o+=d.o[i]||0}}return [s,o]}
+const SEOULS={};function seoulSeries(t){if(SEOULS[t])return SEOULS[t];const a=[];for(let y=YMIN;y<=YMAX;y++)a.push(seoulN(t,y)[0]);return SEOULS[t]=a}
+function litN(){let n=0;const Y=YMAX;cells.forEach(c=>{const g=sig(c,'A',Y);if(g&&g.on)n++});return n}
+function filmCard(f,i){const sc=f.s[i];const ph=sc.ph?(FPH[sc.ph[0]]||[])[sc.ph[1]]:(FPH[f.k]||[])[i];const t=sc.t||f.t;
+ let x=esc(sc.x).replace('{n}','<b class="pn" data-k="n"></b>').replace('{S}','<b class="pn" data-k="S"></b>').replace('{O}','<b class="pn" data-k="O"></b>').replace('{F}','<b class="pn" data-k="F"></b>').replace('{L}','<b class="pn" data-k="L"></b>').replace('{G}','<b class="pn" data-k="G"></b>');
+ let chart='';if(sc.chart){const a=seoulSeries(t),M=Math.max(...a),W=340,H=70;const pts=a.map((v,k)=>`${(k/(a.length-1)*W).toFixed(1)},${(H-4-v/M*(H-12)).toFixed(1)}`).join(' ');
+  chart=`<div class="pchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="서울 독립 취향 가게 수 변화"><polygon points="0,${H} ${pts} ${W},${H}" fill="color-mix(in srgb,var(--accent) 22%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="pcCur" x1="0" x2="0" y1="0" y2="${H}" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="pax"><span>${YMIN}</span><span>서울 영업 중 독립 ${TN[t]}</span><span>${YMAX}</span></div></div>`}
+ const lbs=sc.lb?`<div class="plb">${sc.lb.map((l,k)=>`<div><span>${esc(l[0])}</span><b class="pl" data-i="${k}"></b><i><u style="width:0"></u></i></div>`).join('')}</div>`:'';
+ return `${ph?`<figure class="fph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(ph[0])}?width=900" alt="${esc(ph[1])}" loading="eager" onerror="this.parentNode.remove()"><figcaption>${esc(ph[1])}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ph[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">사진 ${esc(ph[2])} · ${esc(ph[3])}</a></figcaption></figure>`:''}
+ <div class="pbody"><span class="fk">${esc(f.n)} · ${i+1}/${f.s.length}</span>${f.k==='walk'?'':`<b class="fy" id="pcY">${sc.fl?(sc.fl[1]==='s'?'토요일':'평일'):sc.y}</b>`}<h4>${esc(sc.h)}</h4>${chart}${lbs}<p>${x}</p></div>`}
+function pcUpdate(sc,t,y){const el=$('#pcard');if(!el)return;const Y=Math.round(y);const yEl=$('#pcY');if(yEl&&!sc.fl)yEl.textContent=Y;
+ el.querySelectorAll('.pn').forEach(b=>{const k=b.dataset.k;let v='';if(k==='n')v=filmN(sc.c,t,y);else if(k==='S'||k==='O'){const r=seoulN(t,y);v=k==='S'?r[0]:r[1]}else if(k==='F'){const f=FL&&FL.d[sc.fl[0]];v=f?Math.round(f[sc.fl[1]].reduce((a,b)=>a+b,0)):'–'}else if(k==='L')v=litN();else if(k==='G'){const f=FL&&FL.d[sc.fl[0]];if(f){const o=f.o,i=sc.fl[1]==='w'?1:2,T=o.reduce((a,x)=>a+x[i],0),g=o.filter(x=>x[0].slice(0,5)===sc.fl[0].slice(0,5)).reduce((a,x)=>a+x[i],0);v=Math.round(g/T*100)+'%'}else v='–'}b.textContent=typeof v==='number'?v.toLocaleString():v});
+ if(sc.lb){const ns=sc.lb.map(l=>filmN([l[1],l[2]],t,y));const M=Math.max(1,...sc.lb.map(l=>filmN([l[1],l[2]],t,YMAX)),...ns);el.querySelectorAll('.pl').forEach((b,k)=>{b.textContent=ns[k];b.nextElementSibling.firstChild.style.width=(ns[k]/M*100)+'%'});
+  map.getSource('lb').setData({type:'FeatureCollection',features:sc.lb.map((l,k)=>({type:'Feature',properties:{n:`${l[0]} ${ns[k]}`},geometry:{type:'Point',coordinates:[l[1],l[2]]}}))})}
+ const cur=$('#pcCur');if(cur){const x=(y-YMIN)/(YMAX-YMIN)*340;cur.setAttribute('x1',x);cur.setAttribute('x2',x)}}
+function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro();closeDrawer();stopFilm(true);
+ if(!document.body.classList.contains('filming')){FPrev={t:S.t,born:LS.born,gone:LS.gone,cols:LS.cols,shift:LS.shift,lens:$('#lensP')&&!$('#lensP').hidden,gear:!$('#gear').hidden};if($('#lensP'))$('#lensP').hidden=true;$('#gear').hidden=true}
+ document.body.classList.add('filming');
+ if(!$('#fbar')){const b=document.createElement('div');b.id='fbar';b.className='fbar float';document.body.appendChild(b)}
+ if(!$('#pcard')){const c=document.createElement('section');c.id='pcard';c.className='pcard';c.setAttribute('aria-live','polite');document.body.appendChild(c)}
+ FP={f,i,t:null,paused:false};showScene()}
+function showScene(){const {f,i}=FP;const sc=f.s[i];const t=sc.t||f.t;if(S.t!==t)setTrack(t);stopFlow();map.getSource('lb').setData({type:'FeatureCollection',features:[]});
+ const tl=!!sc.ya;setLens('born',tl||!!(FPrev&&FPrev.born));setLens('gone',tl||!!(FPrev&&FPrev.gone));setLens('cols',!sc.fl&&(!FPrev||FPrev.cols));setLens('shift',!sc.fl&&(!FPrev||FPrev.shift));
+ const pc=$('#pcard');pc.classList.remove('in');void pc.offsetWidth;pc.innerHTML=filmCard(f,i);pc.classList.add('in');
+ const go=()=>{if(sc.fl){ensureFlow().then(()=>{if(!FP||FP.f!==f||FP.i!==i)return;startFlowAdm(sc.fl[0],sc.fl[1],{film:1});pcUpdate(sc,t,YMAX)});return}
+  map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,offset:filmOff(),duration:RM?0:3200,curve:1.25,easing:EZ,essential:true});
+  if(!RM)map.once('moveend',()=>{if(!FP||FP.f!==f||FP.i!==i||FP.paused)return;map.easeTo({bearing:map.getBearing()+(S.mode==='3d'?8:0),zoom:map.getZoom()+.2,duration:(sc.dur||9500)-3000,easing:t=>t,essential:true})})};
+ S.play=false;
+ if(sc.fl){setYear(YMAX,false);go()}
+ else{const y0=tl?sc.ya[0]:sc.y,y1=tl?sc.ya[1]:sc.y,from=S.yf;const t0=performance.now();const pre=RM?0:1600,dur=RM?0:Math.max(2600,(sc.dur||9500)-pre-1800);
+  go();let lw=0;const tw=now=>{if(!FP||FP.f!==f||FP.i!==i)return;let y;const e=now-t0;
+   if(!tl){const u=dur?Math.min(1,e/2600):1;y=from+(y1-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2)}
+   else if(e<pre){const u=pre?e/pre:1;y=from+(y0-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2)}
+   else{const u=dur?Math.min(1,(e-pre)/dur):1;y=y0+(y1-y0)*u}
+   if(!FP.paused||!tl){S.yf=y;syncTime();updateCells(true);if(now-lw>90){lw=now;updateShops();pcUpdate(sc,t,y)}}
+   const done=tl?e>=pre+dur:e>=2600;if(!done||FP.paused)requestAnimationFrame(tw);else{updateShops();pcUpdate(sc,t,y1)}};
+  requestAnimationFrame(tw)}
+ const fb=$('#fbar');fb.innerHTML=`<b>${esc(f.n)}</b><div class="fdots">${f.s.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div><button id="fPrev" ${i?'':'disabled'} aria-label="이전 장면">‹</button><button id="fPP" aria-label="${FP.paused?'재생':'멈춤'}">${FP.paused?'▶':'❚❚'}</button><button id="fNext" aria-label="다음 장면">›</button><button id="fX" aria-label="이야기 닫기">닫기 ✕</button>`;
+ $('#fPrev').onclick=()=>{FP.i=Math.max(0,FP.i-1);FP.paused=false;showScene()};$('#fNext').onclick=()=>nextScene();$('#fX').onclick=()=>stopFilm();
+ $('#fPP').onclick=()=>{FP.paused=!FP.paused;if(!FP.paused&&!sc.ya)sched();else clearTimeout(FP.t);if(!FP.paused&&sc.ya)showScene();$('#fPP').textContent=FP.paused?'▶':'❚❚'};sched()}
+function filmPad(){const m=innerWidth<=760;return m?{left:20,right:20,top:70,bottom:Math.round(innerHeight*.5)}:{left:Math.min(520,innerWidth*.36),right:60,top:90,bottom:90}}
+function filmOff(){const m=innerWidth<=760;return m?[0,-Math.min(150,innerHeight*.18)]:[Math.min(230,innerWidth*.16),0]}
+function sched(){clearTimeout(FP.t);const sc=FP.f.s[FP.i];if(!FP.paused)FP.t=setTimeout(nextScene,RM?9000:(sc.dur||9500))}
+function nextScene(){if(!FP)return;if(FP.i<FP.f.s.length-1){FP.i++;FP.paused=false;showScene()}else{FP.paused=true;clearTimeout(FP.t);$('#fPP').textContent='↺';$('#fPP').setAttribute('aria-label','처음부터');$('#fPP').onclick=()=>playFilm(FP.f.k)}}
+function stopFilm(keep){if(!FP)return;clearTimeout(FP.t);FP=null;stopFlow();if(map.getSource('lb'))map.getSource('lb').setData({type:'FeatureCollection',features:[]});
+ if(!keep){if($('#fbar'))$('#fbar').remove();if($('#pcard'))$('#pcard').remove();document.body.classList.remove('filming');
+  if(FPrev){setLens('born',FPrev.born);setLens('gone',FPrev.gone);setLens('cols',FPrev.cols);setLens('shift',FPrev.shift);if(S.t!==FPrev.t)setTrack(FPrev.t);if(FPrev.lens&&$('#lensP'))$('#lensP').hidden=false;if(FPrev.gear)$('#gear').hidden=false;FPrev=null}
+  setYear(YMAX)}}
+addEventListener('keydown',e=>{if(!FP)return;if(e.key==='Escape')stopFilm();else if(e.key==='ArrowRight')nextScene();else if(e.key==='ArrowLeft'&&FP.i>0){FP.i--;FP.paused=false;showScene()}});
+function renderStory(){$('#p-story').innerHTML=`<p class="pulse">상권이 어떻게 자랐는지 발표 화면처럼 봅니다. 재생하면 다른 도구는 잠시 숨고, 카메라가 동네를 옮겨 다니며 그해의 숫자와 사진, 기획자의 해석을 보여 줍니다. 맨 위 '서울 상권 흐름'은 서울 전체에서 시작해 대표 상권과 하루 이동까지 한 번에 이어 봅니다.</p>
+ <div class="films">${FILMS.filter(f=>!f.hide).map((f,k)=>`<button class="film${k?'':' main'}" data-k="${f.k}"><span class="fp">▶</span><span><b>${f.n}</b><small>${f.sub} · ${f.k==='seoul'?`${f.s.length}장면 · 약 2분`:`${f.s[0].y}~${f.s[f.s.length-1].y} · ${f.s.length}장면`}</small></span></button>`).join('')}</div>
+ <p class="mini">숫자는 인허가 기준 반경 약 600m 안 영업 중 독립 가게입니다. 몫 변화는 같은 권역 안 새 독립 가게 비중(백테스트), 공실률은 쿠시먼앤드웨이크필드 2025년 4분기, 하루 이동은 서울 생활이동 ${FL?esc(FL.asof):'2026년 11월'} 자료입니다. 키보드 ← → 로 장면을 넘기고 Esc로 닫습니다.</p>`;
  $('#p-story').querySelectorAll('.film').forEach(b=>b.onclick=()=>playFilm(b.dataset.k))}
 function goChapter(){renderStory()}
 
