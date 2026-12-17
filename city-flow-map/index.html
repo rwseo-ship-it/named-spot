@@ -585,6 +585,11 @@ body.filming .clock{top:22px;left:auto;right:24px;transform:none}
  body.filming .clock{top:12px;right:10px}
 }
 @media (prefers-reduced-motion:reduce){.pcard.in{animation:none}}
+.ov.story{align-items:center;gap:14px}
+.ov.story .sc{width:44%;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:rgba(10,19,21,.85);border:1px solid var(--line)}
+.ov.story .sc i{height:8px;border-radius:3px;background:#1C2D31}.ov.story .sc i.ph{height:44px;background:linear-gradient(135deg,#2a3b3c,#4d6466)}.ov.story .sc i.s{height:6px;width:60%}
+.ov.story .sc b{font:700 24px/1 var(--cond);color:var(--accent)}
+.ov.story svg{width:46%;height:auto}
 </style>
 </head>
 <body>
@@ -671,7 +676,7 @@ body.filming .clock{top:22px;left:auto;right:24px;transform:none}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797490842';
+const VER='1797490947';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1662,25 +1667,27 @@ function goChapter(){renderStory()}
 const ONB=[
  {k:'이 지도는',h:'다음 성수, 다음 홍대를 먼저 알아보기 위한 지도입니다',p:'동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게는 자리를 지킵니다. CITY FLOW MAP은 서울시 음식점 인허가 26년치에 지하철·유동인구·매출·땅값 자료를 겹쳐 이런 변화를 지도 위에 보여 드립니다. 그 위에 어반플레이 기획자의 해석과 현장 판정을 더했습니다.',v:'hero'},
  {k:'기둥 읽기',h:'기둥은 동네의 독립 가게 수입니다',p:'서울을 300m 칸으로 나누고, 칸마다 그해 영업 중인 독립 가게(프랜차이즈가 아닌 카페·양식·일식·와인바 등) 수를 기둥 높이로 세웠습니다. 주황 테두리는 4년 사이 서울 전체에서 차지하는 비중이 1.5배 넘게 커진 칸입니다. 저희는 이것을 "신호가 켜졌다"고 부릅니다.',v:'col'},
- {k:'시간 여행',h:'아래 타임바로 2000년부터 지금까지 돌려 보세요',p:'타임바를 끌거나 ▶를 누르면 연도가 바뀌고, 기둥과 레이어가 그해 모습으로 함께 바뀝니다. 왼쪽 \'스토리\'에서는 홍대·성수·을지로가 어떤 순서로 컸는지 사진과 함께 짧은 영상처럼 볼 수 있습니다.',v:'time'},
+ {k:'시간 여행',h:'아래 타임바로 2000년부터 지금까지 돌려 보세요',p:'타임바를 끌거나 ▶를 누르면 연도가 바뀌고, 기둥과 모든 레이어가 그해 모습으로 함께 바뀝니다. 기둥은 해와 해 사이도 부드럽게 자라고 줄어듭니다. 지도 오른쪽 \'골목/행정동\' 버튼으로 300m 칸과 행정동 단위를 오갈 수 있습니다.',v:'time'},
+ {k:'상권 이야기',h:'처음이라면 \'스토리\'의 서울 상권 흐름부터 보세요',p:'2분짜리 발표처럼 흘러갑니다. 서울 전체에서 26년 동안 가게가 켜지고 꺼지는 모습으로 시작해, 홍대·성수·을지로·용산으로 들어가고, 토요일 하루 사람들이 어디서 성수와 연남으로 오는지 빛줄기로 보여 드립니다. 재생하는 동안 다른 도구는 숨고 사진과 기획자 해석만 남습니다. 장면에서 말하는 경의선숲길, 망원시장, 서울숲 같은 실제 장소는 지도 위에서 빛납니다. ← → 로 넘기고 Esc로 닫습니다.',v:'story'},
  {k:'레이어',h:'오른쪽 \'레이어\'에서 필요한 정보를 겹쳐 보세요',p:'유동인구, 지하철 하차, 땅값, 매출, 체인 침투율, 새로 연 가게와 문 닫은 자리까지 켜고 끌 수 있습니다. 켠 레이어의 범례는 지도 왼쪽 위에 함께 뜹니다. 한 번에 두세 개만 겹쳐 보는 것을 권합니다.',v:'lens'},
  {k:'동네 페이지',h:'칸을 누르면 그 동네 보고서가 열립니다',p:'기획자가 쓴 동네 이야기, 사람들이 어디서 오는지, 업종과 매출, 비슷하게 컸던 과거 동네까지 한 페이지에 모았습니다. 숫자는 출발점일 뿐입니다. 들어갈 때인지는 직접 걸어 본 기획자가 \'판정\' 탭에 남깁니다.',v:'page'},
  {k:'같이 쓰기',h:'답사하고, 리뷰를 남겨 주세요',p:'\'답사\'를 누르고 지도에 출발점과 도착점을 찍으면 걸으며 들를 곳을 골라 드립니다. 다녀온 뒤 \'판정\' 탭에 1분 인터뷰와 사진, 추천 가게를 남기면 지도 위에 기획자 리뷰로 표시됩니다. 이 지도는 기획자들의 감각이 쌓일수록 정확해집니다.',v:'page'}];
 let onbI=0,onbSkip=false;
-function showOnb(force){if(!force){try{if(localStorage.getItem('cfm-onb-skip')===new Date().toDateString())return}catch(e){}}
+function showOnb(force){if(!force){try{if(localStorage.getItem('cfm-onb-skip')===new Date().toDateString()+'|v3')return}catch(e){}}
  onbI=0;let el=$('#onb');if(!el){el=document.createElement('div');el.id='onb';el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','CITY FLOW MAP 안내');document.body.appendChild(el)}
  el.hidden=false;drawOnb()}
 function onbVis(v){const C={hero:`<div class="ov hero"><b>CITY<br>FLOW<br>MAP</b><span>서울 2000~2026</span></div>`,
  col:`<div class="ov col">${[3,5,4,8,6,11,7,14,9].map((h,i)=>`<i style="height:${h*7}px;${i===7?'background:#FF6A3C':''}"></i>`).join('')}</div>`,
  time:`<div class="ov time">${Array.from({length:14},(_,i)=>`<i style="height:${10+i*3+(i%3)*6}px"></i>`).join('')}<em></em></div>`,
  lens:`<div class="ov lens"><i style="background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)"></i><i style="background:#F28DB2"></i><i style="background:#E7B349"></i><i style="background:linear-gradient(90deg,#5a2a1a,#FF6A3C,#FFD08A)"></i></div>`,
+ story:`<div class="ov story"><div class="sc"><i class="ph"></i><b>2015</b><i></i><i></i><i class="s"></i></div><svg viewBox="0 0 120 70"><path d="M8 60 Q40 10 96 34" fill="none" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"><animate attributeName="stroke-dashoffset" from="140" to="0" dur="1.8s" fill="freeze"/></path><circle cx="96" cy="34" r="5" fill="#FFD27A"/><circle cx="96" cy="34" r="6" fill="none" stroke="#FFD27A" stroke-width="1.5"><animate attributeName="r" from="6" to="22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="1" to="0" dur="1.6s" repeatCount="indefinite"/></circle></svg></div>`,
  page:`<div class="ov page"><i></i><i></i><i></i><i class="s"></i></div>`};return C[v]}
 function drawOnb(){const s=ONB[onbI],last=onbI===ONB.length-1;$('#onb').innerHTML=`<div class="onbc">${onbVis(s.v)}<div class="ob"><span class="lab">${onbI+1} / ${ONB.length} · ${s.k}</span><h2>${s.h}</h2><p>${s.p}</p>
  <div class="odots">${ONB.map((_,k)=>`<i class="${k===onbI?'on':''}"></i>`).join('')}</div>
  <div class="oact"><label><input type="checkbox" id="onbSkip" ${onbSkip?'checked':''}> 오늘 하루 안 보기</label><span>${onbI?'<button class="btn ghost" id="onbPrev">이전</button>':'<button class="btn ghost" id="onbX">건너뛰기</button>'}<button class="btn" id="onbNext">${last?'지도 시작하기':'다음'}</button></span></div></div></div>`;
  $('#onbNext').onclick=()=>{if(last)closeOnb();else{onbI++;drawOnb()}};if($('#onbPrev'))$('#onbPrev').onclick=()=>{onbI--;drawOnb()};if($('#onbX'))$('#onbX').onclick=closeOnb;$('#onbSkip').onchange=e=>onbSkip=e.target.checked;$('#onbNext').focus()}
 function addHelp(){const b=document.createElement('button');b.className='helpb';b.textContent='사용법';b.setAttribute('aria-label','사용법 다시 보기');b.onclick=()=>showOnb(true);const br=document.querySelector('#rail .brand');if(br)br.appendChild(b)}
-function closeOnb(){try{if(onbSkip)localStorage.setItem('cfm-onb-skip',new Date().toDateString())}catch(e){}$('#onb').hidden=true}
+function closeOnb(){try{if(onbSkip)localStorage.setItem('cfm-onb-skip',new Date().toDateString()+'|v3')}catch(e){}$('#onb').hidden=true}
 document.addEventListener('keydown',e=>{const o=$('#onb');if(o&&!o.hidden){if(e.key==='Escape')closeOnb();else if(e.key==='ArrowRight'&&onbI<ONB.length-1){onbI++;drawOnb()}else if(e.key==='ArrowLeft'&&onbI>0){onbI--;drawOnb()}e.stopPropagation()}},true);
 
 // ---------------------------------------------------------------- 답사 모드: 시작·도착을 찍으면 걷는 길의 주요 지점을 영상 카드처럼
