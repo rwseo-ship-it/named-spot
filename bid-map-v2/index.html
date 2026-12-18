@@ -446,7 +446,7 @@ function openAg(name,go,hiPred){
  const pk=A.mon.indexOf(Math.max(...A.mon));
  const v=store.get('v:'+name)||{};
  const ys=yrList();
- const cell={};A.items.forEach(it=>{const k=it[0].slice(0,4)+'-'+(+it[0].slice(5,7));cell[k]=(cell[k]||0)+1});
+ const cell={};if(A.ym)Object.entries(A.ym).forEach(([k,c])=>cell[k.slice(0,4)+'-'+(+k.slice(5))]=c);else A.items.forEach(it=>{const k=it[0].slice(0,4)+'-'+(+it[0].slice(5,7));cell[k]=(cell[k]||0)+1});
  const pm=new Set(preds.map(({p})=>p.m));
  const mx=Math.max(1,...Object.values(cell));
  const hm=`<div class="hm"><span></span>${MON.map((m,i)=>`<span class="h">${i+1}</span>`).join('')}
@@ -454,7 +454,7 @@ function openAg(name,go,hiPred){
  <span style="color:var(--warn)">${NEXT}</span>${MON.map((_,m)=>`<span class="c ${pm.has(m+1)?'p':''}" style="${pm.has(m+1)?'':'background:none'}" title="${pm.has(m+1)?NEXT+'년 '+(m+1)+'월 예상':''}"></span>`).join('')}</div>`;
  const body={
   hist:`<div class="card blk t3"><h4>5년 달력 <span>보라 칸 = 공고 낸 달, 노란 점선 = 올해 예상</span></h4>${hm}</div>
-   <div class="card blk t3"><h4>지난 공고 <span>${A.items.length}건</span></h4><div class="rows">${A.items.map(it=>{const u=okUrl(it[4]);return`<a class="row" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}><span class="rd">${esc(it[0].slice(2).replace(/-/g,'.'))}</span><span class="rn">${esc(it[1])}</span><span class="ra">${it[2]?amtS(it[2]):''}</span></a>`}).join('')||'<div class="empty">우리 분야 공고가 없어요.</div>'}</div></div>`,
+   <div class="card blk t3"><h4>지난 공고 <span>${A.n>A.items.length?`최근 ${A.items.length}건 / 전체 ${A.n}건`:A.items.length+"건"}</span></h4><div class="rows">${A.items.map(it=>{const u=okUrl(it[4]);return`<a class="row" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}><span class="rd">${esc(it[0].slice(2).replace(/-/g,'.'))}</span><span class="rn">${esc(it[1])}</span><span class="ra">${it[2]?amtS(it[2]):''}</span></a>`}).join('')||'<div class="empty">우리 분야 공고가 없어요.</div>'}</div></div>`,
   pred:preds.length?preds.map(({p,i})=>`<div class="card blk t2" ${i===hiPred?'style="border-color:var(--warn);border-top-color:var(--warn)"':''}><h4><span class="g ${p.grade}">${p.grade}</span><span>점수 ${p.score}</span></h4><div class="big" style="font-weight:700">${esc(p.title)}</div><div class="big" style="margin-top:6px"><b>${p.m}월</b>쯤 · <b>${amtS(p.amt)}</b></div><div class="yrs" style="margin:8px 0 6px">${yrDots(p.yrs)}</div>
    <p class="note" style="font-size:13px;color:var(--ink2)">${p.plan?`<b style="color:var(--warn)">기관이 ${esc(p.plan.date.replace(/-/g,'.'))}에 나라장터 발주계획을 올렸어요.</b> ${NEXT}년 ${p.plan.m}월, ${amtS(p.plan.amt)}${p.plan.dept?', '+esc(p.plan.dept):''}. `:''}${p.yrs.length?`${p.yrs.length}년 동안 나왔고, 보통 ${p.m}월에 공고했어요. 마지막은 ${esc(p.last.date.replace(/-/g,'.'))}.`:'지난 5년엔 같은 이름의 공고가 없었어요.'}${p.sig&&p.sig.length?' 신호: '+p.sig.map(s=>esc(sigTitle(s))).join(', '):''}</p>
    ${p.plan&&okUrl(p.plan.url)?`<a class="cta" href="${esc(okUrl(p.plan.url))}" target="_blank" rel="noopener">발주계획 보기</a>`:(okUrl(p.last.url)?`<a class="cta" href="${esc(okUrl(p.last.url))}" target="_blank" rel="noopener">작년 공고 보기</a>`:'')}</div>`).join(''):'<div class="empty">반복으로 보이는 사업은 아직 없어요. 달력에서 언제 많이 내는지 보세요.</div>',
