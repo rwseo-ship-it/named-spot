@@ -896,6 +896,13 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
 }
 #heatDay{grid-column:1/-1;width:140px}
 @media (max-width:760px){body.brief:not(:has(#dayP.bshow)) .dayb{bottom:68px}#brc>.brsk::after{line-height:44px}#cin.ui[data-pos=l] #brG{background:linear-gradient(rgba(5,9,10,.95) 22%,transparent 28%)!important}}
+
+/* 정밀 모형 */
+.dmodel{display:flex;align-items:center;gap:10px;margin:0 16px 12px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--accent);color:#1A0D06;text-decoration:none}
+.dmodel b{font:700 15px/1.2 var(--font)}.dmodel span{font:500 13px/1.3 var(--font);opacity:.82}.dmodel:hover{filter:brightness(1.08)}.dmodel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#brV{position:fixed;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;background:#0b1012}#brV.on{opacity:1}
+#brV video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}#brV video.on{opacity:1}
+#brV::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,10,12,.72),rgba(6,10,12,0) 46%)}
 </style>
 </head>
 <body>
@@ -935,7 +942,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
   <div class="grp float" id="unit" role="group" aria-label="단위"><button data-u="cell" aria-pressed="true" title="300m 골목 칸으로 보기">골목</button><button data-u="adm" aria-pressed="false" title="행정동 경계로 합쳐 보기">행정동</button></div>
   <div class="grp float" id="mode" role="group" aria-label="보기"><button data-m="3d" aria-pressed="true">3D</button><button data-m="2d" aria-pressed="false">2D</button></div>
   <div class="grp float" id="base" role="group" aria-label="바탕"><button data-b="sat" aria-pressed="true">위성</button><button data-b="map" aria-pressed="false">지도</button></div>
-  <div class="grp float hideday"><button id="shopBtn" aria-pressed="false" aria-label="레이어 켜고 끄기">레이어</button><button id="dayBtn" aria-label="서울의 하루 이동 시뮬레이션">하루</button><button id="walkBtn" aria-pressed="false" aria-label="답사 코스 만들기">답사</button><button id="gearBtn" hidden aria-pressed="false">기준</button></div>
+  <div class="grp float hideday"><button id="shopBtn" aria-pressed="false" aria-label="레이어 켜고 끄기">레이어</button><button id="dayBtn" aria-label="서울의 하루 이동 시뮬레이션">하루</button><button id="modelBtn" aria-label="지금 보는 자리를 정밀 모형으로 열기">모형</button><button id="walkBtn" aria-pressed="false" aria-label="답사 코스 만들기">답사</button><button id="gearBtn" hidden aria-pressed="false">기준</button></div>
 </div>
 
 <div class="gear float" id="gear" hidden>
@@ -951,6 +958,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
 
 <aside class="drawer" id="drawer" hidden aria-label="동네 페이지">
   <div class="dgrab" aria-hidden="true"></div><div class="dh"><div><span class="lab" id="dKick">동네 페이지</span><h2 id="dTitle"></h2><p id="dSub"></p></div><span class="dact"><button class="lnk" id="dShare" aria-label="이 동네 링크 복사">링크 복사</button><button class="x" id="dClose" aria-label="닫기">×</button></span></div>
+  <a class="dmodel" id="dModel" href="model/"><b>정밀 모형</b><span>실제 건물과 가게 간판으로 보기</span></a>
   <div class="seg dtabs" id="dtabs" role="tablist" aria-label="동네 페이지 보기">
     <button data-d="story" aria-pressed="true">이야기</button><button data-d="flow" aria-pressed="false">유동</button><button data-d="biz" aria-pressed="false">상권</button><button data-d="num" aria-pressed="false">숫자</button><button data-d="judge" aria-pressed="false">판정</button>
   </div>
@@ -981,7 +989,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797906608';
+const VER='1797916119';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1423,9 +1431,10 @@ function closeDrawer(){S.sel=null;$('#drawer').classList.remove('dfull');try{his
 function syncDtabs(){if(S.sel)try{history.replaceState(null,'',location.pathname+location.search+'#c='+S.sel.id+(S.dtab&&S.dtab!=='story'?'&t='+S.dtab:''))}catch(e){}
 document.querySelectorAll('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dtab))}
 const admOf=c=>c.adm||(FL&&FL.cell[c.id]);
+const modelURL=(x,y,n,c)=>`model/?c=${x.toFixed(5)},${y.toFixed(5)}&n=${encodeURIComponent(n)}`+(c&&!c.adm?'&g='+c.id:'');
 function renderDrawer(){
  const c=S.sel;if(!c)return;if(!SCok&&S.dtab==='story'){$('#dTitle').textContent=nameOf(c);$('#dBody').innerHTML='<div class="sec"><p class="lede">동네 이야기를 불러오는 중…</p></div>';return}const dk=DESK[c.id];const st=SC[c.id];
- $('#dTitle').textContent=nameOf(c);
+ $('#dTitle').textContent=nameOf(c);$('#dModel').href=modelURL(c.lon,c.lat,nameOf(c),c);
  const adm=admOf(c);$('#dSub').textContent=c.adm?`${c.dong} 행정동 전체 · 300m 골목 칸 ${c.cellIds.length}개를 합친 숫자`:`${dk&&dk.a?dk.a+' · ':''}${c.dong||''} 중심 300m 권역${adm&&FL.dong[adm]?` · 행정동 ${FL.dong[adm][0].split(' ').pop()}`:''}`;
  const keep=$('#dBody').scrollTop;
  $('#dBody').innerHTML=S.dtab==='story'?storyHTML(c,st):S.dtab==='flow'?flowHTML(c):S.dtab==='biz'?bizHTML(c):S.dtab==='num'?numHTML(c):judgeHTML(c);
@@ -2287,6 +2296,7 @@ swipeClose($('#drawer'),'.dgrab,.dh',()=>closeDrawer(),1);
 swipeClose($('#rail'),'.railtog,.brand',()=>setRailMin(true),-1);
 addEventListener('resize',()=>{if(innerWidth>760){document.body.classList.remove('railmin');$('#rail').style.display=''}});
 $('#walkBtn').onclick=walkOpen;
+$('#modelBtn').onclick=()=>{const m=S.sel?[S.sel.lon,S.sel.lat]:map.getCenter().toArray();let b=S.sel;if(!b){let d=1e9;for(const c of cells){const x=hav([c.lon,c.lat],m);if(x<d){d=x;b=c}}}location.href=modelURL(m[0],m[1],b?nameOf(b):'고른 자리',b)};
 $('#gearClose').onclick=()=>{$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')};
 $('#gearReset').onclick=()=>{S.th={...TH0};buildGear();updateCells(true);if(S.sel)renderDrawer()};
 $('#clkStop').onclick=()=>stopFlow();
@@ -2463,11 +2473,11 @@ function cinCard(){if($('#ccard'))return;const n=litN(),el=document.createElemen
 addEventListener('keydown',e=>{if(BR.on){const k=e.key;if(k==='Tab'||((k===' '||k==='Enter')&&e.target.closest?.('#brc')))return;if(k==='Escape')brEnd();else if(k==='ArrowRight')brNext();else if(k==='ArrowLeft')brGo(BR.t>1.6?BR.i:BR.i-1);else if(k===' ')brPlay(!BR.play);e.preventDefault();e.stopImmediatePropagation();return}if(CIN.on){if(['Escape','Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cinEnd()}e.stopImmediatePropagation()}},true);
 // ---------------------------------------------------------------- 전체 소개: 여는 장면에 이어 기능을 하나씩 실제 화면으로 보여 주는 긴 인트로
 const BR={on:false,i:-1,t:0,play:true,L:null,sc:null,w:null};
-const BRCH=['26년','동네 페이지','신호','서울의 하루','레이어','답사와 발표','근거'];
+const BRCH=['26년','동네 페이지','정밀 모형','신호','서울의 하루','레이어','답사와 발표','근거'];
 const BRLS=['cols','bld3','ring'];
 function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb=[127.0,37.548],nLay=document.querySelectorAll('#lensP .lrow').length;
  const DS=MQ.matches?['#dayB']:['#dayP','#dayB'],cell=(tab,d,s,h,p,o={})=>({ch:1,d,pos:'bl',st:{cell:c.id,tab},show:['#drawer'],spot:`#dtabs [data-d=${tab}]`,cam:{c:[c.lon,c.lat],z:15.4,p:60,b:o.b??40},ls:['bld3','ring','cols'],s,h,p,...o});
- const lay=(k,d,s,h,p,o={})=>({ch:4,d,pos:'bl',st:{lens:1,...(o.st||{})},show:['#lensP'],spot:o.spot||`#lensP .lrow[data-k=${k}]`,cam:{c:yb,z:11,p:48,b:-12},ls:[k],s,h,p,...o});
+ const lay=(k,d,s,h,p,o={})=>({ch:5,d,pos:'bl',st:{lens:1,...(o.st||{})},show:['#lensP'],spot:o.spot||`#lensP .lrow[data-k=${k}]`,cam:{c:yb,z:11,p:48,b:-12},ls:[k],s,h,p,...o});
  return [
  {ch:0,d:19.6,cin:1},
  cell('story',5.2,'동네를 누르면','이야기부터 읽습니다',`지금 열린 곳은 ${nm}입니다. 어느 단계인지, 어떻게 여기까지 왔는지, 어떤 가게가 끌고 왔는지 먼저 나옵니다.`),
@@ -2475,14 +2485,18 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  cell('biz',4.6,'상권','얼마나 팔리나','분기 매출, 주말과 점심 비중, 많이 팔리는 업종, 평당 거래가입니다.',{b:70}),
  cell('num',4.8,'숫자','닮은 동네는 어떻게 됐나','지난 8년 곡선이 이 동네와 닮은 과거 동네 20곳이 4년 뒤 어떤 모습이었는지 보여 줍니다.',{b:95,down:.35}),
  cell('judge',5.4,'판정','마지막 답은 걸어 본 사람이 합니다','1분 인터뷰로 판정과 리뷰를 남깁니다. 보던 화면은 링크 한 줄로 팀에 보낼 수 있습니다.',{b:120}),
- {ch:2,d:7.2,pos:'tl',st:{},show:['.timebar'],spot:'.timebar input[type=range]',year:[2004,YMAX],cam:{c:yb,z:10.95,p:55,b:-18},ls:['cols','ring'],s:'타임바',h:'신호는 뜨기 전에 켜집니다','p':'막대를 끌면 원하는 해로 갑니다. 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 골목에 주황 테두리가 켜집니다.'},
- {ch:2,d:5.2,pos:'bl',st:{gear:1},show:['#gear'],cam:{c:yb,z:11.1,p:55,b:0},ls:['cols','ring'],s:`지금 켜진 곳 ${nl}칸`,h:'기준을 숨기지 않습니다',p:'1.5배, 10곳, 프랜차이즈 25% 이하. 기준을 바꾸면 켜지는 칸이 바로 다시 계산됩니다.'},
- {ch:2,d:5,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],cam:{c:yb,z:10.8,p:55,b:14},ls:['cols','ring','pins'],s:'오늘',h:'아침마다 볼 곳이 바뀝니다',p:'전날까지의 인허가를 다시 계산해 새로 열린 가게, 닫은 가게, 개업이 몰린 골목을 정리합니다.'},
- {ch:2,d:5.4,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],spot:'#cand',scroll:'#cand',cam:{c:yb,z:11,p:55,b:24},ls:['cols','ring','pins'],s:'후보 표',h:'제2의 성수, 제2의 홍대 후보',p:'다섯 가지 가설 가운데 넷 이상 맞는 곳을 한 표로 모읍니다. 표는 그대로 복사해 문서에 붙입니다.'},
- {ch:2,d:4.4,pos:'br',st:{pane:'today',sheet:'peek'},show:['#rail','#mtop'],type:'해방촌',cam:{c:[126.987,37.5435],z:13.5,p:58,b:-20},ls:['cols','ring','bld3','labels'],s:'검색',h:'부르던 이름으로 찾습니다',p:'홍대, 해방촌, 가로수길 같은 이름도 알아듣습니다.'},
- {ch:3,d:10,pos:'tr',day:{h:6.6,v:1.25,tab:'now'},show:DS,s:'서울의 하루',h:'사람은 몇 시에 어디로 모이나',p:'점 하나가 이동 약 200건입니다. 주황 점은 3km 밖에서 온 사람들이고, 솟는 동네는 새벽보다 사람이 늘어난 곳입니다.'},
- {ch:3,d:5.8,pos:'tr',day:{h:15,v:.7,tab:'sat'},show:['#dayP','#dayB'],spot:'#dayP .seg',s:'토요일에 더 붐비는 곳',h:'일부러 찾아가는 동네',p:'평일보다 토요일에 사람이 더 오는 순서입니다. 일터와 목적지가 여기서 갈립니다.'},
- {ch:3,d:6.4,pos:'tr',day:{h:16,v:.8,tab:'now',sel:'11440660'},show:DS,s:'동을 누르면',h:'서교동으로 오는 점만 남습니다',p:'어느 동네 사람들이 이곳을 찾는지, 몇 시에 가장 붐비는지 봅니다.'},
+ {ch:2,d:4.2,pos:'bl',st:{cell:c.id,tab:'story'},show:['#drawer'],spot:'#dModel',cam:{c:[c.lon,c.lat],z:16.6,p:64,b:150},ls:['bld3'],s:'정밀 모형',h:'이제 골목 안으로 들어갑니다',p:'동네 페이지에서 정밀 모형을 누르면 그 자리의 골목이 그대로 섭니다.'},
+ {ch:2,d:8.6,pos:'bl',st:{},vid:'in',cam:{c:[c.lon,c.lat],z:16.6,p:64,b:150},ls:['bld3'],s:'성수 연무장길',h:'대표 길은 주황색, 간판은 실제 가게 이름입니다',p:'건물 자리와 길, 땅 높낮이를 공공데이터로 세웠습니다. 이름표를 누르면 그 공간의 이야기가 나옵니다.'},
+ {ch:2,d:7.2,pos:'bl',st:{},vid:'day',cam:{c:[c.lon,c.lat],z:16.6,p:64,b:150},ls:['bld3'],s:'한낮에서 밤까지',h:'몇 시에 걸을지 미리 봅니다',p:'그날의 해 위치로 그림자를 계산하고, 사람 수는 시간대별 이동 자료를 따라 바뀝니다.'},
+ {ch:2,d:8.4,pos:'bl',st:{},vid:'city',cam:{c:[c.lon,c.lat],z:16.6,p:64,b:150},ls:['bld3'],s:'익선동, 해방촌, 송리단길',h:'서울 어느 골목이든 열립니다',p:'한옥 골목 뒤로도, 남산 비탈 위로도, 롯데월드타워 옆으로도 갑니다. 답사 전에 먼저 걸어 볼 수 있습니다.'},
+ {ch:3,d:7.2,pos:'tl',st:{},show:['.timebar'],spot:'.timebar input[type=range]',year:[2004,YMAX],cam:{c:yb,z:10.95,p:55,b:-18},ls:['cols','ring'],s:'타임바',h:'신호는 뜨기 전에 켜집니다','p':'막대를 끌면 원하는 해로 갑니다. 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 골목에 주황 테두리가 켜집니다.'},
+ {ch:3,d:5.2,pos:'bl',st:{gear:1},show:['#gear'],cam:{c:yb,z:11.1,p:55,b:0},ls:['cols','ring'],s:`지금 켜진 곳 ${nl}칸`,h:'기준을 숨기지 않습니다',p:'1.5배, 10곳, 프랜차이즈 25% 이하. 기준을 바꾸면 켜지는 칸이 바로 다시 계산됩니다.'},
+ {ch:3,d:5,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],cam:{c:yb,z:10.8,p:55,b:14},ls:['cols','ring','pins'],s:'오늘',h:'아침마다 볼 곳이 바뀝니다',p:'전날까지의 인허가를 다시 계산해 새로 열린 가게, 닫은 가게, 개업이 몰린 골목을 정리합니다.'},
+ {ch:3,d:5.4,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],spot:'#cand',scroll:'#cand',cam:{c:yb,z:11,p:55,b:24},ls:['cols','ring','pins'],s:'후보 표',h:'제2의 성수, 제2의 홍대 후보',p:'다섯 가지 가설 가운데 넷 이상 맞는 곳을 한 표로 모읍니다. 표는 그대로 복사해 문서에 붙입니다.'},
+ {ch:3,d:4.4,pos:'br',st:{pane:'today',sheet:'peek'},show:['#rail','#mtop'],type:'해방촌',cam:{c:[126.987,37.5435],z:13.5,p:58,b:-20},ls:['cols','ring','bld3','labels'],s:'검색',h:'부르던 이름으로 찾습니다',p:'홍대, 해방촌, 가로수길 같은 이름도 알아듣습니다.'},
+ {ch:4,d:10,pos:'tr',day:{h:6.6,v:1.25,tab:'now'},show:DS,s:'서울의 하루',h:'사람은 몇 시에 어디로 모이나',p:'점 하나가 이동 약 200건입니다. 주황 점은 3km 밖에서 온 사람들이고, 솟는 동네는 새벽보다 사람이 늘어난 곳입니다.'},
+ {ch:4,d:5.8,pos:'tr',day:{h:15,v:.7,tab:'sat'},show:['#dayP','#dayB'],spot:'#dayP .seg',s:'토요일에 더 붐비는 곳',h:'일부러 찾아가는 동네',p:'평일보다 토요일에 사람이 더 오는 순서입니다. 일터와 목적지가 여기서 갈립니다.'},
+ {ch:4,d:6.4,pos:'tr',day:{h:16,v:.8,tab:'now',sel:'11440660'},show:DS,s:'동을 누르면',h:'서교동으로 오는 점만 남습니다',p:'어느 동네 사람들이 이곳을 찾는지, 몇 시에 가장 붐비는지 봅니다.'},
  lay('shift',5.4,`레이어 ${nLay}가지`,'가게가 번지는 방향','홍대에서 연남과 망원으로, 건대에서 성수로. 빛이 흐르는 쪽이 다음 자리입니다.',{ls:['shift','cols']}),
  lay('heat',5.4,'유동인구 온도','하루 동안 숨 쉬는 서울','멀리서는 행정동의 높이로, 가까이 가면 골목 열지도로 바뀝니다.',{heat:1,cam:{c:yb,z:11,p:55,b:10}}),
  lay('ind',4.8,'지표 지도','돈이 도는 곳','매출, 주말 비중, 폐업 압력처럼 열한 가지 지표로 골목을 칠합니다.',{ind:4,cam:{c:yb,z:11.1,p:40,b:0}}),
@@ -2491,29 +2505,29 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  lay('cr',5,'작업실과 노포','가게보다 먼저 오는 것','분홍은 디자인 사무소와 공방, 노랑은 오래 버틴 가게입니다. 홍대도 문래도 작업실이 먼저였습니다.',{ls:['cr','old'],cam:{c:[126.985,37.566],z:13.2,p:55,b:20}}),
  lay('uni',5.4,'가짜 신호 거르기','한 번 더 의심할 곳','대학가, 재개발 터, 숙박 밀집 지역입니다. 이 옆에서 켜진 신호는 다르게 읽습니다.',{ls:['uni','cons','lodge','ring'],cam:{c:[126.95,37.555],z:12.5,p:45,b:-10}}),
  lay('unit',4.4,'칸 크기','골목으로, 행정동으로','답사할 땐 300m 칸이, 보고서를 쓸 땐 행정동이 편합니다.',{spot:'#unit',st:{unit:'adm'},ls:['cols'],cam:{c:yb,z:10.95,p:52,b:14}}),
- {ch:5,d:7.4,pos:'bl',st:{walk:1},show:['#walkP'],walk:1,cam:{c:[127.0512,37.5448],z:14.7,p:55,b:10},ls:['bld3','ring','labels'],s:'답사',h:'걸을 길을 그려 줍니다',p:'출발점과 도착점을 찍으면 길목에서 들를 곳을 최대 7곳 골라 설명을 붙입니다.'},
- {ch:5,d:8.6,pos:'br',film:2,show:['#pcard'],s:'상권 이야기',h:'회의실에서 바로 틉니다',p:'사진과 그해의 실제 가게 수, 기획자의 해석이 카메라와 함께 움직입니다.'},
- {ch:5,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
- {ch:5,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
- {ch:6,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
- {ch:6,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
- {ch:6,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
+ {ch:6,d:7.4,pos:'bl',st:{walk:1},show:['#walkP'],walk:1,cam:{c:[127.0512,37.5448],z:14.7,p:55,b:10},ls:['bld3','ring','labels'],s:'답사',h:'걸을 길을 그려 줍니다',p:'출발점과 도착점을 찍으면 길목에서 들를 곳을 최대 7곳 골라 설명을 붙입니다.'},
+ {ch:6,d:8.6,pos:'br',film:2,show:['#pcard'],s:'상권 이야기',h:'회의실에서 바로 틉니다',p:'사진과 그해의 실제 가게 수, 기획자의 해석이 카메라와 함께 움직입니다.'},
+ {ch:6,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
+ {ch:6,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
+ {ch:7,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
+ {ch:7,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
+ {ch:7,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
 function brCell(p){let b=null,d=1e9;for(const c of cells){if(!c.A||(c.A.s[YMAX-Y0]||0)<15)continue;const x=hav([c.lon,c.lat],p);if(x<d){d=x;b=c}}return b||cells[0]}
 const BRA=[127.0432,37.5468],BRZ=[127.0592,37.5421];
 function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id='brc';el.innerHTML='<button data-a="prev" aria-label="이전 장면"><svg viewBox="0 0 16 16"><path d="M12 2L5 8l7 6zM3 2h2v12H3z" fill="currentColor"/></svg></button><button data-a="pp" aria-label="멈춤"></button><button data-a="next" aria-label="다음 장면"><svg viewBox="0 0 16 16"><path d="M4 2l7 6-7 6zM11 2h2v12h-2z" fill="currentColor"/></svg></button><nav></nav><span id="brT"></span><button data-a="skip" class="brsk">건너뛰고 지도 쓰기</button>';$('#cin').append(el);const s=document.createElement('div');s.id='brS';$('#cin').append(s);const g=document.createElement('div');g.id='brG';$('#cin').prepend(g);
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='prev')brGo(BR.t>1.6?BR.i:BR.i-1);else if(a==='next')brNext();else if(a==='pp')brPlay(!BR.play);else if(a==='skip')brEnd();else if(b.dataset.c)brGo(BR.L.findIndex(s=>s.ch===+b.dataset.c))}}
  el.querySelector('nav').innerHTML=BRCH.map((n,k)=>`<button data-c="${k}" style="flex:${BR.L.filter(s=>s.ch===k).reduce((a,s)=>a+s.d,0)}"><i><u></u></i><span>${n}</span></button>`).join('')}
-function brPlay(on){BR.play=on;const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
+function brPlay(on){BR.play=on;brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
 function brStart(){BR.L=brScenes();BR.tot=BR.L.reduce((a,s)=>a+s.d,0);BR.on=true;BR.i=-1;document.body.classList.add('brief');brUI();BR.w={a:WALK.a,b:WALK.b,route:WALK.route,stops:WALK.stops};BR.rt=null;
  fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${BRA.join(',')};${BRZ.join(',')}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{BR.rt=r.routes[0].geometry.coordinates}).catch(()=>{});
- ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0)}
+ ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0);setTimeout(brVidPre,6000)}
 function brLS(on){DAYOFF.concat(['labels','gu']).forEach(k=>{const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops)setLens('shops',false)}
 function brReset(){stopFlow();if(FP)stopFilm();if(document.body.classList.contains('daying'))dayClose();heatPlay=false;if(WALK.route||WALK.a){Object.assign(WALK,{a:null,b:null,route:null,stops:[],pick:null});walkDraw()}const q=$('#q');if(q&&q.value){q.value='';$('#qres').hidden=true}if($('#dBody'))$('#dBody').scrollTop=0;map.getCanvas().style.cursor=''}
 function brCinOut(){DAY.ghost=false;if(CIN.glb){CIN.glb=false;map.setProjection({type:'mercator'})}HK=1;S.yf=YMAX;map.setPaintProperty('cin2d','circle-opacity',0);$('#cinC').style.opacity=0;map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cglow','circle-opacity',.5);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));setYear(YMAX);updateCells(true);map.setPaintProperty('cell3d','fill-extrusion-height',hExpr())}
 function brCam(sc,dur=2600){const m=MQ.matches,W=innerWidth,H=innerHeight,sh=sc.show||[],has=(...a)=>a.some(x=>sh.includes(x));let k=sc.cam;if(!k)return;if(k==='end'){const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));map.flyTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12,duration:3000,essential:true});return}
  const L=!m&&has('#rail')?396:0,R=!m?(has('#drawer')?412:has('#lensP','#gear','#walkP')?390:0):0,off=m&&(has('#drawer','#lensP','#gear','#walkP')||has('#rail')&&sc.st.sheet==='half')?-H*.14:0;
  map.flyTo({center:k.c,zoom:k.z-(m?(k.z<12.6?1.05:.6):0)+(W>1700&&k.z<12?.25:0),pitch:k.p,bearing:k.b,offset:[(L-R)/2,off],duration:dur,curve:1.25,easing:EZ,essential:true})}
-function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;map.stop();
+function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;map.stop();brVid(sc);
  const mo=!!(was&&was.day&&sc.day);if(!mo)brReset();if(was&&was.cin&&!sc.cin)brCinOut();
  document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));
  if(sc.cin){try{tState({year:YMAX})}catch(e){}brLS(BRLS);CIN.p=0;CIN.cap=-1;CIN.hk=CIN.hy=-1;HK=.001;try{map.setProjection({type:'globe'});CIN.glb=true}catch(e){}cinFrame(0)}
@@ -2541,10 +2555,17 @@ function brTick(dt){const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;ci
  $('#brT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
  document.querySelectorAll('#brc nav button').forEach((b,k)=>{const L=BR.L.filter(x=>x.ch===k),T=L.reduce((a,x)=>a+x.d,0),f=k<s.ch?1:k>s.ch?0:(L.slice(0,L.indexOf(s)).reduce((a,x)=>a+x.d,0)+BR.t)/T;b.querySelector('u').style.transform=`scaleX(${Math.min(1,f)})`;b.classList.toggle('cur',k===s.ch)});
  const r=s.spot&&BR.t>.9?tRect(s.spot):null,g=$('#brS');g.style.opacity=r?1:0;if(r)Object.assign(g.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:Math.min(r.height+12,innerHeight-r.top-72)+'px'})}
-function brEnd(full){if(!BR.on)return;const was=BR.sc;if(was.cin)brCinOut();brReset();try{tState({year:YMAX,pane:'today'})}catch(e){}map.stop();BR.on=false;BR.sc=null;document.body.classList.remove('brief');document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));const el=$('#cin');el.classList.remove('ui','dimmed');el.dataset.pos='';$('#brS').style.opacity=0;
+function brEnd(full){if(!BR.on)return;brVid(null);const was=BR.sc;if(was.cin)brCinOut();brReset();try{tState({year:YMAX,pane:'today'})}catch(e){}map.stop();BR.on=false;BR.sc=null;document.body.classList.remove('brief');document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));const el=$('#cin');el.classList.remove('ui','dimmed');el.dataset.pos='';$('#brS').style.opacity=0;
  Object.assign(WALK,BR.w);if(WALK.route)walkDraw();brLS(BRLS);try{localStorage.setItem('cfm-brief','1')}catch(e){}CIN.brief=true;cinEnd(full);
  if(window.CFM_TOUR)try{history.replaceState(null,'',new URL('./',document.baseURI).href)}catch(e){}}
 const brFirst=()=>{try{return !localStorage.getItem('cfm-brief')}catch(e){return false}};
+
+// 정밀 모형에서 찍어 둔 영상. 지도 위에 덮어 틀고, 장면이 바뀌면 걷는다
+function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=document.createElement('div');v.id='brV';$('#cin').prepend(v)}
+ v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
+ setTimeout(()=>old.forEach(e=>{e.pause();e.remove()}),900)}
+const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
+function brVidPre(){['in','day','city'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
 
 window.CFM={BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
