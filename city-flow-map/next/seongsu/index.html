@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a1315">
+<title>성수 연무장길 정밀 모형 시안 · CITY FLOW MAP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:Pretendard;font-weight:700;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#eef3f1;--ink2:rgba(238,243,241,.74);--acc:#ff6a3c;--g:rgba(10,18,21,.72);--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a1315;color:var(--ink);font:500 14px/1.5 var(--f)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header,#dock{position:fixed;opacity:0;transition:opacity .8s}.on header,.on #dock{opacity:1}
+body:before{content:'';position:fixed;left:0;top:0;width:min(760px,100vw);height:200px;background:radial-gradient(ellipse at 0 0,rgba(6,14,18,.55),transparent 70%);pointer-events:none;z-index:1}header,#ab,#dock,#card{z-index:2}header{left:24px;top:20px;max-width:430px;text-shadow:0 1px 14px rgba(0,0,0,.55);pointer-events:none}header p{margin:0;font-weight:700}header h1{margin:2px 0 4px;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:700}header #say{font-weight:500}
+#ab{position:fixed;right:20px;top:20px;height:44px;padding:0 16px;border-radius:12px;background:var(--g);backdrop-filter:blur(14px)}
+#about{position:fixed;right:20px;top:72px;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 260px);overflow:auto;padding:18px 20px;border-radius:14px;background:rgba(10,18,21,.93);z-index:3}#about h2{font-size:18px;margin:0 0 6px}#about h2+p{margin-top:0}#about p{margin:0 0 14px;color:var(--ink2)}#about #abx{height:44px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.12)}
+#dock{left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(860px,calc(100vw - 40px));padding:14px 18px 12px;border-radius:18px;background:var(--g);backdrop-filter:blur(16px)}
+.row{display:flex;align-items:center;gap:14px}.row.b{justify-content:space-between;margin-top:6px;gap:8px 18px;flex-wrap:wrap}
+#pl{width:44px;height:44px;flex:none;border-radius:50%;background:var(--acc);display:grid;place-items:center}#pl svg{width:18px;height:18px;fill:#1a0a05}#pl .s{display:none}#pl.on .s{display:block}#pl.on .p{display:none}
+#clk{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;width:88px;letter-spacing:-.02em}
+#trk{position:relative;flex:1;height:44px;min-width:0}#trk i{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1b2a4a 0,#1b2a4a calc(var(--a) - 3%),#f2a56a var(--a),#bfe0f7 calc(var(--a) + 7%),#bfe0f7 calc(var(--b) - 7%),#f2a56a var(--b),#1b2a4a calc(var(--b) + 3%),#1b2a4a 100%)}
+#hr{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}#hr::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.5)}#hr::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+#sun{margin:0;color:var(--ink2)}.seg{display:flex;gap:2px}.seg button{height:44px;padding:0 13px;border-radius:10px;color:var(--ink2);white-space:nowrap}.seg button:hover{color:#fff}.seg [aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+#card{position:fixed;left:0;top:0;padding:9px 14px;border-radius:10px;background:rgba(10,18,21,.93);pointer-events:none;white-space:nowrap;text-align:center}#card b{display:block;font-size:18px;font-weight:700}#card span{color:var(--ink2)}#card[hidden]{display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0a1315;text-align:center;transition:opacity 1s;z-index:5}#load.off{opacity:0;pointer-events:none}
+@media(max-width:760px){header{left:16px;top:14px;right:110px}header h1{font-size:18px}header #say{display:none}#ab{right:12px;top:12px;padding:0 13px}#about{right:12px;top:64px}#dock{width:calc(100vw - 20px);bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 12px 8px}#clk{font-size:18px;width:50px}.row{gap:10px}.row.b{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:2px;margin-top:0}.seg{justify-content:space-between}.seg button{padding:0 9px;flex:1}}
+@media(max-height:560px){header h1{font-size:18px}#sun{display:none}}
+</style></head><body>
+<canvas id="c" aria-label="성수 연무장길 3D 모형"></canvas>
+<header><p>CITY FLOW MAP 시안</p><h1>성수 연무장길 정밀 모형</h1><div id="say" aria-live="polite"></div></header>
+<button id="ab" aria-expanded="false" aria-controls="about">자료와 그림 구분</button>
+<section id="about" hidden><h2>자료로 그린 것</h2><p>건물 자리와 윤곽, 길, 물길은 공개 지도 자료(Overture Maps, OpenStreetMap)입니다. 가게 이름, 업종, 문 연 해는 서울시 음식점 인허가 자료이고 지금 영업 중인 곳만 보입니다. 해의 위치와 그림자 방향은 성수동 위도와 날짜로 계산했습니다. 걷는 사람 수는 성수2가3동으로 들어오는 이동의 시간별 비율(서울 생활이동, 2026년 11월 평일)을 따릅니다.</p><h2>그럴듯하게 그린 것</h2><p>외벽 재질과 색, 창문 불빛, 가로수와 가로등의 정확한 자리, 간판 디자인, 차는 실제가 아닙니다. 건물 높이는 자료가 있는 732동(9%)만 실제 값이고 나머지는 넓이로 짐작했습니다. 옷 가게와 팝업은 음식점 인허가 자료에 없어 빠져 있습니다.</p><button id="abx">닫기</button></section>
+<div id="card" hidden><b></b><span></span></div>
+<div id="dock"><div class="row"><button id="pl" aria-label="하루 돌려 보기"><svg class="p" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg><svg class="s" viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button><div id="clk">16:36</div><div id="trk"><i></i><input id="hr" type="range" min="0" max="23.99" step="0.05" aria-label="시각"></div></div>
+<p id="sun"></p>
+<div class="row b"><div class="seg" role="group" aria-label="보는 곳"><button data-v="하늘">하늘에서</button><button data-v="연무장길">연무장길</button><button data-v="골목">눈높이</button><button data-v="성수역">성수역</button><button data-v="한강">한강</button></div><div class="seg" role="group" aria-label="계절"><button data-s="봄">봄</button><button data-s="여름">여름</button><button data-s="가을">가을</button><button data-s="겨울">겨울</button></div></div></div>
+<div id="load"><p>성수동 건물 8,199동을 세우고 있습니다.</p></div>
+<script type="module" src="app.js?v=5978db99"></script></body></html>
