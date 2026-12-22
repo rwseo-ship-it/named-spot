@@ -968,6 +968,8 @@ body.areaing .cmpt{bottom:14px}body.dopen .cmpt{max-width:calc(100vw - 870px)}
  .gtoc{flex-direction:row;padding:10px 12px;gap:4px;overflow-x:auto}.gtoc button{height:42px;padding:0 12px}
  .gbd{overflow:auto}.gim{flex:none}.gim img{height:auto}.gx{right:10px;top:10px;width:44px;height:44px}
  .gtx{padding:18px 20px 0}.gtx h2{font-size:21px}.gtx p{min-height:148px;font-size:15px}.gact{padding:14px 20px calc(18px + var(--safeb,0px));position:sticky;bottom:0;background:var(--surface)}.gact .btn{min-height:46px}}
+/* 낱말 가운데서 줄을 바꾸지 않는다. 너무 긴 주소나 이름만 예외 */
+body{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1055,7 +1057,7 @@ body.areaing .cmpt{bottom:14px}body.dopen .cmpt{max-width:calc(100vw - 870px)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797965030';
+const VER='1797965849';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -2579,7 +2581,7 @@ const AR={on:false,r:500,a:null,res:null,pts:[],keep:null,ghost:null,job:0};
 const shopRow=(s,k)=>`<button class="arsh" data-s="${k}"><b>${esc(s.n)}</b><small>${esc(s.u)} · ${s.o}년부터</small></button>`;
 function areaHTML(R){const n=R.i+R.f,F5=arFrom(R),K=R.kinds.slice(0,6),mk=Math.max(1,...K.map(k=>Math.max(k[1],k[2])));
  return `<div class="sec aract"><button class="btn" id="arDeck">장표로 받기</button><button class="btn ghost" id="arCmp">비교에 담기</button><div class="arlk"><button class="lnk" id="arPng">지도 그림</button><button class="lnk" id="arCsv">가게 목록</button><a class="lnk" id="arMdl" href="${modelURL(R.cen[0],R.cen[1],R.n)}">정밀 모형</a><button class="lnk" id="arNm">이름 바꾸기</button></div><p class="mini" id="arMsg" aria-live="polite">장표는 글자, 표, 그래프를 고칠 수 있는 파워포인트 파일입니다.</p></div>
- <div class="sec"><div class="sh"><h3>한눈에</h3><span>${R.km.toFixed(2)}㎢</span></div>${arRead(R).map(t=>`<p class="lede">${esc(t)}</p>`).join('')}${n?arChart(R):''}</div>
+ <div class="sec"><div class="sh"><h3>한눈에</h3><span>${R.km.toFixed(2)}㎢</span></div>${arRead(R).map(t=>`<p class="lede">${esc(t).replace(/\)(?=[가-힣])/g,')\u2060')}</p>`).join('')}${n?arChart(R):''}</div>
  ${n?`<div class="sec"><div class="sh"><h3>문 연 곳과 닫은 곳</h3><span>독립 가게, 해마다</span></div>${arBars(R)}<p class="mini">최근 4년 동안 ${R.o4}곳이 열고 ${R.c4}곳이 닫았습니다. 지금 가게의 나이 중간값은 ${R.age==null?'없음':R.age+'년'}입니다(서울 ${SEO.age}년). 10년 넘은 가게는 ${R.old10}곳입니다.</p></div>
  <div class="sec"><div class="sh"><h3>업종</h3><span>지금, 괄호는 4년 새</span></div>${K.map(k=>`<div class="orow"><span>${esc(k[0])}</span><div><i style="width:${k[1]/mk*100}%"></i></div><em>${k[1]}<small> (${k[1]===k[2]?'그대로':sgn(k[1]-k[2])})</small></em></div>`).join('')}<p class="mini">독립 가게 가운데 술집은 ${R.night}%입니다(서울 ${SEO.night}%).</p></div>`:''}
  <div class="sec"><div class="sh"><h3>머무는 사람</h3><span>2026년 7월, 추정</span></div>${arPeople(R).map(t=>`<p class="lede">${esc(t)}</p>`).join('')}${R.np?arPop(R):''}</div>
