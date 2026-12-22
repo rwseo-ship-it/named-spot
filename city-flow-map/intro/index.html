@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CITY FLOW MAP 소개</title>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1797966133">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1797966335">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1797966133">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1797966335">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1061,7 +1061,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797966133';
+const VER='1797966335';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -2529,6 +2529,7 @@ const admAt=(x,y)=>ADMU.find(u=>(u.g.type==='MultiPolygon'?u.g.coordinates:[u.g.
 const guOf=c=>((c&&c.dong)||'').split(' ')[0];
 const arLabel=A=>A.n||(()=>{const c=nearCell(...arCen(A));const [a,b,d,e]=arBB(A),sm=hav([a,b],[d,e])<1500;return `${c?(sm?laneNm(c):nameOf(c)):'고른 자리'} ${A.k==='c'?'반경 '+rTxt(A.r):'그린 구역'}`})();
 const rTxt=r=>r>=1000?r/1000+'km':r+'m';
+const mTxt=d=>d<995?Math.round(d/10)*10+'m':(d/1000).toFixed(1)+'km';   // 걸어갈 거리: 420m, 1.1km
 
 // ---- 재기
 let POPN=null,PLN=null;
@@ -2591,7 +2592,7 @@ function areaHTML(R){const n=R.i+R.f,F5=arFrom(R),K=R.kinds.slice(0,6),mk=Math.m
  <div class="sec"><div class="sh"><h3>머무는 사람</h3><span>2026년 7월, 추정</span></div>${arPeople(R).map(t=>`<p class="lede">${esc(t)}</p>`).join('')}${R.np?arPop(R):''}</div>
  ${F5.length?`<div class="sec"><div class="sh"><h3>어디서 오나</h3><span>${esc(R.an)} 전체, 평일</span></div>${F5.map(o=>`<div class="orow"><span>${esc(o.n)}</span><div><i style="width:${o.v/F5[0].v*100}%"></i></div><em>${o.p.toFixed(1)}%</em></div>`).join('')}<p class="mini">동 밖에서 오는 이동 가운데 차지하는 비중입니다. 행정동 단위 자료라 고른 범위보다 넓습니다.</p></div>`:''}
  ${R.sl||R.land?`<div class="sec"><div class="sh"><h3>매출과 땅값</h3><span>행정동, 법정동 단위</span></div><div class="kv">${R.sl?`<div><span>${esc(R.sl.n||R.an)} 분기 매출</span><i>${cm(R.sl.T)}억 원${R.sl.yoy==null?'':` (1년 새 ${sgn(R.sl.yoy)}%)`}</i></div><div><span>주말 매출 비중</span><i>${R.sl.we}%</i></div><div><span>20·30대 매출 비중</span><i>${R.sl.y2}%</i></div>`:''}${R.land?`<div><span>${esc(R.land.k.split(' ').pop())} 평당 거래가</span><i>${cm(R.land.v)}만 원 (서울 ${cm(R.land.s)})</i></div>`:''}</div></div>`:''}
- ${R.st.length?`<div class="sec"><div class="sh"><h3>지하철</h3><span>가운데에서 직선거리</span></div><div class="kv">${R.st.slice(0,4).map(s=>`<div><span>${esc(s.n)}역 ${Math.round(s.d/10)*10}m</span><i>${s.t?`하루 ${cm(s.t)}명 하차${s.g==null?'':` (${sgn(s.g)}%)`}`:'자료 없음'}</i></div>`).join('')}</div><p class="mini">괄호 안은 4년 전보다 늘거나 준 비율입니다.</p></div>`:''}
+ ${R.st.length?`<div class="sec"><div class="sh"><h3>지하철</h3><span>가운데에서 직선거리</span></div><div class="kv">${R.st.slice(0,4).map(s=>`<div><span>${esc(s.n)}역 ${mTxt(s.d)}</span><i>${s.t?`하루 ${cm(s.t)}명 하차${s.g==null?'':` (${sgn(s.g)}%)`}`:'자료 없음'}</i></div>`).join('')}</div><p class="mini">괄호 안은 4년 전보다 늘거나 준 비율입니다.</p></div>`:''}
  ${R.sp.length?`<div class="sec"><div class="sh"><h3>안에 있는 장소</h3><span>공원, 문화시설, 시장 등</span></div><div class="names">${R.sp.slice(0,14).map(q=>`<span>${esc(q.n)}<i>${esc(q.g)}</i></span>`).join('')}</div></div>`:''}
  ${n?`<div class="sec"><div class="sh"><h3>먼저 볼 가게</h3><span>누르면 지도에 표시</span></div>${R.olds.length?`<p class="arh">오래 버틴 가게</p>${R.olds.slice(0,5).map((s,i)=>shopRow(s,'o'+i)).join('')}`:''}${R.news.length?`<p class="arh">최근에 연 가게</p>${R.news.slice(0,5).map((s,i)=>shopRow(s,'n'+i)).join('')}`:''}<p class="mini">연도는 영업 신고를 한 해입니다. 이름만 바꿔 이어받은 가게가 섞여 있을 수 있습니다.</p></div>`:''}
  <div class="sec"><div class="sh"><h3>무엇을 셌나</h3><span>읽을 때 주의</span></div><p class="mini" style="margin:0">카페, 양식, 일식, 이국 음식, 베이커리, 디저트, 술집만 셉니다. 한식, 분식, 중식과 편의점, PC방은 세지 않습니다. 상호와 개업일은 서울시 인허가 자료(${ARDATE})이고, 신고하지 않고 문을 닫은 곳이 남아 있을 수 있습니다. 사람 수는 서울 생활인구의 집계구 ${R.np}곳을 더한 값입니다. 숫자는 현장 확인 전 초안입니다.</p></div>`}
@@ -2738,7 +2739,7 @@ async function deck1(D,R){const {pp}=D,T=dkTitles(R),n=R.i+R.f,u=location.origin
  // 1 위치와 범위
  {const s=dkSlide(D,T.a,SRC.shop,arRead(R).join('\n')),cv=await paperMap(R,1200,800);await dkImg(s,cv,.6,1.42,7.8,5.2,R.n+' 지도');dkLeg(s,.6,6.66);
   await dkImg(s,locator(R.A),8.75,1.42,2.6,1.85,'서울에서의 위치');s.addText('서울에서의 위치',{x:11.45,y:2.95,w:1.4,h:.3,margin:0,fontFace:FT,fontSize:10,color:PX.sub});
-  const st=R.st.slice(0,3).map(q=>`${q.n}역 ${Math.round(q.d/10)*10}m`).join(', ')||'1.2km 안에 없음',sp=R.sp.slice(0,5).map(q=>q.n).join(', ')||'기록 없음',wk=R.A.k==='c'?Math.max(1,Math.round(R.A.r*2*1.25/70)):0;
+  const st=R.st.slice(0,3).map(q=>`${q.n}역 ${mTxt(q.d)}`).join(', ')||'1.2km 안에 없음',sp=R.sp.slice(0,5).map(q=>q.n).join(', ')||'기록 없음',wk=R.A.k==='c'?Math.max(1,Math.round(R.A.r*2*1.25/70)):0;
   s.addTable([['위치',`${R.c0?R.c0.dong:''}`],['범위',`${R.A.k==='c'?`반경 ${rTxt(R.A.r)}, `:''}${R.km.toFixed(2)}㎢${wk?`. 끝에서 끝까지 걸어서 약 ${wk}분`:''}`],['행정동',R.an||'확인 필요'],['지하철',st],['안에 있는 장소',sp],['영업 중인 가게',`독립 ${cm(R.i)}곳, 프랜차이즈 ${cm(R.f)}곳`]].map(([a,b])=>[cellT(a,{color:PX.sub,fontSize:11}),cellT(b,{fontSize:12})]),{x:8.75,y:3.45,w:3.98,colW:[1.12,2.86],rowH:.42})}
  if(n){// 2 가게 수
   const s=dkSlide(D,T.b,SRC.shop+'. 서울 값도 같은 방법으로 집계',arRead(R).slice(1).join('\n'));dkH(s,'해마다 영업 중인 가게 수',.6,1.42,7);
@@ -2775,7 +2776,7 @@ const top1=(L,f,d=1)=>{const Q=L.map(R=>[R,f(R)]).filter(q=>q[1]!=null&&isFinite
 async function deckN(D,L0){const {L,sf}=shortN(L0),{pp}=D,C=[PX.acc,PX.teal,PX.blue],k=L.length,w=(12.13-(k-1)*.3)/k,u=location.origin+location.pathname.replace(/intro\/$/,'')+'#'+cmpKey(L0.map(r=>r.A));
  const N=q=>q&&q[0].n,ga=q=>N(q)+jo(N(q),'이','가'),gr=top1(L,arGrow),dn=top1(L,R=>R.i/R.km),nm=L.map(r=>r.n).join(', ')+(sf?` ${sf}씩`:'');
  {const s=dkSlide(D,dn&&gr?(dn[0]===gr[0]?`가게 밀도가 가장 높고 ${gr[1]>0?'증가 속도도 가장 빠른':'감소 폭도 가장 작은'} 곳은 ${N(gr)}`:`독립 가게 밀도는 ${N(dn)}, ${gr[1]>0?`증가 속도는 ${ga(gr)} 앞섬`:`감소 폭은 ${ga(gr)} 가장 작음`}`):`${nm} 비교`,SRC.shop,cmpRead(L).join('\n'));dkH(s,nm,.6,1.3,12);
-  for(let i=0;i<k;i++){const R=L[i],x=.6+i*(w+.3),h=k===2?3.8:3.1,cv=await paperMap(R,k===2?1080:900,Math.round((k===2?1080:900)*h/w));await dkImg(s,cv,x,1.72,w,h,R.n+' 지도');s.addText(R.n,{x,y:1.8+h,w,h:.36,margin:0,fontFace:FT,fontSize:15,bold:true,color:C[i]});dkP(s,[`음식점·카페 ${cm(R.i+R.f)}곳, ${R.km.toFixed(2)}㎢`,arGrow(R)==null?'4년 전 기록이 적음':`독립 가게 4년 사이 ${sgn(arGrow(R))}%`,R.st[0]?`${R.st[0].n}역 ${Math.round(R.st[0].d/10)*10}m`:'가까운 지하철역 없음'],x,2.2+h,w,.95,{fontSize:12,color:PX.sub,paraSpaceAfter:2})}dkLeg(s,.6,6.66)}
+  for(let i=0;i<k;i++){const R=L[i],x=.6+i*(w+.3),h=k===2?3.8:3.1,cv=await paperMap(R,k===2?1080:900,Math.round((k===2?1080:900)*h/w));await dkImg(s,cv,x,1.72,w,h,R.n+' 지도');s.addText(R.n,{x,y:1.8+h,w,h:.36,margin:0,fontFace:FT,fontSize:15,bold:true,color:C[i]});dkP(s,[`음식점·카페 ${cm(R.i+R.f)}곳, ${R.km.toFixed(2)}㎢`,arGrow(R)==null?'4년 전 기록이 적음':`독립 가게 4년 사이 ${sgn(arGrow(R))}%`,R.st[0]?`${R.st[0].n}역 ${mTxt(R.st[0].d)}`:'가까운 지하철역 없음'],x,2.2+h,w,.95,{fontSize:12,color:PX.sub,paraSpaceAfter:2})}dkLeg(s,.6,6.66)}
  {const s=dkSlide(D,gr?(gr[1]>0?`독립 가게는 ${ga(gr)} 가장 빠르게 증가(4년 ${sgn(gr[1])}%)`:gr[1]<0?`독립 가게 감소 폭은 ${ga(gr)} 가장 작음(4년 ${sgn(gr[1])}%)`:'4년 사이 독립 가게가 늘어난 곳 없음'):'연도별 독립 가게 수',SRC.shop+'. 면적이 달라 1㎢당 가게 수로 환산');dkH(s,'1㎢당 독립 가게 수',.6,1.42,7);s.addChart(pp.ChartType.line,L.map(R=>({name:R.n,labels:R.ys.map(String),values:R.si.map(v=>Math.round(v/R.km))})),{x:.5,y:1.75,w:12.2,h:4.95,...AXO,chartColors:C.slice(0,k),lineSize:2.75,lineDataSymbol:'none',catAxisLabelFrequency:2})}
  {const fr=top1(L,R=>R.i+R.f>=15?R.fr:null,-1),sl=top1(L,R=>R.sl?R.sl.T:null),s=dkSlide(D,fr&&sl?(fr[0]===sl[0]?`프랜차이즈 비중이 가장 낮고 매출이 가장 큰 곳은 ${N(fr)}`:`프랜차이즈 비중은 ${ga(fr)} 가장 낮고, 분기 매출은 ${ga(sl)} 가장 큼`):'한 표로 보는 차이','자료: 서울시 인허가, 생활인구, 생활이동, 상권분석서비스, 국토교통부 실거래가'),rows=cmpRows(L).filter(r=>r[2]);s.addTable([[headT(''),...L.map((R,i)=>headT(R.n,{color:C[i],bold:true,fontSize:12})),headT('서울',{align:'right'})],...rows.map(r=>[cellT(r[0],{color:PX.sub,fontSize:11}),...r[2].map(v=>cellT(v,{fontSize:String(v).length>22?10:11.5})),cellT(r[1]||'',{align:'right',fontSize:11,color:PX.sub})])],{x:.6,y:1.4,w:12.13,colW:[2.1,...L.map(()=>(12.13-3.0)/k),.9],rowH:Math.min(.42,5.3/(rows.length+1))})}
  if(L.every(R=>R.np)){const wk=top1(L,R=>arPeak(R).pk),s=dkSlide(D,wk&&wk[1]>1.05?`토요일 쏠림이 가장 큰 곳은 ${N(wk)}(평일의 ${wk[1].toFixed(2)}배)`:L.every(R=>arPeak(R).pk<.95)?'토요일보다 평일에 더 붐비는 곳들':'토요일과 평일의 차이가 작은 곳들',SRC.pop+'. 배수는 가장 붐빌 때끼리 견준 값'),lb=Array.from({length:12},(_,i)=>`${i*2}시`),eq=Math.max(...L.map(R=>R.km))/Math.min(...L.map(R=>R.km))<1.03,nv=R=>q=>R[q].map(v=>Math.round(v/(eq?1:R.km)/100)*100),mx=Math.max(...L.flatMap(R=>nv(R)('w').concat(nv(R)('s')))),p10=10**Math.floor(Math.log10(mx||1)),hi=[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*p10).find(v=>v>=mx);
@@ -2798,7 +2799,7 @@ function cmpRows(L){const V=f=>L.map(R=>{try{return f(R)??'자료 없음'}catch(
  ['요즘 여는 업종','',V(R=>newK(R).join(', ')||null)],['독립 가게 중 술집',SEO.night+'%',V(R=>R.night==null?null:R.night+'%')],
  ['사람이 가장 많은 때','',V(R=>{if(!R.np)return null;const p=arPeak(R);return `${atN(p.b)?'밤과 새벽':`${dayN(p.k)} ${hr2(p.b)}`}, 약 ${cm(Math.round(p.v/100)*100)}명`})],['토요일 최고치(평일 대비)','',V(R=>R.np?arPeak(R).pk.toFixed(2)+'배':null)],
  ['많이 오는 곳(행정동)','',V(R=>arFrom(R).slice(0,3).map(o=>o.n.split(' ').pop()).join(', ')||null)],['분기 매출(행정동)','',V(R=>R.sl?`${cm(R.sl.T)}억 원${R.sl.yoy==null?'':` (1년 ${sgn(R.sl.yoy)}%)`}`:null)],
- ['평당 거래가(법정동)',L.find(R=>R.land)?cm(L.find(R=>R.land).land.s)+'만':'',V(R=>R.land?cm(R.land.v)+'만 원':null)],['가까운 지하철','',V(R=>R.st[0]?`${R.st[0].n}역 ${Math.round(R.st[0].d/10)*10}m`:'1.2km 안에 없음')]]}
+ ['평당 거래가(법정동)',L.find(R=>R.land)?cm(L.find(R=>R.land).land.s)+'만':'',V(R=>R.land?cm(R.land.v)+'만 원':null)],['가까운 지하철','',V(R=>R.st[0]?`${R.st[0].n}역 ${mTxt(R.st[0].d)}`:'1.2km 안에 없음')]]}
 function cmpRead(L){const T=[],by=(f,d)=>L.map(R=>[R,f(R)]).filter(q=>q[1]!=null&&isFinite(q[1])).sort((a,b)=>d*(b[1]-a[1])),G=by(arGrow,1),Fr=by(R=>R.i+R.f>=15?R.fr:null,-1),W=by(R=>R.np?arPeak(R).pk:null,1);
  if(G.length>1&&G[0][1]!==G[1][1])T.push(G[0][1]>0?`독립 가게가 가장 많이 늘어난 곳은 ${G[0][0].n}입니다(4년 ${sgn(G[0][1])}%).`:`독립 가게가 늘어난 곳은 없고, 가장 덜 줄어든 곳은 ${G[0][0].n}입니다(4년 ${sgn(G[0][1])}%).`);if(Fr.length>1&&Fr[0][1]!==Fr[1][1])T.push(`프랜차이즈가 가장 적은 곳은 ${Fr[0][0].n}입니다(${Fr[0][1]}%).`);if(W.length>1&&W[0][1]>1.05)T.push(`토요일 쏠림이 가장 큰 곳은 ${W[0][0].n}입니다(가장 붐빌 때 기준 평일의 ${W[0][1].toFixed(2)}배).`);
  T.push('숫자가 비슷하면 걸어 보고 정합니다.');return T}
