@@ -759,7 +759,7 @@ body.touring .onb{display:none!important}
 .cprog i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .cskip{position:absolute;right:max(3vw,16px);bottom:calc(4.5vh - 22px);height:44px;padding:0 18px;border-radius:12px;pointer-events:auto;font:600 14px/1 var(--font);color:#fff;background:rgba(255,255,255,.1);cursor:pointer}
 .cskip:hover{background:rgba(255,255,255,.18)}
-body.cining>*:not(#map):not(#cin):not(#load){visibility:hidden!important}
+body.cining>*:not(#map):not(#cin):not(#load):not(.bshow){visibility:hidden!important}
 body.cining #map{background:#05090a}
 body.cinout #rail,body.cinout #mapctl,body.cinout .timebar,body.cinout #mapLeg,body.cinout #mtop{animation:cinui .8s var(--ease2) both}
 body.cinout #mapctl{animation-delay:.12s}body.cinout .timebar{animation-delay:.2s}
@@ -836,6 +836,66 @@ button.drow:hover{background:var(--raised)}
 @media (min-width:761px) and (max-width:1280px){body:not(.filming):has(#drawer:not([hidden])) #clkSpark{display:none}}
 .dayp{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #dayList{margin-top:10px}
+/* 전체 소개 (긴 인트로) */
+body.brief .bshow{visibility:visible!important;pointer-events:none!important;animation:brin .75s var(--ease2) both}
+@keyframes brin{from{opacity:0;translate:0 26px}}
+#brG{position:absolute;inset:0;opacity:0;transition:opacity .6s,background .4s}
+#cin.ui #brG{opacity:1}
+#cin[data-pos=bl] #brG{background:radial-gradient(80% 90% at 0 100%,rgba(5,9,10,.88),transparent 72%)}
+#cin[data-pos=br] #brG{background:radial-gradient(70% 90% at 100% 100%,rgba(5,9,10,.88),transparent 72%)}
+#cin[data-pos=tr] #brG{background:radial-gradient(70% 80% at 100% 0,rgba(5,9,10,.88),transparent 72%)}
+#cin[data-pos=tl] #brG{background:radial-gradient(80% 80% at 0 0,rgba(5,9,10,.85),transparent 72%)}
+#cin[data-pos=l] #brG{background:linear-gradient(90deg,rgba(5,9,10,.94) 300px,transparent 390px)}
+#cin.dimmed #brG{background:rgba(5,9,10,.74)}
+.cbar{transition:height .7s var(--ease2)}
+#cin.ui .cbar{height:0}
+.cintx{z-index:2}
+#cin.ui .cintx{max-width:min(540px,40vw);bottom:112px}
+#cin.ui .cintx h2{font-size:clamp(32px,3.7vw,56px);line-height:1.12;text-wrap:balance}
+#cin.ui .cintx p{font-size:17px;line-height:1.65;max-width:30em}
+#cin[data-pos=br] .cintx{left:auto;right:max(5vw,24px)}
+#cin[data-pos=tr] .cintx{left:auto;right:max(4vw,24px);bottom:auto;top:7vh;max-width:min(470px,36vw)}
+#cin[data-pos=tl] .cintx{bottom:auto;top:9vh}
+#cin[data-pos=l] .cintx{left:32px;bottom:auto;top:26vh;max-width:330px}
+#cin[data-pos=l] .cintx h2{font-size:38px}
+#cin[data-pos=c] .cintx{left:50%;bottom:auto;top:46%;translate:-50% -50%;width:min(860px,88vw);max-width:none}
+.brsrc{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.brsrc li{font:500 16px/1.5 var(--font);color:rgba(255,255,255,.76)}.brsrc b{display:block;font:600 21px/1.4 var(--font);color:#fff}
+.brn{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:30px 0 8px}.brn b{display:block;font:700 clamp(84px,11vw,150px)/.9 var(--cond);color:var(--accent)}.brn i{font-style:normal;font-size:.5em;color:rgba(255,255,255,.6)}
+.brn span{display:block;margin-top:12px;font:500 16px/1.6 var(--font);color:rgba(255,255,255,.82);max-width:22em}
+#brS{position:absolute;border-radius:14px;box-shadow:0 0 0 2px var(--accent),0 0 26px rgba(255,106,60,.45);opacity:0;transition:opacity .35s,left .45s var(--ease2),top .45s var(--ease2),width .45s var(--ease2),height .45s var(--ease2)}
+#brc{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:3;display:none;align-items:center;gap:4px;padding:0 16px;background:rgba(5,9,10,.94);pointer-events:auto}
+body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}body.brief .cbar.b{height:calc(9vh + 20px)}body.brief .cintx{bottom:calc(9vh + 60px)}
+#brc>button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:none;color:#fff;cursor:pointer;flex:none}#brc>button:hover{background:rgba(255,255,255,.12)}#brc svg{width:16px;height:16px}
+#brc nav{flex:1;display:flex;gap:5px;margin:0 14px;min-width:0}
+#brc nav button{min-width:0;height:44px;padding:0;background:none;color:rgba(255,255,255,.55);cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:7px}
+#brc nav i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}#brc nav u{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+#brc nav span{font:500 12px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#brc nav .cur,#brc nav button:hover{color:#fff}
+#brT{font:600 14px/1 var(--cond);color:rgba(255,255,255,.7);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+#brc>.brsk{width:auto;padding:0 14px;margin-left:8px;font:600 13.5px/1 var(--font);white-space:nowrap;background:rgba(255,255,255,.1)}
+#brc button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (min-width:761px){
+ body.brief #rail,body.brief .drawer{bottom:72px}
+ body.brief .timebar,body.brief .dayb{bottom:72px}body.brief .timebar{left:12px;right:12px}
+ body.brief .dayp{max-height:calc(100vh - 210px)}
+ body.brief .lensp{right:16px;max-height:calc(100vh - 100px)}body.brief .gear{right:16px}
+ body.brief .mk{inset:16px 16px 76px 390px}
+ body.brief.filming .clock,body.brief .clock{right:440px;left:auto;margin:0;top:16px;bottom:auto;transform:none}
+}
+@media (max-width:760px){
+ #brc{height:56px;padding:0 6px;gap:0}#brc nav{margin:0 6px;gap:3px}#brc nav span{display:none}#brc>.brsk{font-size:0;padding:0 12px;margin-left:4px}#brc>.brsk::after{content:'건너뛰기';font-size:13px}
+ #cin.ui .cintx,#cin[data-pos] .cintx{left:20px;right:20px;max-width:none;width:auto}
+ #cin.ui .cintx{bottom:auto;top:calc(18px + var(--safet))}#cin.ui .cintx h2{font-size:27px}#cin.ui .cintx p{font-size:14.5px;line-height:1.55;margin-top:8px}.cintx small{font-size:14px;margin-bottom:3px}
+ #cin.ui #brG{background:linear-gradient(rgba(5,9,10,.93) 14%,transparent 46%)!important}#cin.dimmed #brG{background:rgba(5,9,10,.8)!important}
+ #cin[data-pos=c] .cintx{top:44%;left:24px;right:24px;translate:0 -50%}.brsrc{grid-template-columns:1fr;gap:16px}.brn{gap:22px}.brn b{font-size:76px}.brn span{font-size:14px}
+ body.brief #rail,body.brief .drawer,body.brief .lensp,body.brief .walkp,body.brief .gear,body.brief .dayp{bottom:56px!important}
+ body.brief .drawer{height:52dvh}body.brief .lensp,body.brief .walkp,body.brief .gear{max-height:50dvh!important}body.brief.rs-half #rail{height:50dvh}
+ body.brief .dayb{top:auto;bottom:calc(56px + 34dvh + 8px)}body.brief .dayp{max-height:34dvh}body.brief .dayb .dayx,body.brief #dayD{display:none}
+ body.brief .timebar{bottom:68px!important}body.brief .mk{inset:28dvh 0 56px 0}body.brief .pcard{bottom:66px}
+ body.brief .mtop{top:auto!important;bottom:52dvh}body.brief .clock{top:auto;bottom:calc(52dvh + 64px);left:10px;right:10px}
+}
+#heatDay{grid-column:1/-1;width:140px}
+@media (max-width:760px){body.brief:not(:has(#dayP.bshow)) .dayb{bottom:68px}#brc>.brsk::after{line-height:44px}#cin.ui[data-pos=l] #brG{background:linear-gradient(rgba(5,9,10,.95) 22%,transparent 28%)!important}}
 </style>
 </head>
 <body>
@@ -921,7 +981,7 @@ button.drow:hover{background:var(--raised)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797905797';
+const VER='1797906315';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1400,7 +1460,7 @@ function checks(c,st){
  return L}
 function citeText(c){
  const Y=YMAX,g=sig(c,'A',Y),st=SC[c.id];const adm=admOf(c),f=adm&&FL&&FL.d[adm];
- let t=`${nameOf(c)}(${c.dong||''} 일대 300m 권역)은 ${Y-4}~${Y}년 독립 취향 음식점·카페가 ${g?g.a:0}곳에서 ${g?g.b:0}곳으로 바뀌어 서울 전체 대비 비중이 ${g&&g.rel?g.rel.toFixed(2)+'배':'–'}가 되었습니다. 같은 해 프랜차이즈 비중은 ${g?Math.round(g.fr*100):0}%다(서울시 일반·휴게음식점 인허가, ${fd(IN.asof)} 기준).`;
+ let t=`${nameOf(c)}(${c.dong||''} 일대 300m 권역)은 ${Y-4}~${Y}년 독립 취향 음식점·카페가 ${g?g.a:0}곳에서 ${g?g.b:0}곳으로 바뀌어 서울 전체 대비 비중이 ${g&&g.rel?g.rel.toFixed(2)+'배':'–'}가 되었습니다. 같은 해 프랜차이즈 비중은 ${g?Math.round(g.fr*100):0}%입니다(서울시 일반·휴게음식점 인허가, ${fd(IN.asof)} 기준).`;
  if(f){const top=f.o[0],tw=f.tw;t+=` 귀가를 뺀 평일 유입은 하루 약 ${(Math.round(tw/100)*100).toLocaleString()}건이며, 동 밖에서 오는 사람 중 1위는 ${FL.dong[top[0]]?FL.dong[top[0]][0].split(' ').slice(-2).join(' '):''}(${Math.round(top[1]/f.ext*100)}%)다(서울 생활이동, ${FL.asof} 평일 표본).`}
  return t+' 해석은 현장 확인 전 초안입니다.'}
 function lbHTML(c){const L=LOC[c.id];if(!L||!L.length)return '';
@@ -1519,11 +1579,11 @@ function bizHTML(c){if(!SALES||!FL){Promise.all([ensureBiz(),ensureFlow()]).then
  const adm=admOf(c),d=adm&&SALES.d[adm];const L=landHTML(c);
  if(!d)return `<div class="sec"><p class="lede">이 격자의 행정동 매출 자료가 없습니다.</p></div>${L}`;
  const tbN=['새벽','아침','점심','오후','저녁','밤'];const mt=Math.max(...d.tb);
- const R=[];if(d.we>=40)R.push(`주말 매출이 ${d.we}%다. 동네 사람보다 일부러 찾아오는 사람이 받치는 주말 목적지형입니다.`);else R.push(`주말 매출은 ${d.we}%다. 평일 생활·직장 수요가 받치는 동네입니다.`);
+ const R=[];if(d.we>=40)R.push(`주말 매출이 ${d.we}%입니다. 동네 사람보다 일부러 찾아오는 사람이 받치는 주말 목적지형입니다.`);else R.push(`주말 매출은 ${d.we}%입니다. 평일 생활·직장 수요가 받치는 동네입니다.`);
  const ev=d.tb[4]+d.tb[5];if(ev>=45)R.push(`저녁 5시 이후 매출이 ${ev}%라 밤에 읽어야 하는 상권입니다.`);else if(d.tb[2]>=30)R.push(`점심 매출이 ${d.tb[2]}%로 가장 큽니다. 직장인 점심 수요가 끌고 갑니다.`);
- if(d.y2>=40)R.push(`20·30대 매출이 ${d.y2}%다. 젊은 소비가 몰리는 곳입니다.`);
+ if(d.y2>=40)R.push(`20·30대 매출이 ${d.y2}%입니다. 젊은 소비가 몰리는 곳입니다.`);
  if(d.fnb>=50)R.push(`먹고 마시는 업종이 매출의 ${d.fnb}%를 차지합니다.`);
- if(d.up&&d.up.length)R.push(`작년보다 가장 많이 큰 업종은 ${d.up.map(u=>`${u[0]}(+${u[1]}%)`).join(', ')}다.`);
+ if(d.up&&d.up.length)R.push(`작년보다 가장 많이 큰 업종은 ${d.up.map(u=>`${u[0]}(+${u[1]}%)`).join(', ')}입니다.`);
  return `<div class="sec"><div class="sh"><h3>${esc(d.n)} 매출</h3><span>${SALES.q} · 추정</span></div>
  <div class="mgrid"><div class="m"><small>분기 매출</small><b>${d.T.toLocaleString()}<u>억</u></b><em>서울 동 중 상위 ${100-d.rk}%</em></div><div class="m${d.yoy>0?' on':''}"><small>${SALES.qp} 대비</small><b>${d.yoy==null?'–':(d.yoy>0?'+':'')+d.yoy+'%'}</b><em>같은 분기끼리 비교</em></div></div>
  <div class="biz-read">${R.map(r=>`<p>${esc(r)}</p>`).join('')}</div></div>
@@ -1952,10 +2012,10 @@ function onbVis(v){const C={hero:`<div class="ov hero"><b>CITY<br>FLOW<br>MAP</b
  page:`<div class="ov page"><i></i><i></i><i></i><i class="s"></i></div>`};return C[v]}
 function drawOnb(){const s=ONB[onbI],last=onbI===ONB.length-1;$('#onb').innerHTML=`<div class="onbc">${onbVis(s.v)}<div class="ob"><span class="lab">${onbI+1} / ${ONB.length} · ${s.k}</span><h2>${s.h}</h2><p>${s.p}</p>
  <div class="odots">${ONB.map((_,k)=>`<i class="${k===onbI?'on':''}"></i>`).join('')}</div>
- <div class="oact"><button class="lnk" id="onbCin">여는 장면 다시 보기</button><span>${onbI?'<button class="btn ghost" id="onbPrev">이전</button>':'<button class="btn ghost" id="onbX">건너뛰기</button>'}<button class="btn" id="onbNext">${last?'지도 시작하기':'다음'}</button></span></div></div></div>`;
+ <div class="oact"><button class="lnk" id="onbCin">전체 소개 다시 보기</button><span>${onbI?'<button class="btn ghost" id="onbPrev">이전</button>':'<button class="btn ghost" id="onbX">건너뛰기</button>'}<button class="btn" id="onbNext">${last?'지도 시작하기':'다음'}</button></span></div></div></div>`;
  $('#onbNext').onclick=()=>{if(last)closeOnb();else{onbI++;drawOnb()}};if($('#onbPrev'))$('#onbPrev').onclick=()=>{onbI--;drawOnb()};if($('#onbX'))$('#onbX').onclick=closeOnb;$('#onbNext').focus()}
 function addHelp(){const b=document.createElement('button');b.className='helpb';b.textContent='사용법';b.setAttribute('aria-label','사용법 다시 보기');b.onclick=()=>showOnb(true);const br=document.querySelector('#rail .brand');if(br)br.appendChild(b)}
-addEventListener('click',e=>{if(e.target.closest('#onbCin')){closeOnb();cinStart()}if(e.target.closest('#dayBtn'))dayOpen()});
+addEventListener('click',e=>{if(e.target.closest('#onbCin')){closeOnb();cinStart(true)}if(e.target.closest('#dayBtn'))dayOpen()});
 function closeOnb(){try{if(onbSkip)localStorage.setItem('cfm-onb-skip',new Date().toDateString()+'|v3')}catch(e){}$('#onb').hidden=true}
 document.addEventListener('keydown',e=>{const o=$('#onb');if(o&&!o.hidden){if(e.key==='Escape')closeOnb();else if(e.key==='ArrowRight'&&onbI<ONB.length-1){onbI++;drawOnb()}else if(e.key==='ArrowLeft'&&onbI>0){onbI--;drawOnb()}e.stopPropagation()}},true);
 
@@ -2069,7 +2129,7 @@ async function init(){
   map.addLayer({id:'cshadow',type:'circle',source:'cglow',paint:{'circle-radius':zi([[10,4],[13,16],[15,46],[17,140]],2),'circle-color':'#000','circle-blur':.9,'circle-opacity':['interpolate',['linear'],['get','v'],0,.15,40,.5],'circle-translate':[6,5],'circle-pitch-alignment':'map'}},'cell3d');
   map.addLayer({id:'cglow',type:'circle',source:'cglow',filter:['==',['get','on'],1],paint:{'circle-radius':zi([[10,9],[13,30],[15,90],[17,260]],2),'circle-color':ACC,'circle-blur':1,'circle-opacity':.62,'circle-pitch-alignment':'map'}},'cell3d');
   growCols();
-  updateCells(true);updateShops();updatePins();updateRevPins();setTimeout(updateLegend,0);loadTeamRev();['#mode'].forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||innerWidth>760||b.getAttribute('aria-pressed')!=='true')return;const bs=[...$(g).querySelectorAll('button')],o=bs[(bs.indexOf(b)+1)%bs.length];if(o){e.stopImmediatePropagation();o.click()}},true));$('#base').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLens('sat',b.dataset.b==='sat');$('#base').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const cl=$('#clouds');if(cl)map.fire('zoom')};initClouds();buildHist();buildLens();try{map.setSky({'sky-color':'#0b1020','horizon-color':'#3a2a55','fog-color':'#0e1222','sky-horizon-blend':.6,'horizon-fog-blend':.7,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],9,1,14,.4]});map.setLight({anchor:'map',position:[1.4,200,40],color:'#ffe9cf',intensity:.45})}catch(e){}updateShift(true);{const dl=/[#&](c=|w=|day)/.test(location.hash),force=/[?&]intro\b/.test(location.search);if(!RM&&!dl&&(force||TOUR||cinShould()))setTimeout(cinStart,60);else if(TOUR)setTimeout(startTour,700);else if(RM&&!dl&&cinShould()){cinMark(1);cinCard()}if(/[#&]day\b/.test(location.hash))setTimeout(()=>dayOpen(),400)}addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
+  updateCells(true);updateShops();updatePins();updateRevPins();setTimeout(updateLegend,0);loadTeamRev();['#mode'].forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||innerWidth>760||b.getAttribute('aria-pressed')!=='true')return;const bs=[...$(g).querySelectorAll('button')],o=bs[(bs.indexOf(b)+1)%bs.length];if(o){e.stopImmediatePropagation();o.click()}},true));$('#base').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLens('sat',b.dataset.b==='sat');$('#base').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const cl=$('#clouds');if(cl)map.fire('zoom')};initClouds();buildHist();buildLens();try{map.setSky({'sky-color':'#0b1020','horizon-color':'#3a2a55','fog-color':'#0e1222','sky-horizon-blend':.6,'horizon-fog-blend':.7,'fog-ground-blend':.35,'atmosphere-blend':['interpolate',['linear'],['zoom'],9,1,14,.4]});map.setLight({anchor:'map',position:[1.4,200,40],color:'#ffe9cf',intensity:.45})}catch(e){}updateShift(true);{const dl=/[#&](c=|w=|day)/.test(location.hash),force=/[?&]intro\b/.test(location.search);if(!RM&&!dl&&(force||TOUR||cinShould()))setTimeout(()=>cinStart(force||TOUR||brFirst()),60);else if(TOUR)setTimeout(startTour,700);else if(RM&&!dl&&cinShould()){cinMark(1);cinCard()}if(/[#&]day\b/.test(location.hash))setTimeout(()=>dayOpen(),400)}addHelp();ensureLens().then(()=>{if(S.sel)renderDrawer()});buildGear();buildToday();buildSearch();setPlay(false);syncTime();syncSpeed();
   setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),700)},CIN.on?250:120);requestAnimationFrame(loop);setTimeout(ensureFlow,5000);
   S.intro=false;setYear(YMAX);
   {const w=location.hash.match(/w=([\d.]+),([\d.]+),([\d.]+),([\d.]+)/);if(w){if($('#onb'))$('#onb').hidden=true;WALK.a=[+w[1],+w[2]];WALK.b=[+w[3],+w[4]];ensureLens().then(()=>{walkOpen();walkRoute()})}}
@@ -2369,15 +2429,15 @@ function cinPreload(){// 내려가는 길목의 위성 타일을 미리 받는�
  const L=[];for(let z=2;z<=10;z++){const n=2**z,x=Math.floor((126.99+180)/360*n),r=37.55*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n),R=z<4?1:z<9?1:2;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)L.push(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/${z}/${y+j}/${((x+i)%n+n)%n}.jpg`)}
  L.forEach(u=>{const i=new Image();i.crossOrigin='anonymous';i.src=u})}
 function cinUI(){let el=$('#cin');if(el)return el;el=document.createElement('section');el.id='cin';el.setAttribute('aria-label','CITY FLOW MAP 여는 장면');el.innerHTML='<div class="cbar t"></div><div class="cbar b"></div><div class="ccloud" id="cinC"></div><div class="cintx" id="cinT"></div><div class="cprog"><i id="cinP"></i></div><button class="cskip" id="cinS">건너뛰기</button>';document.body.appendChild(el);
- $('#cinS').onclick=()=>cinEnd();try{const c=cloudTex(256,3.1,.42);$('#cinC').style.backgroundImage=`url(${c.toDataURL()})`}catch(e){}return el}
-function cinStart(){if(CIN.on||!map)return;if(FP)stopFilm();if(DAY.on)dayClose();closeDrawer();if($('#onb'))$('#onb').hidden=true;if($('#ccard'))$('#ccard').remove();
+ $('#cinS').onclick=()=>BR.on?brEnd():cinEnd();try{const c=cloudTex(256,3.1,.42);$('#cinC').style.backgroundImage=`url(${c.toDataURL()})`}catch(e){}return el}
+function cinStart(brief){if(CIN.on||!map)return;CIN.brief=false;if(FP)stopFilm();if(DAY.on)dayClose();closeDrawer();if($('#onb'))$('#onb').hidden=true;if($('#ccard'))$('#ccard').remove();
  if(S.unit!=='cell')setUnit('cell');if(S.mode!=='3d')setMode('3d');if(S.t!=='A')setTrack('A');setPlay(false);cinUI().hidden=false;document.body.classList.add('cining');CIN.on=true;CIN.keep=layersQuiet(['cols','bld3','ring']);CIN.gu=LS.gu;setLens('gu',false);CIN.lab=LS.labels;setLens('labels',false);
  if(!map.getLayer('cin2d'))map.addLayer({id:'cin2d',type:'circle',source:'cglow',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],4,['*',.35,['+',1,['*',.22,['sqrt',['get','v']]]]],11,['*',2.6,['+',1,['*',.45,['sqrt',['get','v']]]]],13,['*',9,['+',1,['*',.45,['sqrt',['get','v']]]]]],'circle-color':['case',['==',['get','on'],1],ACC,['interpolate',['linear'],['get','v'],0,'#2C9A8B',12,'#4FE0CB',50,'#D8FFF5']],'circle-opacity':0,'circle-pitch-alignment':'map'}},'cell3d');
  CIN.K=cinKeys();CIN.hk=-1;CIN.hy=-1;CIN.ht=0;CIN.W=CINW();CIN.cap=-1;CIN.glb=false;map.stop();map.setMaxBounds(null);map.setMinZoom(1);map.setRenderWorldCopies&&map.setRenderWorldCopies(true);
  try{map.setProjection({type:'globe'});CIN.glb=true}catch(e){}
- HK=.001;cinFrame(0);CIN.p=0;CIN.last=0;DAY.day='s';dayReady().catch(()=>{});
+ HK=.001;cinFrame(0);CIN.p=0;if(brief)brStart();CIN.last=0;DAY.day='s';dayReady().catch(()=>{});
  const wait=performance.now();const go=now=>{if(!CIN.on)return;if(!CIN.go){if(map.areTilesLoaded()||now-wait>2500)CIN.go=true;else{CIN.raf=requestAnimationFrame(go);return}}
-  if(!CIN.last)CIN.last=now;CIN.p+=Math.min(.1,(now-CIN.last)/1000);CIN.last=now;cinFrame(CIN.p);if(CIN.p>=CIN.K.end){cinEnd(true);return}CIN.raf=requestAnimationFrame(go)};CIN.go=false;CIN.raf=requestAnimationFrame(go)}
+  if(!CIN.last)CIN.last=now;{const dt=Math.min(.1,(now-CIN.last)/1000);CIN.last=now;if(BR.on){brTick(dt);if(CIN.on)CIN.raf=requestAnimationFrame(go);return}CIN.p+=dt}cinFrame(CIN.p);if(CIN.p>=CIN.K.end){cinEnd(true);return}CIN.raf=requestAnimationFrame(go)};CIN.go=false;CIN.raf=requestAnimationFrame(go)}
 function cinFrame(t){const {T,C}=CIN.K,v=C.map(c=>pch(T,c,t));
  if(CIN.glb&&v[2]>8.4){CIN.glb=false;map.setProjection({type:'mercator'})}
  map.jumpTo({center:[v[0],v[1]],zoom:v[2],pitch:v[3],bearing:v[4]});
@@ -2395,13 +2455,98 @@ function cinEnd(full){if(!CIN.on)return;CIN.on=false;cancelAnimationFrame(CIN.ra
  const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));HK=1;map.jumpTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12});map.setMinZoom(9);map.setMaxBounds([[126.45,37.25],[127.5,37.88]]);
  setYear(YMAX);updateCells(true);map.setPaintProperty('cell3d','fill-extrusion-height',hExpr());layersBack(CIN.keep);setLens('gu',CIN.gu);setLens('labels',CIN.lab);cinMark(1);
  if(map.getLayer('cin2d'))map.setPaintProperty('cin2d','circle-opacity',0);map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));$('#cin').hidden=true;$('#cinT').classList.remove('show');document.body.classList.remove('cining');document.body.classList.add('cinout');setTimeout(()=>document.body.classList.remove('cinout'),1400);
- if(TOUR&&!CIN.toured){CIN.toured=1;startTour()}else cinCard()}
+ cinCard()}
 function cinCard(){if($('#ccard'))return;const n=litN(),el=document.createElement('div');el.id='ccard';el.className='ccard';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','시작하기');
- el.innerHTML=`<div class="cc"><span class="lab">서울 2000~2026</span><h2>다음 성수, 다음 홍대를<br>먼저 알아보는 지도입니다</h2><p>4년 사이 독립 가게가 눈에 띄게 늘어난 골목 <b>${n}곳</b>에 주황 테두리가 켜져 있습니다. 진짜인지는 걸어 본 기획자가 정합니다.</p><div class="ccb"><button class="btn" data-a="go">지도 시작하기</button><button class="btn ghost" data-a="day">서울의 하루 보기</button><button class="btn ghost" data-a="help">사용법</button></div><label><input type="checkbox" id="cinWk"> 일주일 동안 여는 장면 안 보기</label></div>`;
- document.body.appendChild(el);const close=a=>{if($('#cinWk').checked)cinMark(7);el.remove();if(a==='day')dayOpen();else if(a==='help')showOnb(true)};
+ el.innerHTML=`<div class="cc"><span class="lab">서울 2000~2026</span><h2>다음 성수, 다음 홍대를<br>먼저 알아보는 지도입니다</h2><p>4년 사이 독립 가게가 눈에 띄게 늘어난 골목 <b>${n}곳</b>에 주황 테두리가 켜져 있습니다. 진짜인지는 걸어 본 기획자가 정합니다.</p><div class="ccb"><button class="btn" data-a="go">지도 시작하기</button><button class="btn ghost" data-a="day">서울의 하루 보기</button>${CIN.brief?'<button class="btn ghost" data-a="again">소개 다시 보기</button>':''}<button class="btn ghost" data-a="tour">하나씩 눌러 보며 배우기</button></div><label><input type="checkbox" id="cinWk"> 일주일 동안 여는 장면 안 보기</label></div>`;
+ document.body.appendChild(el);const close=a=>{if($('#cinWk').checked)cinMark(7);el.remove();if(a==='day')dayOpen();else if(a==='again')cinStart(true);else if(a==='tour')startTour()};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)close(b.dataset.a);else if(e.target===el)close()});el.addEventListener('keydown',e=>{if(e.key==='Escape')close();e.stopPropagation()});el.querySelector('.btn').focus({preventScroll:true})}
-addEventListener('keydown',e=>{if(CIN.on){if(['Escape','Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cinEnd()}e.stopImmediatePropagation()}},true);
-window.CFM={dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
+addEventListener('keydown',e=>{if(BR.on){const k=e.key;if(k==='Tab'||((k===' '||k==='Enter')&&e.target.closest?.('#brc')))return;if(k==='Escape')brEnd();else if(k==='ArrowRight')brNext();else if(k==='ArrowLeft')brGo(BR.t>1.6?BR.i:BR.i-1);else if(k===' ')brPlay(!BR.play);e.preventDefault();e.stopImmediatePropagation();return}if(CIN.on){if(['Escape','Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cinEnd()}e.stopImmediatePropagation()}},true);
+// ---------------------------------------------------------------- 전체 소개: 여는 장면에 이어 기능을 하나씩 실제 화면으로 보여 주는 긴 인트로
+const BR={on:false,i:-1,t:0,play:true,L:null,sc:null,w:null};
+const BRCH=['26년','동네 페이지','신호','서울의 하루','레이어','답사와 발표','근거'];
+const BRLS=['cols','bld3','ring'];
+function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb=[127.0,37.548],nLay=document.querySelectorAll('#lensP .lrow').length;
+ const DS=MQ.matches?['#dayB']:['#dayP','#dayB'],cell=(tab,d,s,h,p,o={})=>({ch:1,d,pos:'bl',st:{cell:c.id,tab},show:['#drawer'],spot:`#dtabs [data-d=${tab}]`,cam:{c:[c.lon,c.lat],z:15.4,p:60,b:o.b??40},ls:['bld3','ring','cols'],s,h,p,...o});
+ const lay=(k,d,s,h,p,o={})=>({ch:4,d,pos:'bl',st:{lens:1,...(o.st||{})},show:['#lensP'],spot:o.spot||`#lensP .lrow[data-k=${k}]`,cam:{c:yb,z:11,p:48,b:-12},ls:[k],s,h,p,...o});
+ return [
+ {ch:0,d:19.6,cin:1},
+ cell('story',5.2,'동네를 누르면','이야기부터 읽습니다',`지금 열린 곳은 ${nm}입니다. 어느 단계인지, 어떻게 여기까지 왔는지, 어떤 가게가 끌고 왔는지 먼저 나옵니다.`),
+ cell('flow',7.5,'유동','누가 어디서 오나','출발지에서 이 동네로 날아오는 빛이 토요일 하루의 이동입니다. 2023년보다 늘었는지도 함께 봅니다.',{show:['#drawer','#clock'],flow:1}),
+ cell('biz',4.6,'상권','얼마나 팔리나','분기 매출, 주말과 점심 비중, 많이 팔리는 업종, 평당 거래가입니다.',{b:70}),
+ cell('num',4.8,'숫자','닮은 동네는 어떻게 됐나','지난 8년 곡선이 이 동네와 닮은 과거 동네 20곳이 4년 뒤 어떤 모습이었는지 보여 줍니다.',{b:95,down:.35}),
+ cell('judge',5.4,'판정','마지막 답은 걸어 본 사람이 합니다','1분 인터뷰로 판정과 리뷰를 남깁니다. 보던 화면은 링크 한 줄로 팀에 보낼 수 있습니다.',{b:120}),
+ {ch:2,d:7.2,pos:'tl',st:{},show:['.timebar'],spot:'.timebar input[type=range]',year:[2004,YMAX],cam:{c:yb,z:10.95,p:55,b:-18},ls:['cols','ring'],s:'타임바',h:'신호는 뜨기 전에 켜집니다','p':'막대를 끌면 원하는 해로 갑니다. 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 골목에 주황 테두리가 켜집니다.'},
+ {ch:2,d:5.2,pos:'bl',st:{gear:1},show:['#gear'],cam:{c:yb,z:11.1,p:55,b:0},ls:['cols','ring'],s:`지금 켜진 곳 ${nl}칸`,h:'기준을 숨기지 않습니다',p:'1.5배, 10곳, 프랜차이즈 25% 이하. 기준을 바꾸면 켜지는 칸이 바로 다시 계산됩니다.'},
+ {ch:2,d:5,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],cam:{c:yb,z:10.8,p:55,b:14},ls:['cols','ring','pins'],s:'오늘',h:'아침마다 볼 곳이 바뀝니다',p:'전날까지의 인허가를 다시 계산해 새로 열린 가게, 닫은 가게, 개업이 몰린 골목을 정리합니다.'},
+ {ch:2,d:5.4,pos:'br',st:{pane:'today',sheet:'half'},show:['#rail'],spot:'#cand',scroll:'#cand',cam:{c:yb,z:11,p:55,b:24},ls:['cols','ring','pins'],s:'후보 표',h:'제2의 성수, 제2의 홍대 후보',p:'다섯 가지 가설 가운데 넷 이상 맞는 곳을 한 표로 모읍니다. 표는 그대로 복사해 문서에 붙입니다.'},
+ {ch:2,d:4.4,pos:'br',st:{pane:'today',sheet:'peek'},show:['#rail','#mtop'],type:'해방촌',cam:{c:[126.987,37.5435],z:13.5,p:58,b:-20},ls:['cols','ring','bld3','labels'],s:'검색',h:'부르던 이름으로 찾습니다',p:'홍대, 해방촌, 가로수길 같은 이름도 알아듣습니다.'},
+ {ch:3,d:10,pos:'tr',day:{h:6.6,v:1.25,tab:'now'},show:DS,s:'서울의 하루',h:'사람은 몇 시에 어디로 모이나',p:'점 하나가 이동 약 200건입니다. 주황 점은 3km 밖에서 온 사람들이고, 솟는 동네는 새벽보다 사람이 늘어난 곳입니다.'},
+ {ch:3,d:5.8,pos:'tr',day:{h:15,v:.7,tab:'sat'},show:['#dayP','#dayB'],spot:'#dayP .seg',s:'토요일에 더 붐비는 곳',h:'일부러 찾아가는 동네',p:'평일보다 토요일에 사람이 더 오는 순서입니다. 일터와 목적지가 여기서 갈립니다.'},
+ {ch:3,d:6.4,pos:'tr',day:{h:16,v:.8,tab:'now',sel:'11440660'},show:DS,s:'동을 누르면',h:'서교동으로 오는 점만 남습니다',p:'어느 동네 사람들이 이곳을 찾는지, 몇 시에 가장 붐비는지 봅니다.'},
+ lay('shift',5.4,`레이어 ${nLay}가지`,'가게가 번지는 방향','홍대에서 연남과 망원으로, 건대에서 성수로. 빛이 흐르는 쪽이 다음 자리입니다.',{ls:['shift','cols']}),
+ lay('heat',5.4,'유동인구 온도','하루 동안 숨 쉬는 서울','멀리서는 행정동의 높이로, 가까이 가면 골목 열지도로 바뀝니다.',{heat:1,cam:{c:yb,z:11,p:55,b:10}}),
+ lay('ind',4.8,'지표 지도','돈이 도는 곳','매출, 주말 비중, 폐업 압력처럼 열한 가지 지표로 골목을 칠합니다.',{ind:4,cam:{c:yb,z:11.1,p:40,b:0}}),
+ lay('land',4.4,'땅값 온도','아직 비싸지 않은 곳','평당 거래가를 겹쳐 신호는 켜졌는데 값은 덜 오른 골목을 찾습니다.',{ls:['land','ring'],cam:{c:yb,z:11.2,p:40,b:-14}}),
+ lay('sub',4.4,'지하철','역에서 내리는 사람','원이 클수록 많이 내리고, 주황이면 4년 전보다 늘어난 역입니다.',{cam:{c:yb,z:11.3,p:35,b:-6}}),
+ lay('cr',5,'작업실과 노포','가게보다 먼저 오는 것','분홍은 디자인 사무소와 공방, 노랑은 오래 버틴 가게입니다. 홍대도 문래도 작업실이 먼저였습니다.',{ls:['cr','old'],cam:{c:[126.985,37.566],z:13.2,p:55,b:20}}),
+ lay('uni',5.4,'가짜 신호 거르기','한 번 더 의심할 곳','대학가, 재개발 터, 숙박 밀집 지역입니다. 이 옆에서 켜진 신호는 다르게 읽습니다.',{ls:['uni','cons','lodge','ring'],cam:{c:[126.95,37.555],z:12.5,p:45,b:-10}}),
+ lay('unit',4.4,'칸 크기','골목으로, 행정동으로','답사할 땐 300m 칸이, 보고서를 쓸 땐 행정동이 편합니다.',{spot:'#unit',st:{unit:'adm'},ls:['cols'],cam:{c:yb,z:10.95,p:52,b:14}}),
+ {ch:5,d:7.4,pos:'bl',st:{walk:1},show:['#walkP'],walk:1,cam:{c:[127.0512,37.5448],z:14.7,p:55,b:10},ls:['bld3','ring','labels'],s:'답사',h:'걸을 길을 그려 줍니다',p:'출발점과 도착점을 찍으면 길목에서 들를 곳을 최대 7곳 골라 설명을 붙입니다.'},
+ {ch:5,d:8.6,pos:'br',film:2,show:['#pcard'],s:'상권 이야기',h:'회의실에서 바로 틉니다',p:'사진과 그해의 실제 가게 수, 기획자의 해석이 카메라와 함께 움직입니다.'},
+ {ch:5,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
+ {ch:5,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
+ {ch:6,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
+ {ch:6,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
+ {ch:6,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
+function brCell(p){let b=null,d=1e9;for(const c of cells){if(!c.A||(c.A.s[YMAX-Y0]||0)<15)continue;const x=hav([c.lon,c.lat],p);if(x<d){d=x;b=c}}return b||cells[0]}
+const BRA=[127.0432,37.5468],BRZ=[127.0592,37.5421];
+function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id='brc';el.innerHTML='<button data-a="prev" aria-label="이전 장면"><svg viewBox="0 0 16 16"><path d="M12 2L5 8l7 6zM3 2h2v12H3z" fill="currentColor"/></svg></button><button data-a="pp" aria-label="멈춤"></button><button data-a="next" aria-label="다음 장면"><svg viewBox="0 0 16 16"><path d="M4 2l7 6-7 6zM11 2h2v12h-2z" fill="currentColor"/></svg></button><nav></nav><span id="brT"></span><button data-a="skip" class="brsk">건너뛰고 지도 쓰기</button>';$('#cin').append(el);const s=document.createElement('div');s.id='brS';$('#cin').append(s);const g=document.createElement('div');g.id='brG';$('#cin').prepend(g);
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='prev')brGo(BR.t>1.6?BR.i:BR.i-1);else if(a==='next')brNext();else if(a==='pp')brPlay(!BR.play);else if(a==='skip')brEnd();else if(b.dataset.c)brGo(BR.L.findIndex(s=>s.ch===+b.dataset.c))}}
+ el.querySelector('nav').innerHTML=BRCH.map((n,k)=>`<button data-c="${k}" style="flex:${BR.L.filter(s=>s.ch===k).reduce((a,s)=>a+s.d,0)}"><i><u></u></i><span>${n}</span></button>`).join('')}
+function brPlay(on){BR.play=on;const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
+function brStart(){BR.L=brScenes();BR.tot=BR.L.reduce((a,s)=>a+s.d,0);BR.on=true;BR.i=-1;document.body.classList.add('brief');brUI();BR.w={a:WALK.a,b:WALK.b,route:WALK.route,stops:WALK.stops};BR.rt=null;
+ fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${BRA.join(',')};${BRZ.join(',')}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{BR.rt=r.routes[0].geometry.coordinates}).catch(()=>{});
+ ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0)}
+function brLS(on){DAYOFF.concat(['labels','gu']).forEach(k=>{const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops)setLens('shops',false)}
+function brReset(){stopFlow();if(FP)stopFilm();if(document.body.classList.contains('daying'))dayClose();heatPlay=false;if(WALK.route||WALK.a){Object.assign(WALK,{a:null,b:null,route:null,stops:[],pick:null});walkDraw()}const q=$('#q');if(q&&q.value){q.value='';$('#qres').hidden=true}if($('#dBody'))$('#dBody').scrollTop=0;map.getCanvas().style.cursor=''}
+function brCinOut(){DAY.ghost=false;if(CIN.glb){CIN.glb=false;map.setProjection({type:'mercator'})}HK=1;S.yf=YMAX;map.setPaintProperty('cin2d','circle-opacity',0);$('#cinC').style.opacity=0;map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cglow','circle-opacity',.5);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));setYear(YMAX);updateCells(true);map.setPaintProperty('cell3d','fill-extrusion-height',hExpr())}
+function brCam(sc,dur=2600){const m=MQ.matches,W=innerWidth,H=innerHeight,sh=sc.show||[],has=(...a)=>a.some(x=>sh.includes(x));let k=sc.cam;if(!k)return;if(k==='end'){const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));map.flyTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12,duration:3000,essential:true});return}
+ const L=!m&&has('#rail')?396:0,R=!m?(has('#drawer')?412:has('#lensP','#gear','#walkP')?390:0):0,off=m&&(has('#drawer','#lensP','#gear','#walkP')||has('#rail')&&sc.st.sheet==='half')?-H*.14:0;
+ map.flyTo({center:k.c,zoom:k.z-(m?(k.z<12.6?1.05:.6):0)+(W>1700&&k.z<12?.25:0),pitch:k.p,bearing:k.b,offset:[(L-R)/2,off],duration:dur,curve:1.25,easing:EZ,essential:true})}
+function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;map.stop();
+ const mo=!!(was&&was.day&&sc.day);if(!mo)brReset();if(was&&was.cin&&!sc.cin)brCinOut();
+ document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));
+ if(sc.cin){try{tState({year:YMAX})}catch(e){}brLS(BRLS);CIN.p=0;CIN.cap=-1;CIN.hk=CIN.hy=-1;HK=.001;try{map.setProjection({type:'globe'});CIN.glb=true}catch(e){}cinFrame(0)}
+ else{if(!mo){try{tState({year:sc.year?sc.year[0]:YMAX,...(sc.st||{})})}catch(e){console.warn(e)}map.stop();if(!sc.film)brLS(sc.ls||BRLS)}
+  if(sc.day)brDay(sc);else if(sc.film!=null)playFilm('seoul',sc.film);else brCam(sc);
+  if(sc.flow)ensureFlow().then(()=>{if(BR.sc!==sc||!S.sel)return;fday='s';renderDrawer();startFlow(S.sel);if(FA)Object.assign(FA,{h0:9,hm:900})});
+  if(sc.heat){heatDay='s';heatH=6;heatT=0;heatPlay=BR.play}
+  if(sc.ind!=null)document.querySelector(`#indBox [data-i="${sc.ind}"]`)?.click();
+  if(sc.walk){const c=BR.rt||Array.from({length:41},(_,k)=>[BRA[0]+(BRZ[0]-BRA[0])*k/40,BRA[1]+(BRZ[1]-BRA[1])*k/40]);let len=0;const cum=[0];for(let k=1;k<c.length;k++){len+=hav(c[k-1],c[k]);cum.push(len)}Object.assign(WALK,{pick:null,a:BRA,b:BRZ,route:{c,len,straight:!BR.rt}});SCP.then(()=>{if(BR.sc!==sc)return;WALK.stops=walkStops(c,cum);walkDraw();walkUI()})}
+  brCap(sc)}
+ (sc.show||[]).forEach(s=>document.querySelectorAll(s).forEach(e=>e.classList.add('bshow')));
+ const el=$('#cin');el.dataset.pos=sc.pos||'';el.classList.toggle('ui',!sc.cin);el.classList.toggle('dimmed',!!sc.dim);
+ setTimeout(()=>{if(BR.sc!==sc)return;const e=sc.scroll||sc.spot;if(e&&(sc.scroll||/#lensP/.test(e)))document.querySelector(e)?.scrollIntoView({block:sc.scroll?'start':'center',behavior:'smooth'})},450)}
+function brDay(sc){const D=sc.day,go=()=>{if(BR.sc!==sc)return;dayPlay(false);DAY.h=D.h;DAY.tab=D.tab;if(DAY.day!=='s')daySet('s');if(DAY.sel!==(D.sel||null))dayPick(D.sel||null);else{dayPanel();dayFrame(true)}document.querySelectorAll(sc.show.join()).forEach(e=>e.classList.add('bshow'))};if(DAY.on)go();else dayOpen().then(go)}
+function brCap(sc){const el=$('#cinT');el.classList.remove('show');el.className='cintx';el.innerHTML=`${sc.s?`<small>${esc(sc.s)}</small>`:''}<h2>${esc(sc.h)}</h2>${sc.p?`<p>${esc(sc.p)}</p>`:''}${sc.html||''}`;void el.offsetWidth;el.classList.add('show')}
+const brNext=()=>brGo(BR.i+1);
+function brTick(dt){const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
+  else{if(sc.day&&DAY.on){DAY.h=Math.min(28.9,DAY.h+dt*sc.day.v);dayFrame()}
+   if(sc.year){const u=Math.max(0,Math.min(1,(BR.t-1)/(sc.d-2.4))),n=performance.now();if(n-BR.lt>80||u===1&&S.yf!==YMAX){BR.lt=n;S.yf=sc.year[0]+(sc.year[1]-sc.year[0])*u;syncTime();updateCells(u===1)}}
+   if(sc.type){const q=$('#q'),n=Math.min(sc.type.length,Math.floor(BR.t/.35));if(q.value.length!==n){q.value=sc.type.slice(0,n);doSearch()}}
+   if(sc.down&&BR.t>1){const b=$('#dBody'),u=Math.min(1,(BR.t-1)/(sc.d-1));b.scrollTop=(b.scrollHeight-b.clientHeight)*sc.down*u*u*(3-2*u)}
+   if(sc.cam&&sc.cam!=='end'&&sc.cam.p&&!map.isMoving()&&!sc.flow)map.setBearing(map.getBearing()+dt*1.6)}
+  if(BR.t>=sc.d){brNext();if(!BR.on)return}}
+ const s=BR.sc,done=BR.L.slice(0,BR.i).reduce((a,x)=>a+x.d,0)+BR.t,left=Math.max(0,Math.ceil(BR.tot-done));
+ $('#brT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ document.querySelectorAll('#brc nav button').forEach((b,k)=>{const L=BR.L.filter(x=>x.ch===k),T=L.reduce((a,x)=>a+x.d,0),f=k<s.ch?1:k>s.ch?0:(L.slice(0,L.indexOf(s)).reduce((a,x)=>a+x.d,0)+BR.t)/T;b.querySelector('u').style.transform=`scaleX(${Math.min(1,f)})`;b.classList.toggle('cur',k===s.ch)});
+ const r=s.spot&&BR.t>.9?tRect(s.spot):null,g=$('#brS');g.style.opacity=r?1:0;if(r)Object.assign(g.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:Math.min(r.height+12,innerHeight-r.top-72)+'px'})}
+function brEnd(full){if(!BR.on)return;const was=BR.sc;if(was.cin)brCinOut();brReset();try{tState({year:YMAX,pane:'today'})}catch(e){}map.stop();BR.on=false;BR.sc=null;document.body.classList.remove('brief');document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));const el=$('#cin');el.classList.remove('ui','dimmed');el.dataset.pos='';$('#brS').style.opacity=0;
+ Object.assign(WALK,BR.w);if(WALK.route)walkDraw();brLS(BRLS);try{localStorage.setItem('cfm-brief','1')}catch(e){}CIN.brief=true;cinEnd(full);
+ if(window.CFM_TOUR)try{history.replaceState(null,'',new URL('./',document.baseURI).href)}catch(e){}}
+const brFirst=()=>{try{return !localStorage.getItem('cfm-brief')}catch(e){return false}};
+
+window.CFM={BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
 }
 </script>
