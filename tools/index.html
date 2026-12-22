@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>도시콘텐츠그룹 기획 도구</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#0A1315;color:#E6EEEC;font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all}
+form{width:100%;max-width:380px}h1{font-size:26px;line-height:1.3;font-weight:650;letter-spacing:-.02em;margin:0 0 24px}
+label{display:block;margin-bottom:8px;color:#A9BAB8}
+input,button{width:100%;min-height:50px;border-radius:10px;font:inherit}
+input{padding:0 16px;border:1px solid #3A5358;background:#0F1B1E;color:#fff}input:focus{outline:2px solid #E6EEEC;outline-offset:1px}
+button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650;cursor:pointer}button:disabled{opacity:.6}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#e{min-height:26px;margin:10px 0 0;color:#E7B349}#n{margin:12px 0 0;color:#A9BAB8;font-size:15px}
+</style></head><body><form id="lock"><h1>도시콘텐츠그룹 기획 도구</h1>
+<label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
+<button id="ok">열기</button><p id="e" role="alert"></p>
+<p id="n">BID MAP과 같은 비밀번호예요. 제안작업 자동화 시트의 ‘사용 안내’ 탭에 있고, 매달 1일에 바뀌어요.</p></form>
+<script>
+(()=>{const S="Ab49MdsMzWES0hy5oodjIg==",V="5hszC0eBWXKNJK1J",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=2be74c118b').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+$('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
+ if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
+ b.disabled=true;e.textContent='여는 중이에요';
+ try{const c=await load(),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
+  k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']),
+  t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
+  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';document.currentScript.remove()<\/script>';
+  document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
+ catch(x){b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 이번 달 비밀번호인지 확인해 주세요.';$('pw').select()}})})();
+</script></body></html>
