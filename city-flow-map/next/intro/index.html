@@ -834,6 +834,8 @@ button.drow:hover{background:var(--raised)}
 #mapctl #gearBtn{display:none!important}
 @media (min-width:761px){body:not(.filming):has(#drawer:not([hidden])) .clock{left:12px;right:480px;transform:none;width:fit-content;margin:0 auto;max-width:calc(100vw - 500px)}.clock span{white-space:nowrap;max-width:none}}
 @media (min-width:761px) and (max-width:1280px){body:not(.filming):has(#drawer:not([hidden])) #clkSpark{display:none}}
+.dayp{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#dayList{margin-top:10px}
 </style>
 </head>
 <body>
@@ -919,7 +921,7 @@ button.drow:hover{background:var(--raised)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797904601';
+const VER='1797904885';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
