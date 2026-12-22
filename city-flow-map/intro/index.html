@@ -981,7 +981,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1797906315';
+const VER='1797906608';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -2471,7 +2471,7 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  return [
  {ch:0,d:19.6,cin:1},
  cell('story',5.2,'동네를 누르면','이야기부터 읽습니다',`지금 열린 곳은 ${nm}입니다. 어느 단계인지, 어떻게 여기까지 왔는지, 어떤 가게가 끌고 왔는지 먼저 나옵니다.`),
- cell('flow',7.5,'유동','누가 어디서 오나','출발지에서 이 동네로 날아오는 빛이 토요일 하루의 이동입니다. 2023년보다 늘었는지도 함께 봅니다.',{show:['#drawer','#clock'],flow:1}),
+ cell('flow',7.5,'유동','누가 어디서 오나','출발지에서 이 동네로 날아오는 빛이 토요일 하루의 이동입니다. 평일로 바꾸면 2023년보다 얼마나 늘었는지도 나옵니다.',{show:['#drawer','#clock'],flow:1}),
  cell('biz',4.6,'상권','얼마나 팔리나','분기 매출, 주말과 점심 비중, 많이 팔리는 업종, 평당 거래가입니다.',{b:70}),
  cell('num',4.8,'숫자','닮은 동네는 어떻게 됐나','지난 8년 곡선이 이 동네와 닮은 과거 동네 20곳이 4년 뒤 어떤 모습이었는지 보여 줍니다.',{b:95,down:.35}),
  cell('judge',5.4,'판정','마지막 답은 걸어 본 사람이 합니다','1분 인터뷰로 판정과 리뷰를 남깁니다. 보던 화면은 링크 한 줄로 팀에 보낼 수 있습니다.',{b:120}),
