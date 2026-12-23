@@ -30,7 +30,7 @@ async function go(pw,remember){
  const b=document.getElementById("b"),e=document.getElementById("e");if(!window.DecompressionStream){e.textContent="브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.";return}
  b.disabled=true;e.textContent="여는 중…";
  try{const h=await open_(pw);
-  document.open();document.write(h);document.close();}
+  document.open();document.write(h.replace('</title>',()=>'</title><script src="/named-spot/tools/back.js" defer><\/script>'));document.close();}
  catch(x){b.disabled=false;e.textContent="비밀번호가 맞지 않아요. 이번 달 비밀번호인지 확인해 주세요.";}
 }
 document.getElementById("f").addEventListener("submit",ev=>{ev.preventDefault();go(document.getElementById("p").value.trim())});

@@ -17,7 +17,7 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 <button id="b">열기</button><p id="e" role="alert"></p>
 <p id="n">BID MAP과 같은 비밀번호예요. 제안작업 자동화 시트의 ‘사용 안내’ 탭에 있고, 한 달에 한 번 바뀌어요.</p></form>
 <script>
-(()=>{const S="RWnLLDHDEL2h3w1yOkAB9Q==",V="uFG6D+yPKBZO20KW",K="9mQVxL//3gjatvkZ7GLXkP4aEqq0F9fo1yQgPoW1JkuXSoWfs7S0oYdwlb/bH5jZ",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+(()=>{const S="Bv6HSKOQBwyhErcORn4ReQ==",V="emifaCwLiwahW1wt",K="+WIRLUTyWAK8Ng1BpZvIXEP3jUp6Sn//Nd+MveZxFfM5jBlwkv/uR+Qlnes7l29V",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=15c00495f4').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 // 앱 열쇠로 화면을 풀어 이 자리에 편다. 비밀번호는 저장하지 않고, 열쇠만 이 창이 닫힐 때까지 둔다(폰은 뒤에 둔 창을 자주 다시 읽는다)
 async function show(raw){
@@ -25,7 +25,7 @@ async function show(raw){
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.subarray(0,12)},k,c.subarray(12)),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  if(document.readyState=='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
  try{sessionStorage.setItem('bm-key',btoa(String.fromCharCode(...raw)))}catch{}
- window.BM_KEY=k;document.open();document.write(h);document.close()}
+ window.BM_KEY=k;document.open();document.write(h.replace('</title>',()=>'</title><script src="/named-spot/tools/back.js" defer><\/script>'));document.close()}
 async function run(get,bad){if(busy)return;const b=$('b'),e=$('e');
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  busy=b.disabled=true;e.textContent='여는 중이에요';
