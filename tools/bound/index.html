@@ -15,9 +15,9 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 </style></head><body><form id="f"><h1>BOUND MANAGER</h1>
 <label for="p">비밀번호</label><input id="p" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
 <button id="b">열기</button><p id="e" role="alert"></p>
-<p id="n">BID MAP과 같은 비밀번호예요. 제안작업 자동화 시트의 ‘사용 안내’ 탭에 있고, 한 달에 한 번 바뀌어요.</p></form>
+<p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form>
 <script>
-(()=>{const S="AA+z5jF7zsvftIQ9gvUguw==",V="5ihVKTyj8VDFmrFa",K="1CLh6c9z4FxOKdYGrHe9Wv7cixSMjqDqxfVwAmoF4Jo/QAMY2by1q3IgYzaY97Zy",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+(()=>{const S="if7EUNOjnjeVskKteLucgw==",V="dwhjlDenYvTmuIIW",K="PZ7b4r5gosAwH4NqFlrCsSJt8J65ozJvYRKmqLJ+qLZQmq5W/4rXv7+zZ/coQswV",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=b64845ed5b').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 // 앱 열쇠로 화면을 풀어 이 자리에 편다. 비밀번호는 저장하지 않고, 열쇠만 이 창이 닫힐 때까지 둔다(폰은 뒤에 둔 창을 자주 다시 읽는다)
 async function show(raw){
@@ -32,7 +32,7 @@ async function run(get,bad){if(busy)return;const b=$('b'),e=$('e');
  try{await show(await get())}catch(x){busy=b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':bad;if(x.message!='net')try{sessionStorage.removeItem('bm-key')}catch{}$('p').select()}}
 const enter=pw=>run(async()=>{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,u(K)))},'비밀번호가 맞지 않아요. 이번 달 비밀번호인지 확인해 주세요.');
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,u(K)))},'비밀번호가 맞지 않아요. 관리자에게 문의해 주세요.');
 $('f').addEventListener('submit',ev=>{ev.preventDefault();const pw=$('p').value.trim();if(pw)enter(pw)});
 // 이 창에서 연 적이 있으면 그대로, 통합 페이지에서 넘어왔으면 거기서 넣은 비밀번호로 이어서 연다
 let old,from;try{old=sessionStorage.getItem('bm-key')}catch{}try{from=window.opener&&window.opener.__PW}catch{}

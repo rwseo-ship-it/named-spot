@@ -13,10 +13,10 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 </style></head><body><form id="lock"><h1>도시콘텐츠그룹 기획 도구</h1>
 <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
 <button id="ok">열기</button><p id="e" role="alert"></p>
-<p id="n">BID MAP과 같은 비밀번호예요. 제안작업 자동화 시트의 ‘사용 안내’ 탭에 있고, 한 달에 한 번 바뀌어요.</p></form>
+<p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form>
 <script>
-(()=>{const S="0DcK229Is3C4v437/96UTg==",V="OJTca4HxejNee/8h",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=36d7853e4e').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="ltZQMHRcSKN0jq0uOpbrUQ==",V="/lyTrXl2CArhGgsp",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=13cc80e7a8').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
@@ -25,5 +25,5 @@ $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('p
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
   s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';document.currentScript.remove()<\/script>';
   document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
- catch(x){b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 이번 달 비밀번호인지 확인해 주세요.';$('pw').select()}})})();
+ catch(x){b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 관리자에게 문의해 주세요.';$('pw').select()}})})();
 </script></body></html>
