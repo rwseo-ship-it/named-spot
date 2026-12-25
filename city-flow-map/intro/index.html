@@ -8,9 +8,9 @@
 <title>CITY FLOW MAP 소개</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798157266">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798158744">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798157266">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798158744">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -849,6 +849,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
 #brc nav i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}#brc nav u{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
 #brc nav span{font:500 12px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#brc nav .cur,#brc nav button:hover{color:#fff}
 #brT{font:600 14px/1 var(--cond);color:rgba(255,255,255,.7);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+#brc>.brsp{width:auto;min-width:52px;padding:0 6px;font:600 14px/1 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}  /* film-speed */
 #brc>.brsk{width:auto;padding:0 14px;margin-left:8px;font:600 13.5px/1 var(--font);white-space:nowrap;background:rgba(255,255,255,.1)}
 #brc button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (min-width:761px){
@@ -1062,7 +1063,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798157266';
+const VER='1798158744';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1743,7 +1744,7 @@ function startFlowAdm(adm,k,o={}){
  const fa=o.film?arcs.slice(0,7):arcs;const xs=[dest[0],...fa.map(a=>a.p[0][0])],ys=[dest[1],...fa.map(a=>a.p[0][1])];
  map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:o.film?filmPad():pad(),duration:RM?0:1400,pitch:S.mode==='3d'?45:0,maxZoom:14});
  const hrMax=Math.max(1,...arcs.flatMap(a=>a.hr));
- FA={arcs,t0:performance.now()+900,hrMax,dots:[],tot:f[k],day:k,mxn,film:o.film,h0:o.film?6:0,hm:o.film?1250:HOURMS};$('#clock').hidden=false;
+ FA={arcs,t0:performance.now()+900,hrMax,dots:[],tot:f[k],day:k,mxn,film:o.film,h0:o.film?6:0,hm:o.film?1250/brX():HOURMS};$('#clock').hidden=false;
  {const T=f[k],M=Math.max(...T),W=168,H=34,pts=T.map((v,i)=>`${(i/23*W).toFixed(1)},${(H-2-v/M*(H-6)).toFixed(1)}`).join(' ');let sp=$('#clkSpark');if(!sp){sp=document.createElement('div');sp.id='clkSpark';$('#clock').insertBefore(sp,$('#clkStop'))}
   sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="spg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF6A3C" stop-opacity=".55"/><stop offset="1" stop-color="#FF6A3C" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#spg)"/><polyline points="${pts}" fill="none" stroke="#FF9A6A" stroke-width="1.5"/><line id="spCur" x1="0" x2="0" y1="0" y2="${H}" stroke="#fff" stroke-width="1.2"/><circle id="spDot" r="3" fill="#fff"/></svg>`}
 }
@@ -1808,7 +1809,7 @@ function setLens(k,on){LS[k]=on;const L={sub:['sub','sub-l'],ind:['ind'],cols:['
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
 function heatWeight(){if(!POP||!map.getLayer('heat'))return;const x=heatH/2,b0=Math.floor(x)%12,b1=(b0+1)%12,f=heatPlay?x-Math.floor(x):0,p=heatDay==='s'?'s':'w';
  map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['+',['*',['get',p+b0],1-f],['*',['get',p+b1],f]],0,0,300,.12,1000,.4,3000,.75,8000,1])}
-let hwT=0;function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900)%24;heatT=now;if(now-hwT>70){hwT=now;heatWeight();const c=$('#heatClk'),h=Math.floor(heatH);if(c)c.textContent=`${String(h).padStart(2,'0')}:${String(Math.floor((heatH-h)*60)).padStart(2,'0')}`}const b=Math.floor(heatH/2);if(b!==updateHeat._h){updateHeat._h=b;updateHeat()}}
+let hwT=0;function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900*brX())%24;  /* film-speed */ heatT=now;if(now-hwT>70){hwT=now;heatWeight();const c=$('#heatClk'),h=Math.floor(heatH);if(c)c.textContent=`${String(h).padStart(2,'0')}:${String(Math.floor((heatH-h)*60)).padStart(2,'0')}`}const b=Math.floor(heatH/2);if(b!==updateHeat._h){updateHeat._h=b;updateHeat()}}
 const PRE=[['지금 뜨는 곳','가게 기둥과 신호',['cols','ring','shift','pins','poi','shops']],['작업실과 노포','가게보다 먼저 오는 것',['cr','old','ring','shops']],['가짜 신호 거르기','대학·공사·숙박',['cols','ring','uni','cons','lodge']],['사람은 어디에','시간대별 인구',['heat','poi']]];
 function lensPre(i){const on=PRE[i][2];Object.keys(LS).forEach(k=>{if(['sat','hill','bld3','roads','labels','gu','clouds','rev'].includes(k))return;const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops!==on.includes('shops'))setLens('shops',on.includes('shops'));document.querySelectorAll('#lpre button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
 function buildLens(){const el=document.createElement('div');el.id='lensP';el.className='lensp float';el.hidden=true;
@@ -2013,14 +2014,14 @@ function playFilm(k,i=0){const f=FILMS.find(x=>x.k===k);if(!f)return;stopIntro()
  FP={f,i,t:null,paused:false};showScene()}
 function showScene(){const {f,i}=FP;const sc=f.s[i];const t=sc.t||f.t;if(S.t!==t)setTrack(t);stopFlow();map.getSource('lb').setData({type:'FeatureCollection',features:[]});
  const tl=!!sc.ya;setLens('born',tl||!!(FPrev&&FPrev.born));setLens('gone',tl||!!(FPrev&&FPrev.gone));setLens('cols',!sc.fl&&(!!sc.sig||!FPrev||FPrev.cols));if(FPrev){if(FPrev.pins===undefined){FPrev.pins=LS.pins;FPrev.ring=LS.ring}setLens('pins',sc.sig||sc.fl?false:FPrev.pins);setLens('ring',sc.fl?false:!!sc.sig||FPrev.ring)}setLens('shift',!sc.fl&&!sc.sig&&!MQ.matches&&(!FPrev||FPrev.shift));
- hlShow([]);clearTimeout(FP.hlT);if(sc.hl&&sc.hl.length)FP.hlT=setTimeout(()=>{if(FP&&FP.f===f&&FP.i===i)hlShow(sc.hl)},RM?0:(sc.fl?600:1500));const pc=$('#pcard');delete pc.dataset.sg;pc.classList.remove('in');void pc.offsetWidth;pc.innerHTML=filmCard(f,i);if(MQ.matches){const mob=()=>{pc.classList.toggle('mc',!FP.exp);const m=pc.querySelector('.pmore');if(m){m.textContent=FP.exp?'접기 ▾':'사진과 글 더 보기 ▴';m.setAttribute('aria-expanded',!!FP.exp)}};pc.insertAdjacentHTML('afterbegin','<div class="pgrab" aria-hidden="true"></div>');pc.querySelector('.pbody').insertAdjacentHTML('beforeend','<button class="pmore"></button>');const tg=()=>{FP.exp=!FP.exp;mob()};pc.querySelector('.pmore').onclick=tg;pc.querySelector('.pgrab').onclick=tg;mob()}pc.classList.add('in');
+ hlShow([]);clearTimeout(FP.hlT);if(sc.hl&&sc.hl.length)FP.hlT=setTimeout(()=>{if(FP&&FP.f===f&&FP.i===i)hlShow(sc.hl)},RM?0:(sc.fl?600:1500)/brX());const pc=$('#pcard');delete pc.dataset.sg;pc.classList.remove('in');void pc.offsetWidth;pc.innerHTML=filmCard(f,i);if(MQ.matches){const mob=()=>{pc.classList.toggle('mc',!FP.exp);const m=pc.querySelector('.pmore');if(m){m.textContent=FP.exp?'접기 ▾':'사진과 글 더 보기 ▴';m.setAttribute('aria-expanded',!!FP.exp)}};pc.insertAdjacentHTML('afterbegin','<div class="pgrab" aria-hidden="true"></div>');pc.querySelector('.pbody').insertAdjacentHTML('beforeend','<button class="pmore"></button>');const tg=()=>{FP.exp=!FP.exp;mob()};pc.querySelector('.pmore').onclick=tg;pc.querySelector('.pgrab').onclick=tg;mob()}pc.classList.add('in');
  const go=()=>{if(sc.fl){ensureFlow().then(()=>{if(!FP||FP.f!==f||FP.i!==i)return;startFlowAdm(sc.fl[0],sc.fl[1],{film:1});pcUpdate(sc,t,YMAX)});return}
-  map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,offset:filmOff(),duration:RM?0:3200,curve:1.25,easing:EZ,essential:true});
-  if(!RM)map.once('moveend',()=>{if(!FP||FP.f!==f||FP.i!==i||FP.paused)return;map.easeTo({bearing:map.getBearing()+(S.mode==='3d'?8:0),zoom:map.getZoom()+.2,duration:(sc.dur||9500)-3000,easing:t=>t,essential:true})})};
+  map.flyTo({center:sc.c,zoom:sc.z,pitch:S.mode==='3d'?sc.p:0,bearing:S.mode==='3d'?sc.b:0,offset:filmOff(),duration:RM?0:3200/brX(),curve:1.25,easing:EZ,essential:true});
+  if(!RM)map.once('moveend',()=>{if(!FP||FP.f!==f||FP.i!==i||FP.paused)return;map.easeTo({bearing:map.getBearing()+(S.mode==='3d'?8:0),zoom:map.getZoom()+.2,duration:((sc.dur||9500)-3000)/brX(),easing:t=>t,essential:true})})};
  S.play=false;
  if(sc.fl){setYear(YMAX,false);go()}
- else{const y0=tl?sc.ya[0]:sc.y,y1=tl?sc.ya[1]:sc.y,from=S.yf;const t0=performance.now();const pre=RM?0:1600,dur=RM?0:Math.max(2600,(sc.dur||9500)-pre-1800);
-  go();let lw=0;const tw=now=>{if(!FP||FP.f!==f||FP.i!==i)return;let y;const e=now-t0;
+ else{const y0=tl?sc.ya[0]:sc.y,y1=tl?sc.ya[1]:sc.y,from=S.yf;const t0=performance.now();const X=brX(),pre=RM?0:1600,dur=RM?0:Math.max(2600,(sc.dur||9500)-pre-1800);
+  go();let lw=0;const tw=now=>{if(!FP||FP.f!==f||FP.i!==i)return;let y;const e=(now-t0)*X;
    if(!tl){const u=dur?Math.min(1,e/2600):1;y=from+(y1-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2)}
    else if(e<pre){const u=pre?e/pre:1;y=from+(y0-from)*(u<.5?2*u*u:1-(-2*u+2)**2/2)}
    else{const u=dur?Math.min(1,(e-pre)/dur):1;y=y0+(y1-y0)*u}
@@ -3000,26 +3001,30 @@ function brCell(p){let b=null,d=1e9;for(const c of cells){if(!c.A||(c.A.s[YMAX-Y
 // 구역 재기와 비교 장면에 쓰는 세 곳. 여는 장면이 도는 동안 미리 세어 둔다
 const BRAR=[{k:'c',c:[127.0561,37.5432],r:500,n:'성수 연무장길 반경 500m'},{k:'c',c:[126.9236,37.5626],r:500,n:'연남동 반경 500m'},{k:'c',c:[126.9918,37.5662],r:500,n:'을지로3가 반경 500m'}];
 const BRA=[127.0432,37.5468],BRZ=[127.0592,37.5421];
-function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id='brc';el.innerHTML='<button data-a="prev" aria-label="이전 장면"><svg viewBox="0 0 16 16"><path d="M12 2L5 8l7 6zM3 2h2v12H3z" fill="currentColor"/></svg></button><button data-a="pp" aria-label="멈춤"></button><button data-a="next" aria-label="다음 장면"><svg viewBox="0 0 16 16"><path d="M4 2l7 6-7 6zM11 2h2v12h-2z" fill="currentColor"/></svg></button><nav></nav><span id="brT"></span><button data-a="skip" class="brsk">건너뛰고 지도 쓰기</button>';$('#cin').append(el);const s=document.createElement('div');s.id='brS';$('#cin').append(s);const g=document.createElement('div');g.id='brG';$('#cin').prepend(g);
-  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='prev')brGo(BR.t>1.6?BR.i:BR.i-1);else if(a==='next')brNext();else if(a==='pp')brPlay(!BR.play);else if(a==='skip')brEnd();else if(b.dataset.c)brGo(BR.L.findIndex(s=>s.ch===+b.dataset.c))}}
+// 배속: 누를 때마다 1, 1.2, 1.5, 2배. 고른 값은 기기에 남아 다음에도 그 속도로 연다
+const SPS=[1,1.2,1.5,2],spd={v:1};try{const k=+localStorage.getItem('film-speed');if(SPS.includes(k))spd.v=k}catch(e){}
+const spNext=()=>{spd.v=SPS[(SPS.indexOf(spd.v)+1)%SPS.length];try{localStorage.setItem('film-speed',spd.v)}catch(e){}},spMark=b=>{b.textContent=spd.v+'배';b.setAttribute('aria-label','재생 속도 '+spd.v+'배. 누르면 바뀌어요')};
+const brX=()=>BR.on?spd.v:1,brPace=()=>{document.querySelectorAll('#brV video').forEach(e=>e.defaultPlaybackRate=e.playbackRate=spd.v);$('#brD div')?.getAnimations().forEach(a=>a.playbackRate=spd.v)};
+function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id='brc';el.innerHTML='<button data-a="prev" aria-label="이전 장면"><svg viewBox="0 0 16 16"><path d="M12 2L5 8l7 6zM3 2h2v12H3z" fill="currentColor"/></svg></button><button data-a="pp" aria-label="멈춤"></button><button data-a="next" aria-label="다음 장면"><svg viewBox="0 0 16 16"><path d="M4 2l7 6-7 6zM11 2h2v12h-2z" fill="currentColor"/></svg></button><nav></nav><span id="brT"></span><button data-a="sp" class="brsp"></button><button data-a="skip" class="brsk">건너뛰고 지도 쓰기</button>';$('#cin').append(el);const s=document.createElement('div');s.id='brS';$('#cin').append(s);const g=document.createElement('div');g.id='brG';$('#cin').prepend(g);
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='prev')brGo(BR.t>1.6?BR.i:BR.i-1);else if(a==='next')brNext();else if(a==='pp')brPlay(!BR.play);else if(a==='sp'){spNext();spMark(b);brPace()}else if(a==='skip')brEnd();else if(b.dataset.c)brGo(BR.L.findIndex(s=>s.ch===+b.dataset.c))}}
  el.querySelector('nav').innerHTML=BRCH.map((n,k)=>`<button data-c="${k}" style="flex:${BR.L.filter(s=>s.ch===k).reduce((a,s)=>a+s.d,0)}"><i><u></u></i><span>${n}</span></button>`).join('')}
-function brPlay(on){BR.play=on;brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
+function brPlay(on){BR.play=on;spMark($('#brc .brsp'));brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
 function brStart(){BR.L=brScenes();BR.tot=BR.L.reduce((a,s)=>a+s.d,0);BR.on=true;BR.i=-1;document.body.classList.add('brief');brUI();BR.w={a:WALK.a,b:WALK.b,route:WALK.route,stops:WALK.stops};BR.cmp=CMP.slice();BR.rt=null;
  fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${BRA.join(',')};${BRZ.join(',')}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{BR.rt=r.routes[0].geometry.coordinates}).catch(()=>{});
  ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0);setTimeout(()=>{if(!BR.on)return;brVidPre();ensureFind().catch(()=>{});BRAR.reduce((q,A)=>q.then(()=>BR.on&&measure(A)).catch(()=>{}),Promise.resolve())},6000)}
 function brLS(on){DAYOFF.concat(['labels','gu']).forEach(k=>{const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops)setLens('shops',false)}
 function brReset(){if(AR.on)arExit();const cp=$('#cmpP');if(cp&&!cp.hidden)cmpClose();brDeck(0);stopFlow();if(FP)stopFilm();if(document.body.classList.contains('daying'))dayClose();heatPlay=false;if(WALK.route||WALK.a){Object.assign(WALK,{a:null,b:null,route:null,stops:[],pick:null});walkDraw()}const q=$('#q');if(q&&q.value){q.value='';$('#qres').hidden=true}if($('#dBody'))$('#dBody').scrollTop=0;map.getCanvas().style.cursor=''}
 function brCinOut(){DAY.ghost=false;if(CIN.glb){CIN.glb=false;map.setProjection({type:'mercator'})}HK=1;S.yf=YMAX;map.setPaintProperty('cin2d','circle-opacity',0);$('#cinC').style.opacity=0;map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cglow','circle-opacity',.5);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));setYear(YMAX);updateCells(true);map.setPaintProperty('cell3d','fill-extrusion-height',hExpr())}
-function brCam(sc,dur=2600){const m=MQ.matches,W=innerWidth,H=innerHeight,sh=sc.show||[],has=(...a)=>a.some(x=>sh.includes(x));let k=sc.cam;if(!k)return;if(k==='end'){const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));map.flyTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12,duration:3000,essential:true});return}
+function brCam(sc,dur=2600){const m=MQ.matches,W=innerWidth,H=innerHeight,sh=sc.show||[],has=(...a)=>a.some(x=>sh.includes(x));let k=sc.cam;if(!k)return;if(k==='end'){const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));map.flyTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12,duration:3000/spd.v,essential:true});return}
  const L=!m&&has('#rail')?396:0,R=!m?(has('#drawer')?412:has('#lensP','#gear','#walkP')?390:0):0,off=m&&(has('#drawer','#lensP','#gear','#walkP')||has('#rail')&&sc.st.sheet==='half')?-H*.14:0;
- map.flyTo({center:k.c,zoom:k.z-(m?(k.z<12.6?1.05:.6):0)+(W>1700&&k.z<12?.25:0),pitch:k.p,bearing:k.b,offset:[(L-R)/2,off],duration:dur,curve:1.25,easing:EZ,essential:true})}
+ map.flyTo({center:k.c,zoom:k.z-(m?(k.z<12.6?1.05:.6):0)+(W>1700&&k.z<12?.25:0),pitch:k.p,bearing:k.b,offset:[(L-R)/2,off],duration:dur/spd.v,curve:1.25,easing:EZ,essential:true})}
 function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;map.stop();brVid(sc);
  const mo=!!(was&&was.day&&sc.day);if(!mo)brReset();if(was&&was.cin&&!sc.cin)brCinOut();
  document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));
  if(sc.cin){try{tState({year:YMAX})}catch(e){}brLS(BRLS);CIN.p=0;CIN.cap=-1;CIN.hk=CIN.hy=-1;HK=.001;try{map.setProjection({type:'globe'});CIN.glb=true}catch(e){}cinFrame(0)}
  else{if(!mo){try{tState({year:sc.year?sc.year[0]:YMAX,...(sc.st||{})})}catch(e){console.warn(e)}map.stop();if(!sc.film)brLS(sc.ls||BRLS)}
   if(sc.day)brDay(sc);else if(sc.film!=null)playFilm('seoul',sc.film);else brCam(sc);
-  if(sc.flow)ensureFlow().then(()=>{if(BR.sc!==sc||!S.sel)return;fday='s';renderDrawer();startFlow(S.sel);if(FA)Object.assign(FA,{h0:9,hm:900})});
+  if(sc.flow)ensureFlow().then(()=>{if(BR.sc!==sc||!S.sel)return;fday='s';renderDrawer();startFlow(S.sel);if(FA)Object.assign(FA,{h0:9,hm:900/spd.v})});
   if(sc.area)brArea(sc);if(sc.cmp)Promise.all(sc.cmp.map(measure)).then(L=>{if(BR.sc!==sc)return;CMP.splice(0,9,...L.map(R=>({A:R.A,R,n:R.n})));cmpOpen();$('#cmpP').classList.add('bshow');document.activeElement?.blur()}).catch(()=>{});if(sc.deck)brDeck(1);
   if(sc.heat){heatDay='s';heatH=6;heatT=0;heatPlay=BR.play}
   if(sc.ind!=null)document.querySelector(`#indBox [data-i="${sc.ind}"]`)?.click();
@@ -3033,9 +3038,9 @@ function brCap(sc){const el=$('#cinT');el.classList.remove('show');el.className=
 // 구역 재기: 실제로 지도를 누른 것과 같은 길로 연다
 function brArea(sc){arEnter();AR.r=sc.area.r;arSet(sc.area);document.querySelectorAll(sc.show.join()).forEach(e=>e.classList.add('bshow'))}
 // 장표: 연무장길을 재서 실제로 받은 파일의 앞 여섯 장을 두 줄로 천천히 올린다
-function brDeck(on){let v=$('#brD');if(!v){if(!on)return;v=document.createElement('div');v.id='brD';v.setAttribute('aria-hidden','true');$('#cin').prepend(v)}v.classList.toggle('on',!!on);if(on){v.innerHTML=`<div>${Array.from({length:6},(_,i)=>`<img src="intro/deck/${i+1}.webp" alt="" width="1200" height="675">`).join('')}</div>`;v.firstChild.style.animationDuration=BR.sc.d+'s'}}
+function brDeck(on){let v=$('#brD');if(!v){if(!on)return;v=document.createElement('div');v.id='brD';v.setAttribute('aria-hidden','true');$('#cin').prepend(v)}v.classList.toggle('on',!!on);if(on){v.innerHTML=`<div>${Array.from({length:6},(_,i)=>`<img src="intro/deck/${i+1}.webp" alt="" width="1200" height="675">`).join('')}</div>`;v.firstChild.style.animationDuration=BR.sc.d+'s';v.firstChild.getAnimations().forEach(a=>a.playbackRate=spd.v)}}
 const brNext=()=>brGo(BR.i+1);
-function brTick(dt){const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
+function brTick(dt){dt*=spd.v;const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
   else{if(sc.day&&DAY.on){DAY.h=Math.min(28.9,DAY.h+dt*sc.day.v);dayFrame()}
    if(sc.year){const u=Math.max(0,Math.min(1,(BR.t-1)/(sc.d-2.4))),n=performance.now();if(n-BR.lt>80||u===1&&S.yf!==YMAX){BR.lt=n;S.yf=sc.year[0]+(sc.year[1]-sc.year[0])*u;syncTime();updateCells(u===1)}}
    if(sc.type){const q=$('#q'),n=Math.min(sc.type.length,Math.floor(BR.t/.35));if(q.value.length!==n){q.value=sc.type.slice(0,n);doSearch()}}
@@ -3053,7 +3058,7 @@ const brFirst=()=>{try{return !localStorage.getItem('cfm-brief')}catch(e){return
 
 // 정밀 모형에서 찍어 둔 영상. 지도 위에 덮어 틀고, 장면이 바뀌면 걷는다
 function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=document.createElement('div');v.id='brV';$('#cin').prepend(v)}
- v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
+ v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);e.defaultPlaybackRate=e.playbackRate=spd.v;void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
  setTimeout(()=>old.forEach(e=>{e.pause();e.remove()}),900)}
 const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
 function brVidPre(){['in','walk','day','city'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
