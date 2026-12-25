@@ -15,8 +15,8 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 <button id="ok">열기</button><p id="e" role="alert"></p>
 <p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form>
 <script>
-(()=>{const S="JT/UEMTuZdKIg1K+smdIpg==",V="Ysdf229bNZ4Y3F1Y",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=806a25a4f6').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="Kdm0MWSTwwcaoTEJyTOykw==",V="6X/RLNqeWAuGBu1t",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=b7b6f63cea').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
