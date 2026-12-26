@@ -17,8 +17,8 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 <button id="b">열기</button><p id="e" role="alert"></p>
 <p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form>
 <script>
-(()=>{const S="4DNcza7PgYLsfbmWHT2Cwg==",V="d0sMuHrkxfgf0yi4",K="5v9YRXZibZdZ0z2yfMmBsZh3YqXgR1fdYNDvrx5jyI7hFvmFE3H3aWZwGUhNPN4p",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=9c24a5bf44').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="AUNU2IqbPu8OUpMsRxzjLA==",V="rc1DLNH+VM6ayFW5",K="TJGyWGjTmFbaPlSZJUEonDdoYpkQ7GqVkgClXWYYcaGs52WSfzIQZuPA2ft5Iu9E",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=acc137fa42').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 // 앱 열쇠로 화면을 풀어 이 자리에 편다. 비밀번호는 저장하지 않고, 열쇠만 이 창이 닫힐 때까지 둔다(폰은 뒤에 둔 창을 자주 다시 읽는다)
 async function show(raw){
  const c=new Uint8Array(await load()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),
