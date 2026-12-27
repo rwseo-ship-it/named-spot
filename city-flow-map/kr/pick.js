@@ -1,0 +1,34 @@
+// 도시 고르기 창. 서울 지도(city-flow-map/)와 전국 지도(city-flow-map/kr/)가 같이 쓴다. 사용: cfmPick.open({base, now, go})
+(()=>{
+const css=`.cp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(5,11,13,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.cp[hidden]{display:none}
+.cp *{box-sizing:border-box}.cpb{width:min(880px,100%);height:min(640px,100%);display:flex;flex-direction:column;background:#0F1B1E;color:#E6EEEC;border:1px solid rgba(214,236,232,.14);border-radius:20px;box-shadow:0 20px 56px rgba(0,0,0,.55);overflow:hidden}
+.cph{display:flex;align-items:center;gap:12px;padding:16px 18px 12px}.cph h2{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.02em;flex:1}.cph button{width:44px;height:44px;border-radius:11px;font-size:22px;color:#A9BAB8}.cph button:hover{background:#16262A}
+.cpq{margin:0 18px 12px;height:46px;border-radius:12px;border:1px solid #26393D;background:#16262A;padding:0 14px;font-size:16px;color:inherit;width:calc(100% - 36px)}.cpq:focus{outline:2px solid #FF6A3C;outline-offset:0}
+.cpm{flex:1;min-height:0;display:grid;grid-template-columns:148px minmax(0,1fr);border-top:1px solid #1C2D31}.cps{overflow-y:auto;padding:10px;border-right:1px solid #1C2D31;display:flex;flex-direction:column;gap:2px}
+.cps button{flex:none;height:42px;padding:0 12px;border-radius:9px;text-align:left;font-weight:600;font-size:15px;color:#A9BAB8}.cps button:hover{color:#E6EEEC;background:#16262A}.cps button[aria-pressed=true]{background:#E6EEEC;color:#0F1B1E}
+.cpg{overflow-y:auto;padding:14px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px;align-content:start}.cpg p{grid-column:1/-1;margin:2px 2px 4px;color:#A9BAB8;font-size:13.5px;line-height:1.5}
+.cpg button{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:62px;padding:9px 13px;border-radius:12px;text-align:left;background:#16262A;border:1px solid #26393D}.cpg button:hover,.cpg button:focus-visible{border-color:#3FC3B4}.cpg button[aria-current=true]{border-color:#FF6A3C}.cpg b{font-size:15.5px;line-height:1.2}.cpg small{font-size:12.5px;line-height:1.2;color:#A9BAB8}.cpg .all{grid-column:1/-1}
+@media(max-width:760px){.cp{padding:0;place-items:end stretch}.cpb{height:88dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}.cpm{grid-template-columns:92px minmax(0,1fr)}.cps{padding:8px 6px}.cps button{padding:0 10px;height:44px}.cpg{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));padding:12px}}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('ko-KR');
+const SD=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'],METRO=new Set(['부산','대구','인천','광주','대전','울산']);
+let el,N=null,NP=null,sd='서울',opt={},last;
+// 고르는 단위: 특별·광역시는 전체와 구군, 도는 시와 군(구가 나뉜 시는 한 도시로 묶고 구도 따로)
+function zones(n){const M=new Map(),add=(id,s,name,z,sub)=>{let o=M.get(id);if(!o)M.set(id,o={id,sd:s,name,sub,ks:[],a:[0,0,0,0],n:[0,0,0,0],f:[0,0,0,0]});o.ks.push(z[0]);for(const [k,i] of [['a',7],['f',8],['n',9]])z[i].forEach((v,y)=>o[k][y]+=v)};
+ for(const z of n.z){const [,s,ct,gu]=z;if(METRO.has(s)){add(s,s,s+' 전체',z,'all');add(`${s} ${ct}`,s,ct,z)}else if(s==='세종')add('세종',s,'세종시',z);else{add(`${s} ${ct}`,s,ct,z);if(ct!==gu)add(`${s} ${ct} ${gu}`,s,gu,z,ct)}}return M}
+function load(base){if(!NP)NP=fetch(base+'kr/d/nat.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{N=d;N.zones=zones(d);return N}).catch(e=>{NP=null;throw e});return NP}
+const card=o=>`<button data-z="${esc(o.id)}" class="${o.sub==='all'?'all':''}" aria-current="${o.id===opt.now}"><b>${esc(o.sub&&o.sub!=='all'?`${o.sub} ${o.name}`:o.name)}</b><small>독립 가게 ${nf(o.a[3])}곳</small></button>`;
+function draw(){const q=el.querySelector('.cpq').value.trim().replace(/\s+/g,''),g=el.querySelector('.cpg');el.querySelectorAll('.cps button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.s===sd));
+ const seoul='<button class="all" data-z="서울"><b>서울 전체</b><small>26년 기록, 유동인구와 매출까지</small></button>';
+ if(!N&&!(sd==='서울'&&!q)){g.innerHTML='<p>지역 목록을 불러오는 중입니다.</p>';return}
+ if(q){const L=[...N.zones.values()].filter(o=>(o.sd+(o.sub==='all'?'':o.sub||'')+o.name).replace(/\s/g,'').includes(q)||(o.sd+o.name).replace(/\s/g,'').includes(q)).slice(0,60);g.innerHTML=(/^서울/.test(q)?seoul:'')+L.map(card).join('')||'<p>찾는 지역이 없습니다. 전주, 해운대, 강릉처럼 시나 구, 군 이름으로 찾아 주세요.</p>';return}
+ if(sd==='서울'){g.innerHTML=seoul+'<p>서울은 구를 나누지 않고 한 번에 엽니다. 다른 시도는 왼쪽에서 고릅니다.</p>';return}
+ const L=[...N.zones.values()].filter(o=>o.sd===sd),A=L.filter(o=>o.sub==='all'),B=L.filter(o=>o.sub!=='all').sort((a,b)=>b.a[3]-a[3]||b.a[3]-a.a[3]);g.innerHTML=A.concat(B).map(card).join('');g.scrollTop=0}
+function make(){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);el=document.createElement('div');el.className='cp';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','도시 고르기');
+ el.innerHTML=`<div class="cpb"><div class="cph"><h2>어느 도시를 볼까요</h2><button class="cpx" aria-label="닫기">×</button></div><input class="cpq" type="search" placeholder="시, 군, 구 이름으로 찾기" aria-label="지역 이름으로 찾기" autocomplete="off"><div class="cpm"><div class="cps" role="group" aria-label="시도">${SD.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><div class="cpg" aria-live="polite"></div></div></div>`;document.body.appendChild(el);
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.cpx'))return close();const s=e.target.closest('[data-s]');if(s){sd=s.dataset.s;el.querySelector('.cpq').value='';return draw()}const z=e.target.closest('[data-z]');if(z){close();opt.go(z.dataset.z)}});
+ el.querySelector('.cpq').addEventListener('input',draw);
+ el.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close();else if(e.key==='Enter'&&e.target.classList.contains('cpq')){const b=el.querySelector('.cpg [data-z]');if(b&&e.target.value.trim())b.click()}else if(e.key==='Tab'){const F=[...el.querySelectorAll('button,input')],a=document.activeElement;if(e.shiftKey&&a===F[0]){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&a===F[F.length-1]){e.preventDefault();F[0].focus()}}})}
+function close(){el.hidden=true;if(last&&last.focus)last.focus()}
+function open(o){opt=o;if(!el)make();last=document.activeElement;sd=o.sd||(o.now||'서울').split(' ')[0];if(!SD.includes(sd))sd='서울';el.querySelector('.cpq').value='';el.hidden=false;draw();load(o.base).then(draw).catch(()=>{el.querySelector('.cpg').innerHTML='<p>지역 목록을 받지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'});const b=el.querySelector('.cps [aria-pressed=true]');b&&b.scrollIntoView({block:'nearest'});if(matchMedia('(pointer:fine)').matches)el.querySelector('.cpq').focus()}
+window.cfmPick={open,load,zones};
+})();

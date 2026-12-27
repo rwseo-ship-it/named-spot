@@ -7,9 +7,9 @@
 <title>CITY FLOW MAP</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798300650">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798366554">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798300650">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798366554">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1002,6 +1002,12 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .dbrief{width:calc(100% - 32px);background:var(--raised);color:var(--ink);cursor:pointer;margin-bottom:8px;text-align:left}.dbrief b{color:var(--accent)}
 #mapctl #briefBtn[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 @media (prefers-reduced-motion:reduce){#bfilm{animation:none}}
+
+/* 도시 바꾸기 */
+.citybtn{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;margin:0 16px 10px;height:44px;padding:0 6px 0 14px;border-radius:12px;background:var(--sunk);box-shadow:0 0 0 1px var(--line);cursor:pointer;color:var(--ink2);font:500 13px/1 var(--font)}
+.citybtn b{font:700 16px/1 var(--font);color:var(--ink);margin-left:6px}.citybtn em{font:600 12.5px/1 var(--font);color:#1B0C06;background:var(--accent);padding:10px 12px;border-radius:9px;white-space:nowrap}.citybtn:hover em{filter:brightness(1.08)}.citybtn.wait{opacity:.6}
+.mtop .citybtn{margin:0;height:38px;padding:0 10px;border-radius:11px;gap:0}.mtop .citybtn span{font-size:0}.mtop .citybtn b{font-size:14px;margin:0}.mtop .citybtn em{display:none}.mtop .citybtn b:after{content:"";display:inline-block;width:6px;height:6px;border:solid var(--ink2);border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:6px}
+.mtop .sres{left:-114px}
 </style>
 </head>
 <body>
@@ -1090,7 +1096,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798300650';
+const VER='1798366554';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -2289,6 +2295,7 @@ function tSteps(){const mob=MQ.matches,c=tCell(),cn=c?nameOf(c):'';const nl=litN
  {ch:0,big:1,dim:.55,st:{cam:'seoul',year:YMAX},h:'기사가 나면 이미 늦습니다',x:'성수, 연남, 을지로. 우리가 "뜬다"고 말할 즈음이면 임대료는 이미 올랐고 좋은 1층은 남아 있지 않습니다. 그런데 동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게가 자리를 지킵니다.<br><br>이 지도는 그 먼저 오는 신호를 서울시 음식점 인허가 기록에서 찾아 보여 줍니다. 판단은 기획자가 합니다. 지도는 어디부터 걸어 볼지 좁혀 주는 역할입니다.'},
  {ch:1,big:1,dim:.55,st:{cam:'seoul',year:YMAX},h:'세 가지만 기억하시면 됩니다',html:`<div class="tgrid"><div><b>1</b><h5>시간 여행</h5><p>2000년부터 지금까지 동네마다 독립 가게가 어떻게 늘고 줄었는지 기둥으로 돌려 봅니다.</p></div><div><b>2</b><h5>먼저 오는 신호</h5><p>4년 사이 서울 안 몫이 1.5배 넘게 커진 골목에 주황 테두리가 켜집니다. 지금 ${nl}곳입니다.</p></div><div><b>3</b><h5>기획자 판정</h5><p>신호가 진짜인지는 걸어 본 사람이 정합니다. 판정과 리뷰가 지도에 쌓입니다.</p></div></div>`},
  {ch:2,dim:.18,st:{cam:'seoul',year:YMAX},t:'#map',area:1,k:'지도',h:'기둥 하나가 300m 골목 한 칸입니다',x:`서울을 300m 칸 ${cells.length.toLocaleString()}개로 나눴습니다. 기둥 높이는 그해 영업 중인 독립 취향 가게 수입니다. 카페, 양식, 일식, 이국 음식, 감성주점처럼 동네 색을 만드는 가게만 세고 프랜차이즈는 뺐습니다.`},
+ {ch:2,st:{cam:'seoul',year:YMAX,sheet:'peek'},t:'#cityBtn',pad:4,k:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',x:'누르면 도시 고르는 창이 뜹니다. 고른 도시의 가게와 건물만 불러와 같은 기둥으로 세웁니다. 서울 밖은 2021년부터 네 번치 자료이고, 사람 흐름과 카드 매출은 서울에만 있습니다.'},
  {ch:2,st:{cam:'seoul',year:2000},t:'.timebar',pos:'t',k:'타임바',h:'26년을 1분 안에 돌려 봅니다',x:'아래 막대는 해마다 서울에서 새로 문을 연 독립 가게 수입니다. 지금 2000년으로 돌려 두었습니다. 다음을 누르면 재생해 보겠습니다.'},
  {ch:2,st:{cam:'seoul',year:2000,play:4},t:'#pp',pad:8,pos:'t',k:'재생 버튼',h:'재생하면 기둥이 자라고 꺼집니다',x:'홍대에서 연남·망원으로, 건대 앞에서 성수로 기둥이 옮겨 가는 게 보입니다. 옆의 1x 2x 4x로 속도를 바꾸고, 막대를 끌면 원하는 해로 바로 갑니다. 키보드 화살표로 한 해씩 넘겨도 됩니다.'},
  {ch:2,dim:.2,st:{cam:'seoul',year:YMAX},t:'#map',area:1,k:'신호',h:'주황 테두리가 신호가 켜진 칸입니다',x:`4년 전보다 서울 안에서 차지하는 몫이 1.5배 넘게 커진 골목입니다. 지금 가게가 10곳 넘고, 프랜차이즈가 25% 이하이고, 문 닫는 가게가 여는 가게보다 적어야 켜집니다. ${YMAX}년 지금 ${nl}곳이 켜져 있습니다.`},
@@ -2381,7 +2388,7 @@ function mobInit(){if(!MQ.matches||$('#mtop'))return;const b=document.body;
  const t=document.createElement('div');t.id='mtop';t.className='mtop float';const mk=document.querySelector('#rail .brand .mark');
  if(mk){const m2=mk.cloneNode(true);m2.setAttribute('role','button');m2.setAttribute('aria-label','서울 전체 보기');m2.tabIndex=0;m2.onclick=()=>{setSheet('peek');$('#zall').click()};t.appendChild(m2)}
  const sr=document.querySelector('#rail .search');if(sr)t.appendChild(sr);b.appendChild(t);
- const mvHelp=()=>{const hb=document.querySelector('.helpb');if(hb&&hb.parentNode!==t){hb.textContent='?';t.appendChild(hb)}};mvHelp();setTimeout(mvHelp,800);setTimeout(mvHelp,3000);
+ const mvHelp=()=>{const hb=document.querySelector('.helpb');if(hb&&hb.parentNode!==t){hb.textContent='?';t.appendChild(hb)}};mvHelp();setTimeout(mvHelp,800);setTimeout(mvHelp,3000);addCity();
  $('#q').addEventListener('focus',()=>setSheet('peek'));
  const rail=$('#rail'),hd=document.createElement('div');hd.className='shandle';hd.setAttribute('role','button');hd.tabIndex=0;hd.setAttribute('aria-label','목록 올리기·내리기');rail.insertBefore(hd,rail.firstChild);
  const RH=()=>({peek:86,half:innerHeight*.52,full:innerHeight-70});
@@ -2394,7 +2401,7 @@ function mobInit(){if(!MQ.matches||$('#mtop'))return;const b=document.body;
  setSheet('peek');MQ.addEventListener('change',()=>location.reload())}
 function setRailMin(v){if(MQ.matches){setSheet(v?'peek':(RS==='peek'?'half':RS));return}document.body.classList.toggle('railmin',v);const t=$('#railTog');t.setAttribute('aria-expanded',!v);t.textContent=v?'목록 펼치기':'목록 접기'}
 $('#railTog').onclick=()=>setRailMin(!document.body.classList.contains('railmin'));
-if(innerWidth<=760)setRailMin(true);mobInit();
+if(innerWidth<=760)setRailMin(true);mobInit();addCity();
 $('#nav').addEventListener('click',()=>{if(document.body.classList.contains('railmin'))setRailMin(false)},true);
 if(innerWidth<=760||innerHeight<=500||matchMedia('(pointer:coarse)').matches)$('#q').placeholder='동네, 역, 가게, 주소';
 if(matchMedia('(pointer:coarse)').matches){const hl=document.querySelector('.timebar .hl');if(hl)hl.textContent='막대를 끌어 연도를 바꿉니다. 두 손가락으로 돌리거나 기울이면 3D로 봅니다.'}
@@ -3137,6 +3144,7 @@ const gCell=t=>{const c=brCell(CINSPOT);openCell(c,t);flyCell(c)};
 const ONB=[
  {v:'about',k:'이 지도는',h:'다음 성수, 다음 홍대를 먼저 알아보기 위한 지도입니다',p:'동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게는 자리를 지킵니다. 서울시 음식점 인허가 26년치에 유동인구, 매출, 땅값을 겹쳐 그 변화를 보여 드리고 기획자의 해석을 더했습니다.',b:['전체 소개 보기',()=>cinStart(true)],b2:['단추 하나씩 배우기',()=>startTour()]},
  {v:'col',k:'기둥과 신호',h:'기둥은 동네의 독립 가게 수입니다',p:'서울을 300m 칸으로 나누고 그해 영업 중인 독립 가게 수를 높이로 세웠습니다. 프랜차이즈는 빼고 카페, 양식, 일식, 와인바처럼 동네 색을 만드는 업종만 셉니다. 주황 테두리는 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 칸입니다. 이것을 신호가 켜졌다고 부릅니다.',b:['신호 켜진 후보 보기',()=>{setPane('today');if(MQ.matches)setSheet('full');setTimeout(()=>$('#cand')?.scrollIntoView({behavior:RM?'auto':'smooth'}),250)}]},
+ {v:'city',k:'도시 바꾸기',h:'서울 밖 231개 시군구도 같은 지도로 봅니다',p:'도시 바꾸기를 누르고 광역시의 구나 도의 시군을 고르면 그 도시의 가게와 건물만 불러옵니다. 기둥, 신호, 건물의 층별 쓰임, 구역 재기를 그대로 씁니다. 서울 밖은 2021년부터 네 번치 자료라 26년 흐름과 유동인구, 매출은 나오지 않습니다.',b:['도시 고르기',()=>cityOpen()],b2:['전국 지도 열기',()=>{location.href='kr/'}]},
  {v:'time',k:'시간 돌리기',h:'아래 타임바로 2000년부터 지금까지 돌려 봅니다',p:'막대를 끌거나 재생 단추를 누르면 기둥과 모든 레이어가 그해 모습으로 함께 바뀝니다. 홍대에서 연남과 망원으로, 건대 앞에서 성수로 기둥이 옮겨 가는 것이 보입니다. 키보드 화살표로 한 해씩 넘길 수도 있습니다.',b:['재생해 보기',()=>{$('#zall').click();setYear(YMIN);setTimeout(()=>setPlay(true),500)}]},
  {v:'find',k:'검색',h:'부르던 이름으로 찾습니다',p:'동네 이름과 별명은 물론 지하철역, 길, 장소, 가게 이름까지 알아듣습니다. 연무장길처럼 길을 고르면 그 길이 지도에서 빛나고, 주소를 넣으면 그 건물이 열립니다.',b:['검색해 보기',()=>{const q=$('#q');q.value='연무장길';ensureFind().then(doSearch).catch(()=>{});q.focus();doSearch()}]},
  {v:'page',k:'동네 페이지',h:'칸을 누르면 그 동네 보고서가 열립니다',p:'기획자가 쓴 이야기, 사람들이 어디서 오는지, 업종과 매출, 비슷하게 컸던 과거 동네까지 다섯 탭에 나눠 담았습니다. 링크 복사를 누르면 보던 탭 그대로 동료에게 보낼 수 있습니다.',b:['성수 페이지 열기',()=>gCell('story')]},
@@ -3162,6 +3170,12 @@ function drawOnb(i){onbI=Math.max(0,Math.min(ONB.length-1,i));const s=ONB[onbI],
 function addHelp(){const b=document.createElement('button');b.className='helpb';b.textContent='사용법';b.setAttribute('aria-label','사용법 보기');b.onclick=()=>showOnb();const br=document.querySelector('#rail .brand');if(br)br.appendChild(b)}
 function closeOnb(){$('#onb').hidden=true}
 document.addEventListener('keydown',e=>{const o=$('#onb');if(o&&!o.hidden){if(e.key==='Escape')closeOnb();else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();drawOnb(onbI+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();drawOnb(onbI-1)}else if(e.key==='Tab'){const F=[...o.querySelectorAll('button')].filter(b=>!b.hidden),a=document.activeElement;if(e.shiftKey&&a===F[0]){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&a===F[F.length-1]){e.preventDefault();F[0].focus()}}e.stopPropagation()}},true);
+// ---------------------------------------------------------------- 도시 바꾸기: 서울 밖은 kr/ 지도로 간다. 고르는 창(kr/pick.js)은 두 지도가 같이 쓴다
+let cityP=null;
+function cityOpen(){const b=$('#cityBtn');if(b)b.classList.add('wait');cityP=cityP||new Promise((r,j)=>{const s=document.createElement('script');s.src='kr/pick.js?v='+VER;s.onload=r;s.onerror=()=>{cityP=null;s.remove();j(new Error('pick'))};document.head.append(s)});
+ return cityP.then(()=>cfmPick.open({base:'',now:'서울',sd:'서울',go:id=>{if(id!=='서울')location.href='kr/#r='+encodeURIComponent(id).replace(/%20/g,'+')}})).catch(()=>{const e=$('#cityBtn em');if(e){e.textContent='다시 누르기';setTimeout(()=>e.textContent='도시 바꾸기',2500)}}).finally(()=>b&&b.classList.remove('wait'))}
+function addCity(){if($('#cityBtn'))return;const b=document.createElement('button');b.id='cityBtn';b.className='citybtn';b.setAttribute('aria-label','도시 바꾸기. 지금은 서울');b.innerHTML='<span>보는 곳 <b>서울</b></span><em>도시 바꾸기</em>';b.onclick=cityOpen;
+ const t=$('#mtop'),br=document.querySelector('#rail .brand');if(MQ.matches&&t){const q=t.querySelector('.search');t.insertBefore(b,q)}else if(br)br.after(b)}
 // ---------------------------------------------------------------- 여는 장면: 우주 → 서울 2D → 기둥이 서는 3D → 골목 안 → 서울 전체
 const CIN={on:false,t0:0,keep:null,raf:0};
 const pch=(T,V,t)=>{const n=T.length;if(t<=T[0])return V[0];if(t>=T[n-1])return V[n-1];let i=0;while(t>T[i+1])i++;const d=k=>(V[k+1]-V[k])/(T[k+1]-T[k]),m=k=>{if(k<=0||k>=n-1)return 0;const a=d(k-1),b=d(k);return a*b<=0?0:2*a*b/(a+b)};const h=T[i+1]-T[i],s=(t-T[i])/h,s2=s*s,s3=s2*s;return (2*s3-3*s2+1)*V[i]+(s3-2*s2+s)*h*m(i)+(-2*s3+3*s2)*V[i+1]+(s3-s2)*h*m(i+1)};
@@ -3225,7 +3239,7 @@ function cinCard(){if($('#ccard'))return;const n=litN(),el=document.createElemen
 addEventListener('keydown',e=>{if(BR.on){const k=e.key;if(k==='Tab'||((k===' '||k==='Enter')&&e.target.closest?.('#brc')))return;if(k==='Escape')brEnd();else if(k==='ArrowRight')brNext();else if(k==='ArrowLeft')brGo(BR.t>1.6?BR.i:BR.i-1);else if(k===' ')brPlay(!BR.play);e.preventDefault();e.stopImmediatePropagation();return}if(CIN.on){if(['Escape','Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cinEnd()}e.stopImmediatePropagation()}},true);
 // ---------------------------------------------------------------- 전체 소개: 여는 장면에 이어 기능을 하나씩 실제 화면으로 보여 주는 긴 인트로
 const BR={on:false,i:-1,t:0,play:true,L:null,sc:null,w:null};
-const BRCH=['26년','동네와 건물','정밀 모형','신호','서울의 하루','레이어','대상지 분석','답사와 발표','근거'];
+const BRCH=['26년','동네와 건물','정밀 모형','신호','서울의 하루','레이어','대상지 분석','답사와 발표','전국','근거'];
 const BRLS=['cols','bld3','ring'];
 function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb=[127.0,37.548],nLay=document.querySelectorAll('#lensP .lrow').length;
  const DS=MQ.matches?['#dayB']:['#dayP','#dayB'],cell=(tab,d,s,h,p,o={})=>({ch:1,d,pos:'bl',st:{cell:c.id,tab},show:['#drawer'],spot:`#dtabs [data-d=${tab}]`,cam:{c:[c.lon,c.lat],z:15.4,p:60,b:o.b??40},ls:['bld3','ring','cols'],s,h,p,...o});
@@ -3268,9 +3282,11 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  {ch:7,d:8.6,pos:'br',film:2,show:['#pcard'],s:'상권 이야기',h:'회의실에서 바로 틉니다',p:'사진과 그해의 실제 가게 수, 기획자의 해석이 카메라와 함께 움직입니다.'},
  {ch:7,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
  {ch:7,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
- {ch:8,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>건축물대장과 상가정보</b>건물 58만 동의 층별 용도와 가게</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
- {ch:8,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
- {ch:8,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
+ {ch:8,d:9.8,pos:'bl',st:{},vid:'kr',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',p:'부산 해운대구든 전북 전주시든 고르면 그 도시만 불러옵니다. 2021년부터 지금까지 독립 가게가 어디로 모였는지 같은 기둥으로 봅니다.'},
+ {ch:8,d:7.8,pos:'bl',st:{},vid:'kr2',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 전포동',h:'건물과 가게까지 내려갑니다',p:'건물을 누르면 층마다 쓰임과 가게가, 구역을 재면 반경 안의 가게 목록이 나옵니다. 유동인구와 매출은 서울에만 있습니다.'},
+ {ch:9,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>건축물대장과 상가정보</b>건물 58만 동의 층별 용도와 가게</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
+ {ch:9,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
+ {ch:9,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
 function brCell(p){let b=null,d=1e9;for(const c of cells){if(!c.A||(c.A.s[YMAX-Y0]||0)<15)continue;const x=hav([c.lon,c.lat],p);if(x<d){d=x;b=c}}return b||cells[0]}
 // 구역 재기와 비교 장면에 쓰는 세 곳. 여는 장면이 도는 동안 미리 세어 둔다
 const BRAR=[{k:'c',c:[127.0561,37.5432],r:500,n:'성수 연무장길 반경 500m'},{k:'c',c:[126.9236,37.5626],r:500,n:'연남동 반경 500m'},{k:'c',c:[126.9918,37.5662],r:500,n:'을지로3가 반경 500m'}];
@@ -3337,7 +3353,7 @@ function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=docu
  v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);e.defaultPlaybackRate=e.playbackRate=spd.v;void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
  setTimeout(()=>old.forEach(e=>{e.pause();e.remove()}),900)}
 const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
-function brVidPre(){['in','walk','day','city'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
+function brVidPre(){['in','walk','day','city','kr','kr2'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
 
 window.CFM={openBld,BD,bAt,adrFind,ensureAdr,bGet,guide:v=>ONB.find(o=>o.v===v)?.b[1](),setYear,setLens,AR,CMP,arEnter,arExit,arSet,arGhost,measure,still,cmpAdd,cmpOpen,cmpClose,cmpTray,deck,paperMap,ensureFind,doSearch,pick,BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
