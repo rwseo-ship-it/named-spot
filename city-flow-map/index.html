@@ -7,9 +7,9 @@
 <title>CITY FLOW MAP</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798374030">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798375680">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798374030">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798375680">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1127,7 +1127,7 @@ body.brief .buh b{display:block}.drawer.stale #dBody .sec{opacity:.5;transition:
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798374030';
+const VER='1798375680';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -2368,7 +2368,7 @@ function tSteps(){const mob=MQ.matches,c=tCell(),cn=c?nameOf(c):'';const nl=litN
  {ch:0,big:1,dim:.55,st:{cam:'seoul',year:YMAX},h:'기사가 나면 이미 늦습니다',x:'성수, 연남, 을지로. 우리가 "뜬다"고 말할 즈음이면 임대료는 이미 올랐고 좋은 1층은 남아 있지 않습니다. 그런데 동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게가 자리를 지킵니다.<br><br>이 지도는 그 먼저 오는 신호를 서울시 음식점 인허가 기록에서 찾아 보여 줍니다. 판단은 기획자가 합니다. 지도는 어디부터 걸어 볼지 좁혀 주는 역할입니다.'},
  {ch:1,big:1,dim:.55,st:{cam:'seoul',year:YMAX},h:'세 가지만 기억하시면 됩니다',html:`<div class="tgrid"><div><b>1</b><h5>시간 여행</h5><p>2000년부터 지금까지 동네마다 독립 가게가 어떻게 늘고 줄었는지 기둥으로 돌려 봅니다.</p></div><div><b>2</b><h5>먼저 오는 신호</h5><p>4년 사이 서울 안 몫이 1.5배 넘게 커진 골목에 주황 테두리가 켜집니다. 지금 ${nl}곳입니다.</p></div><div><b>3</b><h5>기획자 판정</h5><p>신호가 진짜인지는 걸어 본 사람이 정합니다. 판정과 리뷰가 지도에 쌓입니다.</p></div></div>`},
  {ch:2,dim:.18,st:{cam:'seoul',year:YMAX},t:'#map',area:1,k:'지도',h:'기둥 하나가 300m 골목 한 칸입니다',x:`서울을 300m 칸 ${cells.length.toLocaleString()}개로 나눴습니다. 기둥 높이는 그해 영업 중인 독립 취향 가게 수입니다. 카페, 양식, 일식, 이국 음식, 감성주점처럼 동네 색을 만드는 가게만 세고 프랜차이즈는 뺐습니다.`},
- {ch:2,st:{cam:'seoul',year:YMAX,sheet:'peek'},t:'#cityBtn',pad:4,k:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',x:'누르면 도시 고르는 창이 뜹니다. 고른 도시의 가게와 건물만 불러와 같은 기둥으로 세웁니다. 서울 밖은 2021년부터 네 번치 자료이고, 사람 흐름과 카드 매출은 서울에만 있습니다.'},
+ {ch:2,st:{cam:'seoul',year:YMAX,sheet:'peek'},t:'#cityBtn',pad:4,k:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',x:'누르면 도시 고르는 창이 뜹니다. 고른 도시의 가게와 건물만 불러와 같은 기둥으로 세웁니다. 버퍼, 장표, 답사 코스, 3D 모형도 그대로 씁니다. 서울 밖은 2021년부터 네 번치 자료이고, 사람 흐름과 카드 매출은 서울에만 있습니다.'},
  {ch:2,st:{cam:'seoul',year:2000},t:'.timebar',pos:'t',k:'타임바',h:'26년을 1분 안에 돌려 봅니다',x:'아래 막대는 해마다 서울에서 새로 문을 연 독립 가게 수입니다. 지금 2000년으로 돌려 두었습니다. 다음을 누르면 재생해 보겠습니다.'},
  {ch:2,st:{cam:'seoul',year:2000,play:4},t:'#pp',pad:8,pos:'t',k:'재생 버튼',h:'재생하면 기둥이 자라고 꺼집니다',x:'홍대에서 연남·망원으로, 건대 앞에서 성수로 기둥이 옮겨 가는 게 보입니다. 옆의 1x 2x 4x로 속도를 바꾸고, 막대를 끌면 원하는 해로 바로 갑니다. 키보드 화살표로 한 해씩 넘겨도 됩니다.'},
  {ch:2,dim:.2,st:{cam:'seoul',year:YMAX},t:'#map',area:1,k:'신호',h:'주황 테두리가 신호가 켜진 칸입니다',x:`4년 전보다 서울 안에서 차지하는 몫이 1.5배 넘게 커진 골목입니다. 지금 가게가 10곳 넘고, 프랜차이즈가 25% 이하이고, 문 닫는 가게가 여는 가게보다 적어야 켜집니다. ${YMAX}년 지금 ${nl}곳이 켜져 있습니다.`},
@@ -3333,7 +3333,7 @@ const gCell=t=>{const c=brCell(CINSPOT);openCell(c,t);flyCell(c)};
 const ONB=[
  {v:'about',k:'이 지도는',h:'다음 성수, 다음 홍대를 먼저 알아보기 위한 지도입니다',p:'동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게는 자리를 지킵니다. 서울시 음식점 인허가 26년치에 유동인구, 매출, 땅값을 겹쳐 그 변화를 보여 드리고 기획자의 해석을 더했습니다.',b:['전체 소개 보기',()=>cinStart(true)],b2:['단추 하나씩 배우기',()=>startTour()]},
  {v:'col',k:'기둥과 신호',h:'기둥은 동네의 독립 가게 수입니다',p:'서울을 300m 칸으로 나누고 그해 영업 중인 독립 가게 수를 높이로 세웠습니다. 프랜차이즈는 빼고 카페, 양식, 일식, 와인바처럼 동네 색을 만드는 업종만 셉니다. 주황 테두리는 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 칸입니다. 이것을 신호가 켜졌다고 부릅니다.',b:['신호 켜진 후보 보기',()=>{setPane('today');if(MQ.matches)setSheet('full');setTimeout(()=>$('#cand')?.scrollIntoView({behavior:RM?'auto':'smooth'}),250)}]},
- {v:'city',k:'도시 바꾸기',h:'서울 밖 231개 시군구도 같은 지도로 봅니다',p:'도시 바꾸기를 누르고 광역시의 구나 도의 시군을 고르면 그 도시의 가게와 건물만 불러옵니다. 기둥, 신호, 건물의 층별 쓰임, 반경 재기를 그대로 씁니다. 서울 밖은 2021년부터 네 번치 자료라 26년 흐름과 유동인구, 매출은 나오지 않습니다.',b:['도시 고르기',()=>cityOpen()],b2:['전국 지도 열기',()=>{location.href='kr/'}]},
+ {v:'city',k:'도시 바꾸기',h:'서울 밖 231개 시군구도 같은 지도로 봅니다',p:'도시 바꾸기를 누르고 광역시의 구나 도의 시군을 고르면 그 도시의 가게와 건물만 불러옵니다. 기둥과 신호, 건물의 층별 쓰임을 보고, 버퍼를 놓아 바탕색과 가게 점을 켜고 끄며 이미지와 장표로 받습니다. 답사 코스를 짜고, 고른 자리를 3D 모형으로 세워 골목을 걸어 볼 수도 있습니다. 서울 밖은 2021년부터 네 번치 자료라 26년 흐름과 유동인구, 매출은 나오지 않습니다.',b:['도시 고르기',()=>cityOpen()],b2:['전국 지도 열기',()=>{location.href='kr/'}]},
  {v:'time',k:'시간 돌리기',h:'아래 타임바로 2000년부터 지금까지 돌려 봅니다',p:'막대를 끌거나 재생 단추를 누르면 기둥과 모든 레이어가 그해 모습으로 함께 바뀝니다. 홍대에서 연남과 망원으로, 건대 앞에서 성수로 기둥이 옮겨 가는 것이 보입니다. 키보드 화살표로 한 해씩 넘길 수도 있습니다.',b:['재생해 보기',()=>{$('#zall').click();setYear(YMIN);setTimeout(()=>setPlay(true),500)}]},
  {v:'find',k:'검색',h:'부르던 이름으로 찾습니다',p:'동네 이름과 별명은 물론 지하철역, 길, 장소, 가게 이름까지 알아듣습니다. 연무장길처럼 길을 고르면 그 길이 지도에서 빛나고, 주소를 넣으면 그 건물이 열립니다.',b:['검색해 보기',()=>{const q=$('#q');q.value='연무장길';ensureFind().then(doSearch).catch(()=>{});q.focus();doSearch()}]},
  {v:'page',k:'동네 페이지',h:'칸을 누르면 그 동네 보고서가 열립니다',p:'기획자가 쓴 이야기, 사람들이 어디서 오는지, 업종과 매출, 비슷하게 컸던 과거 동네까지 다섯 탭에 나눠 담았습니다. 링크 복사를 누르면 보던 탭 그대로 동료에게 보낼 수 있습니다.',b:['성수 페이지 열기',()=>gCell('story')]},
@@ -3473,7 +3473,9 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  {ch:7,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
  {ch:7,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
  {ch:8,d:9.8,pos:'bl',st:{},vid:'kr',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',p:'부산 해운대구든 전북 전주시든 고르면 그 도시만 불러옵니다. 2021년부터 지금까지 독립 가게가 어디로 모였는지 같은 기둥으로 봅니다.'},
- {ch:8,d:7.8,pos:'bl',st:{},vid:'kr2',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 전포동',h:'건물과 가게까지 내려갑니다',p:'건물을 누르면 층마다 쓰임과 가게가, 반경을 재면 그 안의 가게 목록이 나옵니다. 유동인구와 매출은 서울에만 있습니다.'},
+ {ch:8,d:7.8,pos:'bl',st:{},vid:'kr2',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 전포동',h:'건물과 가게까지 내려갑니다',p:'건물을 누르면 층마다 어떤 쓰임인지, 어떤 가게가 있는지 나옵니다.'},
+ {ch:8,d:7.8,pos:'bl',st:{},vid:'kr3',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 서면과 전포',h:'버퍼도 그대로 씁니다',p:'원을 끌면 안쪽 가게 수가 바로 바뀝니다. 바탕색은 건물 쓰임, 지은 해, 가게 변화 가운데 고르고 이미지와 장표로 받습니다.'},
+ {ch:8,d:8.3,pos:'bl',st:{},vid:'kr4',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'전주 한옥마을',h:'3D 모형으로 세우고 걷습니다',p:'건물 자료로 그 자리에서 세운 모형입니다. 답사 코스를 짜면 그 길을 미리 걸어 봅니다. 유동인구와 매출은 서울에만 있습니다.'},
  {ch:9,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>건축물대장과 상가정보</b>건물 58만 동의 층별 용도와 가게</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
  {ch:9,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
  {ch:9,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
@@ -3546,7 +3548,7 @@ function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=docu
  v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);e.defaultPlaybackRate=e.playbackRate=spd.v;void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
  setTimeout(()=>old.forEach(e=>{e.pause();e.remove()}),900)}
 const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
-function brVidPre(){['in','walk','day','city','kr','kr2'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
+function brVidPre(){['in','walk','day','city','kr','kr2','kr3','kr4'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
 
 window.CFM={BU,buLive,openBld,BD,bAt,adrFind,ensureAdr,bGet,guide:v=>ONB.find(o=>o.v===v)?.b[1](),setYear,setLens,AR,CMP,arEnter,arExit,arSet,arGhost,measure,still,cmpAdd,cmpOpen,cmpClose,cmpTray,deck,paperMap,ensureFind,doSearch,pick,BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
