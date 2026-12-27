@@ -8,9 +8,9 @@
 <title>CITY FLOW MAP 소개</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798371896">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798374030">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798371896">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798374030">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1011,7 +1011,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .mtop .sres{left:-114px}
 /* 12/27 버퍼: 끌어서 크기를 바꾸는 원, 안쪽 레이어, 이미지 */
 .bufp{word-break:keep-all}.bufp[hidden]{display:none}
-.bufp.float{position:fixed;z-index:8;left:408px;bottom:14px;width:326px;padding:14px;background:var(--surface);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain}
+.bufp.float{position:fixed;z-index:8;left:12px;top:124px;width:326px;box-sizing:border-box;padding:14px;background:var(--surface);max-height:calc(100dvh - 136px);overflow:auto;overscroll-behavior:contain}
 .buk{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px 10px}.buk small{display:block;font:500 12px/1.3 var(--font);color:var(--ink2);white-space:nowrap}.buk b{display:block;margin-top:4px;font:700 25px/1 var(--cond);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.buk u{text-decoration:none;font:600 13px/1 var(--font);margin-left:2px;color:var(--ink2)}
 .bufp.wait .buk b{opacity:.55}.buk b{transition:opacity .2s}
 .burl{display:grid;grid-template-columns:auto minmax(0,1fr) 52px;align-items:center;gap:10px;margin-top:12px;font:500 13px/1 var(--font);color:var(--ink2)}.burl[hidden]{display:none}.burl b{font:700 16px/1 var(--cond);color:var(--ink);text-align:right}.bufp input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
@@ -1024,12 +1024,22 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .buh,.buc{cursor:grab;touch-action:none;z-index:3}.buh{width:44px;height:44px}.buh i{position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--accent);box-sizing:border-box;box-shadow:0 1px 5px rgba(0,0,0,.45)}.buh b{position:absolute;left:39px;top:9px;padding:5px 9px;border-radius:8px;background:var(--accent);color:var(--on-accent);font:700 15px/1.1 var(--cond);white-space:nowrap}.buh.l b{left:auto;right:39px}
 .buc{width:40px;height:40px}.buc i{position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 5px rgba(0,0,0,.45)}body.budrag,body.budrag .maplibregl-canvas,body.budrag .buh,body.budrag .buc{cursor:grabbing!important}
 body.brief .buh b{display:block}.drawer.stale #dBody .sec{opacity:.5;transition:opacity .15s}
-body.buffing .abar #abT{max-width:34ch}
-@media (min-width:1101px) and (max-width:1440px){body.dopen .bufp.float{left:12px}}
-@media (min-width:761px) and (max-width:1100px){.bufp.float{left:8px;width:300px}}
+/* 버퍼를 켜면 목록 자리에 버퍼 창 하나만 세운다. 지도 위에는 아무것도 얹지 않는다 */
+.fold{display:none}
+@media (min-width:761px){body.buffing:not(.brief) #rail{display:none}
+ body.buffing:not(.brief) .abar,body.buffing.dopen:not(.brief) .abar{left:12px;top:12px;width:326px;height:104px;max-width:none;box-sizing:border-box;transform:none;flex-wrap:wrap;align-content:flex-start;gap:6px 8px;padding:10px}
+ body.buffing:not(.brief) .abar .seg{order:1;flex:1 1 200px;display:flex}body.buffing:not(.brief) .abar .seg button{flex:1 1 auto;padding:0 7px;font-size:13px}body.buffing:not(.brief) .abar .x{order:2;width:34px;height:36px;margin:0}body.buffing:not(.brief) .abar #abT{order:3;flex:1 0 100%;box-sizing:border-box;max-width:none;margin:0;padding:0 4px;font:500 13px/1.4 var(--font);color:var(--ink2)}body.buffing:not(.brief) .abar #abA{order:4}
+ .fold{display:block;position:fixed;z-index:6;top:58%;width:26px;height:64px;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 20px/1 var(--font);white-space:nowrap}.fold span{display:none}.fold:hover{color:var(--accent)}
+ .fold.fl{left:395px;border-left:0;border-radius:0 12px 12px 0}body.buffing .fold.fl{left:337px;top:300px}.fold.fr{display:none}body.buffing.dopen .fold.fr{display:block;top:68%;right:411px;border-right:0;border-radius:12px 0 0 12px}
+ body.lfold .fold.fl,body.bufw.buffing .fold.fr{width:auto;height:44px;padding:0 14px;font-size:14px}body.lfold .fold.fl{left:0}body.bufw.buffing .fold.fr{right:0}body.lfold .fold.fl span,body.bufw.buffing .fold.fr span{display:inline;margin:0 4px}
+ body.lfold:not(.brief) #rail,body.lfold.buffing:not(.brief) .bufp.float,body.lfold.buffing:not(.brief) .abar,body.bufw.buffing:not(.brief) .drawer{display:none}body.bufw.buffing.dopen:not(.brief) #mapctl{right:12px}body.lfold:not(.brief) .timebar{left:12px}
+ body.brief .fold,body.brief.buffing .fold,body.cinout .fold,body.daying .fold{display:none!important}}
+@media (min-width:761px) and (max-width:1100px){body:not(.lfold):not(.buffing) .fold.fl{left:331px}body.buffing.dopen:not(.bufw) .fold.fr{right:371px}}
+@media (min-width:761px) and (max-width:1440px){body.dopen:not(.buffing) .fold.fl{display:none}}
+@media (max-height:500px){.fold{display:none!important}}
 @media (min-width:761px) and (max-height:760px){.bufp.float .mini{display:none}.bufp.float h5{margin-top:9px}}
 @media (max-width:760px){.bufp{margin:0 0 14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--sunk)}.bubs button{height:42px}.buon button{height:40px;border-radius:20px;padding:0 13px}.bupn .btn{height:44px}.bufp input[type=range]{height:34px}.bufp .heatc{background:transparent;padding:4px 0}.bufp .heatc>button{width:40px;height:40px}.bufp .heatc{grid-template-columns:40px minmax(0,1fr) auto auto}.bufp .seg.mini2 button{height:36px}.drawer[data-k=area]:not(.dfull){height:54dvh}}
-@media (min-width:761px){body.brief .bufp.float{left:auto;right:16px;bottom:76px;max-height:calc(100dvh - 100px)}body.brief .bupn .btn{pointer-events:none}}
+@media (min-width:761px){body.brief .bufp.float{left:auto;top:auto;right:16px;bottom:76px;max-height:calc(100dvh - 100px)}body.brief .bupn .btn{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -1118,7 +1128,7 @@ body.buffing .abar #abT{max-width:34ch}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798371896';
+const VER='1798374030';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1382,7 +1392,8 @@ function updateSel(){if(!map)return;const c=S.sel;map.getSource('sel').setData({
 // ---------------------------------------------------------------- camera
 function pad(){const m=innerWidth<=760;const dr=!$('#drawer').hidden;
  if(m)return dr?{left:20,right:20,top:80,bottom:innerHeight*($('#drawer').dataset.k==='area'&&!BR.on?.56:.66)}:{left:20,right:66,top:84,bottom:RS==='peek'?200:innerHeight*.56};
- return {left:420,right:dr?440:70,top:40,bottom:190}}
+ const B=document.body.classList;if(B.contains('buffing')&&!B.contains('brief'))return {left:B.contains('lfold')?40:350,right:dr&&!B.contains('bufw')?(innerWidth<=1100?426:466):62,top:0,bottom:40}; // 버퍼: 왼쪽 창과 오른쪽 페이지 사이에 원과 손잡이 글씨까지 다 들어오게
+ return {left:B.contains('lfold')?60:420,right:dr?440:70,top:40,bottom:190}}
 function fitB(b,dur=1400){map.fitBounds(b,{padding:pad(),easing:EZ,duration:RM?0:dur,pitch:S.mode==='3d'?55:0,bearing:S.mode==='3d'?-12:0,maxZoom:15.5})}
 function flyCell(c,z=15.6){if(c.adm)z=Math.min(z,14);const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z,pitch:S.mode==='3d'?58:0,bearing:S.mode==='3d'?-12:0,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],easing:EZ,duration:RM?0:1600})}
 
@@ -2888,6 +2899,9 @@ function buGrab(){BU.drag=true;AR.job++;document.body.classList.add('budrag');$(
 function buMove(A){if(A.c[0]<DB.w[0]||A.c[1]<DB.w[1]||A.c[0]>DB.e[0]||A.c[1]>DB.e[1])return buHand();BU.A=A;BU.c=A.c;BU.r=A.r;AR.a=A;if(A.r)AR.r=A.r;arRingDraw(A);buHand();$('#drawer').classList.toggle('stale',!BR.on);$('#dTitle').textContent=arLabel(A);if(A.r)$('#dSub').textContent=$('#dSub').textContent.replace(/[\d.]+㎢/,(Math.PI*A.r*A.r/1e6).toFixed(2)+'㎢');buSoon()}
 function buDrop(){if(!BU.drag)return;BU.drag=false;document.body.classList.remove('budrag');const A={k:'c',c:BU.c.map(v=>+v.toFixed(5)),r:BU.r},[w,s,e,n]=arBB(A),p=pad(),a=map.project([w,n]),b=map.project([e,s]),big=a.x<p.left-20||a.y<(MQ.matches?60:64)||b.x>innerWidth-p.right+20||b.y>innerHeight-(MQ.matches?p.bottom-10:16),small=b.x-a.x<(innerWidth-p.left-p.right)*.5;BU.H=null;BU.A=null;arSet(A,{fit:big||small?1:0,soft:1})}
 // ---- 판: 숫자, 크기, 바탕색, 겹쳐 보기, 이미지
+// 왼쪽 창과 오른쪽 페이지를 접었다 편다. 버퍼를 보고 있으면 넓어진 자리에 원을 다시 맞춘다
+const foldSet=(b,cl,on)=>{document.body.classList.toggle(cl,on);const l=cl==='lfold',n=l?'왼쪽 창':'오른쪽 페이지';b.innerHTML=l?`${on?'<span>펴기</span>›':'‹'}`:`${on?'‹<span>펴기</span>':'›'}`;b.title=`${n} ${on?'펴기':'접기'}`;b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',!on)};
+for(const cl of ['lfold','bufw']){const b=document.createElement('button');b.className='fold '+(cl==='lfold'?'fl':'fr');b.id=cl;document.body.appendChild(b);foldSet(b,cl,false);b.onclick=()=>{foldSet(b,cl,!document.body.classList.contains(cl));if(BU.A)arSet(BU.A,{soft:1})}}
 function buPanel(){let el=BU.el;if(!el){el=BU.el=document.createElement('section');el.id='bufP';el.className='bufp';el.setAttribute('aria-label','버퍼');
   el.innerHTML=`<div class="buk"><div><small>독립 가게</small><b id="buI">–</b></div><div><small>4년 새 문 연 곳</small><b id="buN">–</b></div><div><small id="buPL">머무는 사람</small><b id="buP">–</b></div></div>
   <label class="burl" id="buRL"><span>반경</span><input id="buRg" type="range" min="${BUMIN}" max="${BUMAX}" step="10" aria-label="버퍼 반경"><b id="buRt"></b></label>
@@ -2898,7 +2912,7 @@ function buPanel(){let el=BU.el;if(!el){el=BU.el=document.createElement('section
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.b){BU.base=d.b;buUI();buLive();if(d.b==='heat'&&!RM)buPlay(true)}else if(d.o){BU.on[d.o]=!BU.on[d.o];buUI();if(d.o==='poi')arPoi();else buPts()}else if(d.p)buPng(b,d.p);else if(b.id==='buPP')buPlay(!BU.play);else if(d.d){BU.sat=d.d==='s';buUI();buDraw();buNums()}});
   const rg=el.querySelector('#buRg');rg.oninput=()=>{if(!BU.A||BU.A.k!=='c')return;if(!BU.drag)buGrab();buMove({k:'c',c:BU.c,r:+rg.value})};rg.onchange=()=>buDrop();
   el.addEventListener('input',e=>{if(e.target.id!=='buH')return;BU.h=+e.target.value;buPlay(false);buDraw();buClock()})}
- // 컴퓨터에서는 지도 왼쪽 아래에 뜨고, 폰에서는 구역 페이지 맨 위에 들어간다
+ // 컴퓨터에서는 목록 자리에 서고, 폰에서는 구역 페이지 맨 위에 들어간다
  if(MQ.matches){el.classList.remove('float');const B=$('#dBody');if(el.parentNode!==B||B.firstElementChild!==el)B.prepend(el)}else{el.classList.add('float');if(el.parentNode!==document.body)document.body.appendChild(el)}
  el.hidden=false;document.body.classList.add('buffing');buUI()}
 function buUI(){const el=BU.el;if(!el)return;const c=BU.A&&BU.A.k==='c';el.querySelector('#buRL').hidden=!c;el.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===BU.base));el.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',!!BU.on[b.dataset.o]));
@@ -3329,7 +3343,7 @@ const ONB=[
  {v:'brief',k:'동네 브리핑',h:'켜면 보던 동네를 1분 영상으로 보여 드립니다',p:'오른쪽 브리핑 단추를 누르면 건물, 가게, 유동인구, 어디서 오는지, 매출, 역에서 오는 길이 차례로 지나가고 해 질 무렵의 동네로 끝납니다. 장면 이름을 누르면 그 장면으로 가고, 보던 장면은 그림으로 저장해 문서에 넣을 수 있습니다. 끄기를 누르면 보던 지도 그대로 돌아옵니다.',b:['성수 브리핑 켜기',()=>{const c=brCell(CINSPOT);bfOpen({c:[c.lon,c.lat],n:nameOf(c),t:null})}]},
  {v:'layer',k:'레이어',h:'필요한 정보를 겹쳐 봅니다',p:'유동인구, 지하철, 땅값, 새로 연 가게와 문 닫은 자리까지 켜고 끕니다. 유동인구 온도는 켜자마자 하루가 흐르고, 가까이 가면 100m 네모 단위로 색이 바뀝니다. 켠 레이어의 범례는 지도 왼쪽 위에 함께 뜹니다. 한 번에 두세 개만 겹치는 편이 읽기 좋습니다.',b:['레이어 열기',()=>{const l=$('#lensP');if(!l||l.hidden)$('#shopBtn').click()}]},
  {v:'day',k:'서울의 하루',h:'사람이 몇 시에 어디로 모이는지 돌려 봅니다',p:'점 하나가 이동 약 200건입니다. 평일과 토요일을 바꿔 보고, 동을 누르면 그 동으로 오는 점만 남습니다. 토요일에 더 붐비는 순서에서 일부러 찾아가는 동네를 고를 수 있습니다.',b:['하루 돌려 보기',()=>dayOpen()]},
- {v:'area',k:'버퍼',h:'원을 끌면 안쪽이 바로 다시 세어집니다',p:'오른쪽 버퍼 단추를 누르고 지도를 누르면 원이 놓입니다. 가장자리 손잡이로 100m에서 1.5km까지 크기를 바꾸고, 가운데 점으로 자리를 옮깁니다. 바탕색은 유동인구 온도, 건물 쓰임, 매출 가운데 하나를 고르고 새 가게, 전부터 있던 가게, 프랜차이즈 점은 따로 켜고 끕니다. 켜 둔 모습 그대로 밝은 바탕이나 어두운 바탕 이미지로 받습니다. 모서리를 찍어 대상지 모양대로 그려도 됩니다.',b:['성수에서 해 보기',()=>{arEnter();arSet({k:'c',c:[127.0561,37.5432],r:500})}]},
+ {v:'area',k:'버퍼',h:'원을 끌면 안쪽이 바로 다시 세어집니다',p:'오른쪽 버퍼 단추를 누르고 지도를 누르면 원이 놓입니다. 가장자리 손잡이로 100m에서 1.5km까지 크기를 바꾸고, 가운데 점으로 자리를 옮깁니다. 바탕색은 유동인구 온도, 건물 쓰임, 매출 가운데 하나를 고르고 새 가게, 전부터 있던 가게, 프랜차이즈 점은 따로 켜고 끕니다. 켜 둔 모습 그대로 밝은 바탕이나 어두운 바탕 이미지로 받습니다. 모서리를 찍어 대상지 모양대로 그려도 됩니다. 창이 지도를 가리면 창 옆의 화살표로 접어 두고 볼 수 있습니다.',b:['성수에서 해 보기',()=>{arEnter();arSet({k:'c',c:[127.0561,37.5432],r:500})}]},
  {v:'deck',k:'비교와 장표',h:'세 곳까지 견주고 파워포인트로 받습니다',p:'버퍼 페이지나 동네 페이지에서 비교 담기를 누르면 같은 축척의 지도와 표로 나란히 봅니다. 장표 받기를 누르면 대상지 분석이 파워포인트 파일로 내려오고, 글자와 숫자, 그래프를 그대로 고칠 수 있습니다. 가게 목록도 따로 받습니다.',b:['성수 페이지에서 해 보기',()=>{gCell('story');setTimeout(()=>{const e=$('#dMore');if(e){e.classList.add('look');setTimeout(()=>e.classList.remove('look'),4200)}},900)}]},
  {v:'walk',k:'답사 코스',h:'걸을 길을 그려 드립니다',p:'오른쪽 답사 단추를 누르고 출발점과 도착점을 찍으면 들를 곳을 최대 7곳 골라 설명을 붙입니다. 그 길을 정밀 모형에서 미리 걸어 볼 수도 있습니다. 코스는 주소에 담겨 그대로 공유됩니다.',b:['코스 만들기',()=>{const w=$('#walkP');if(!w||w.hidden)walkOpen()}]},
  {v:'film',k:'상권 이야기',h:'회의실에서 발표처럼 틉니다',p:'홍대, 성수, 을지로, 용산, 가로수길이 어떻게 자라고 꺾였는지 사진과 그해 가게 수, 기획자의 해석으로 보여 드립니다. 재생하는 동안 다른 도구는 숨습니다. 좌우 화살표 키로 넘기고 Esc로 닫습니다.',b:['서울 상권 흐름 보기',()=>playFilm('seoul',0)]},
