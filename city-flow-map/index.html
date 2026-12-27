@@ -7,9 +7,9 @@
 <title>CITY FLOW MAP</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798366554">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798371896">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798366554">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798371896">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -464,7 +464,7 @@ body.dopen .fbar{left:calc(50% - 200px)}
 @media (prefers-reduced-motion:reduce){.fph img{animation:none}}
 .lleg{display:flex;justify-content:space-between;margin:-2px 2px 8px 34px;padding-top:4px;font:600 10.5px/1 var(--cond);color:var(--ink3);border-top:3px solid transparent;border-image:linear-gradient(90deg,#1d2b4a,#3d5fa8,#8f7bd6,#e98ab8,#ffd3a3) 1}
 .lleg[hidden]{display:none}
-.lleg.heat{border-image:linear-gradient(90deg,rgba(255,224,138,.5),#FFC15A,#FF8A3C,#E8452C,#B31535,#7A0C2A) 1}
+.lleg.heat{border-image:linear-gradient(90deg,#26429e,#2e8bce,#8fd3d0,#fae078,#fa8f3a,#d82628) 1}
 .walkp{width:340px}
 .wbtns{display:flex;gap:8px;margin:8px 0}.wbtns .btn{flex:1}
 .wst{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -866,7 +866,7 @@ body.brief #brc{display:flex}body.brief .cprog,body.brief .cskip{display:none}bo
  #cin.ui #brG{background:linear-gradient(rgba(5,9,10,.93) 14%,transparent 46%)!important}#cin.dimmed #brG{background:rgba(5,9,10,.8)!important}
  #cin[data-pos=c] .cintx{top:44%;left:24px;right:24px;translate:0 -50%}.brsrc{grid-template-columns:1fr;gap:16px}.brn{gap:22px}.brn b{font-size:76px}.brn span{font-size:14px}
  body.brief #rail,body.brief .drawer,body.brief .lensp,body.brief .walkp,body.brief .gear,body.brief .dayp{bottom:56px!important}
- body.brief .drawer{height:52dvh}body.brief .lensp,body.brief .walkp,body.brief .gear{max-height:50dvh!important}body.brief.rs-half #rail{height:50dvh}
+ body.brief .drawer{height:52dvh}body.brief.buffing .drawer{height:46dvh}body.brief .lensp,body.brief .walkp,body.brief .gear{max-height:50dvh!important}body.brief.rs-half #rail{height:50dvh}
  body.brief .dayb{top:auto;bottom:calc(56px + 34dvh + 8px)}body.brief .dayp{max-height:34dvh}body.brief .dayb .dayx,body.brief #dayD{display:none}
  body.brief .timebar{bottom:68px!important}body.brief .mk{inset:28dvh 0 56px 0}body.brief .pcard{bottom:66px}
  body.brief .mtop{top:auto!important;bottom:52dvh}body.brief .clock{top:auto;bottom:calc(52dvh + 64px);left:10px;right:10px}
@@ -1008,6 +1008,27 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .citybtn b{font:700 16px/1 var(--font);color:var(--ink);margin-left:6px}.citybtn em{font:600 12.5px/1 var(--font);color:#1B0C06;background:var(--accent);padding:10px 12px;border-radius:9px;white-space:nowrap}.citybtn:hover em{filter:brightness(1.08)}.citybtn.wait{opacity:.6}
 .mtop .citybtn{margin:0;height:38px;padding:0 10px;border-radius:11px;gap:0}.mtop .citybtn span{font-size:0}.mtop .citybtn b{font-size:14px;margin:0}.mtop .citybtn em{display:none}.mtop .citybtn b:after{content:"";display:inline-block;width:6px;height:6px;border:solid var(--ink2);border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:6px}
 .mtop .sres{left:-114px}
+/* 12/27 버퍼: 끌어서 크기를 바꾸는 원, 안쪽 레이어, 이미지 */
+.bufp{word-break:keep-all}.bufp[hidden]{display:none}
+.bufp.float{position:fixed;z-index:8;left:408px;bottom:14px;width:326px;padding:14px;background:var(--surface);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain}
+.buk{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px 10px}.buk small{display:block;font:500 12px/1.3 var(--font);color:var(--ink2);white-space:nowrap}.buk b{display:block;margin-top:4px;font:700 25px/1 var(--cond);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.buk u{text-decoration:none;font:600 13px/1 var(--font);margin-left:2px;color:var(--ink2)}
+.bufp.wait .buk b{opacity:.55}.buk b{transition:opacity .2s}
+.burl{display:grid;grid-template-columns:auto minmax(0,1fr) 52px;align-items:center;gap:10px;margin-top:12px;font:500 13px/1 var(--font);color:var(--ink2)}.burl[hidden]{display:none}.burl b{font:700 16px/1 var(--cond);color:var(--ink);text-align:right}.bufp input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
+.bufp h5{margin:12px 0 6px;font:600 13px/1.2 var(--font);color:var(--ink)}.bufp h5 small{font-weight:500;color:var(--ink3);margin-left:4px}
+.bubs{display:grid;grid-template-columns:1.1fr 1.15fr .75fr .75fr}.bubs button{height:34px;padding:0 4px;font:600 13px/1 var(--font);letter-spacing:0;white-space:nowrap}
+.buhc{margin:8px 0 0}.bulg{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-top:8px;font:600 12px/1 var(--font);color:var(--ink2);font-variant-numeric:tabular-nums}.bulg i{height:8px;border-radius:4px}.bufp .mini{margin:7px 0 0}.bufp #buM:empty{display:none}
+.buul{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font:500 13px/1.2 var(--font);color:var(--ink2)}.buul i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.buul b{color:var(--ink);font-weight:600}
+.buon{display:flex;flex-wrap:wrap;gap:6px}.buon button{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--ink3);font:500 13px/1 var(--font)}.buon button i{width:9px;height:9px;border-radius:50%;opacity:.35}.buon button i.t{width:auto;height:auto;border-radius:0;font:600 12px/1 var(--font);font-style:normal}.buon button em{font:600 13px/1 var(--cond);font-style:normal;color:var(--ink2)}.buon button[aria-pressed=true]{color:var(--ink);background:var(--sunk);border-color:var(--ink3)}.buon button[aria-pressed=true] i{opacity:1}
+.bupn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.bupn span{grid-column:1/-1;font:600 13px/1.2 var(--font);color:var(--ink)}.bupn .btn{height:36px;font-size:13px}
+.buh,.buc{cursor:grab;touch-action:none;z-index:3}.buh{width:44px;height:44px}.buh i{position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--accent);box-sizing:border-box;box-shadow:0 1px 5px rgba(0,0,0,.45)}.buh b{position:absolute;left:39px;top:9px;padding:5px 9px;border-radius:8px;background:var(--accent);color:var(--on-accent);font:700 15px/1.1 var(--cond);white-space:nowrap}.buh.l b{left:auto;right:39px}
+.buc{width:40px;height:40px}.buc i{position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 5px rgba(0,0,0,.45)}body.budrag,body.budrag .maplibregl-canvas,body.budrag .buh,body.budrag .buc{cursor:grabbing!important}
+body.brief .buh b{display:block}.drawer.stale #dBody .sec{opacity:.5;transition:opacity .15s}
+body.buffing .abar #abT{max-width:34ch}
+@media (min-width:1101px) and (max-width:1440px){body.dopen .bufp.float{left:12px}}
+@media (min-width:761px) and (max-width:1100px){.bufp.float{left:8px;width:300px}}
+@media (min-width:761px) and (max-height:760px){.bufp.float .mini{display:none}.bufp.float h5{margin-top:9px}}
+@media (max-width:760px){.bufp{margin:0 0 14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--sunk)}.bubs button{height:42px}.buon button{height:40px;border-radius:20px;padding:0 13px}.bupn .btn{height:44px}.bufp input[type=range]{height:34px}.bufp .heatc{background:transparent;padding:4px 0}.bufp .heatc>button{width:40px;height:40px}.bufp .heatc{grid-template-columns:40px minmax(0,1fr) auto auto}.bufp .seg.mini2 button{height:36px}.drawer[data-k=area]:not(.dfull){height:54dvh}}
+@media (min-width:761px){body.brief .bufp.float{left:auto;right:16px;bottom:76px;max-height:calc(100dvh - 100px)}body.brief .bupn .btn{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -1047,7 +1068,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
   <div class="grp float" id="unit" role="group" aria-label="단위"><button data-u="cell" aria-pressed="true" title="300m 골목 칸으로 보기">골목</button><button data-u="adm" aria-pressed="false" title="행정동 경계로 합쳐 보기">행정동</button></div>
   <div class="grp float" id="mode" role="group" aria-label="보기"><button data-m="3d" aria-pressed="true">3D</button><button data-m="2d" aria-pressed="false">2D</button></div>
   <div class="grp float" id="base" role="group" aria-label="바탕"><button data-b="sat" aria-pressed="true">위성</button><button data-b="map" aria-pressed="false">지도</button></div>
-  <div class="grp float hideday"><button id="shopBtn" aria-pressed="false" aria-label="레이어 켜고 끄기">레이어</button><button id="dayBtn" aria-label="서울의 하루 이동 시뮬레이션">하루</button><button id="briefBtn" aria-pressed="false" aria-label="동네 브리핑 켜기: 보던 동네를 1분 영상으로">브리핑</button><button id="modelBtn" aria-label="지금 보는 자리를 정밀 모형으로 열기">모형</button><button id="areaBtn" aria-pressed="false" aria-label="구역 재기: 자리를 찍거나 그려서 그 안의 가게와 사람 세기">구역</button><button id="walkBtn" aria-pressed="false" aria-label="답사 코스 만들기">답사</button><button id="gearBtn" hidden aria-pressed="false">기준</button></div>
+  <div class="grp float hideday"><button id="shopBtn" aria-pressed="false" aria-label="레이어 켜고 끄기">레이어</button><button id="areaBtn" aria-pressed="false" aria-label="버퍼: 지도에 원을 놓고 크기를 끌어 바꾸며 안쪽의 사람, 가게, 건물 보기">버퍼</button><button id="dayBtn" aria-label="서울의 하루 이동 시뮬레이션">하루</button><button id="briefBtn" aria-pressed="false" aria-label="동네 브리핑 켜기: 보던 동네를 1분 영상으로">브리핑</button><button id="modelBtn" aria-label="지금 보는 자리를 정밀 모형으로 열기">모형</button><button id="walkBtn" aria-pressed="false" aria-label="답사 코스 만들기">답사</button><button id="gearBtn" hidden aria-pressed="false">기준</button></div>
 </div>
 
 <div class="gear float" id="gear" hidden>
@@ -1065,7 +1086,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
   <div class="dgrab" aria-hidden="true"></div><div class="dh"><div><span class="lab" id="dKick">동네 페이지</span><h2 id="dTitle"></h2><p id="dSub"></p></div><span class="dact"><button class="lnk" id="dShare" aria-label="이 동네 링크 복사">링크 복사</button><button class="x" id="dClose" aria-label="닫기">×</button></span></div>
   <button class="dmodel dbrief" id="dBrief"><b>동네 브리핑</b><span>유동인구, 매출을 1분 영상으로 보기</span></button>
   <a class="dmodel" id="dModel" href="model/"><b>정밀 모형</b><span>실제 건물과 가게 간판으로 보기</span></a>
-  <div class="dmore" id="dMore"><button id="dmA">구역 재기</button><button id="dmD">장표 받기</button><button id="dmC">비교 담기</button></div>
+  <div class="dmore" id="dMore"><button id="dmA">버퍼로 보기</button><button id="dmD">장표 받기</button><button id="dmC">비교 담기</button></div>
   <div class="seg dtabs" id="dtabs" role="tablist" aria-label="동네 페이지 보기">
     <button data-d="story" aria-pressed="true">이야기</button><button data-d="flow" aria-pressed="false">유동</button><button data-d="biz" aria-pressed="false">상권</button><button data-d="num" aria-pressed="false">숫자</button><button data-d="judge" aria-pressed="false">판정</button>
   </div>
@@ -1096,7 +1117,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798366554';
+const VER='1798371896';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -1229,8 +1250,8 @@ function buildStyle(){
   {id:'rail',type:'line',source:'v','source-layer':'roads',minzoom:10,filter:['==',kind,'rail'],paint:{'line-color':'#3D4A4C','line-width':zi([[10,.6],[15,1.6]]),'line-dasharray':[5,2]}},
   {id:'bld3',type:'fill-extrusion',source:'v','source-layer':'buildings',minzoom:14.2,paint:{'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.2,0,15.2,['case',['to-boolean',['feature-state','sel']],0,['min',['coalesce',['get','h'],9],['coalesce',['feature-state','cap'],999]]]],'fill-extrusion-base':0,'fill-extrusion-color':['case',['to-boolean',['feature-state','hov']],'#8FB9C2',['interpolate',['linear'],['coalesce',['get','h'],9],0,'#22343A',15,'#2E4850',40,'#41656E',90,'#6C93A0',200,'#A9C7CF']],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
   {id:'gu',type:'line',source:'v','source-layer':'bounds',paint:{'line-color':'#4C6266','line-width':zi([[9,.8],[14,1.6]]),'line-dasharray':[3,2],'line-opacity':.8}},
-  {id:'heatA',type:'fill-extrusion',source:'heatA',layout:{visibility:'none'},paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':zi([[9,.92],[12.2,.85],[13.3,0]],1),'fill-extrusion-vertical-gradient':true}},
-  {id:'heat',type:'heatmap',source:'heat',layout:{visibility:'none'},paint:{'heatmap-weight':['interpolate',['linear'],['get','w'],0,0,60,.3,200,.75,450,1],'heatmap-intensity':zi([[9,.35],[12,1],[14,2],[16,2.6]],1),'heatmap-radius':zi([[9,5],[12,14],[14,38],[16,90]],1.6),'heatmap-opacity':zi([[11.8,0],[13.2,.8]],1),'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(0,0,0,0)',.12,'rgba(255,224,138,.35)',.35,'#FFC15A',.55,'#FF8A3C',.75,'#E8452C',.92,'#B31535',1,'#7A0C2A']}},
+  {id:'heatA',type:'fill-extrusion',source:'heatA',layout:{visibility:'none'},paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['feature-state','v'],0],...HAS.flatMap((s,i)=>[s,HAC[i]])],'fill-extrusion-height':['coalesce',['feature-state','h'],0],'fill-extrusion-opacity':zi([[9,.92],[11.9,.85],[12.6,0]],1),'fill-extrusion-vertical-gradient':true}},
+  {id:'heat',type:'raster',source:'heat',minzoom:11.8,layout:{visibility:'none'},paint:{'raster-opacity':zi([[11.9,0],[12.7,.8]],1),'raster-fade-duration':0}},
   {id:'hyp',type:'fill',source:'hyp',layout:{visibility:'none'},paint:{'fill-color':['match',['get','n'],2,'#4A2316',3,'#A8401E',4,'#FF6A3C','#FFD08A'],'fill-opacity':['match',['get','n'],2,.45,3,.6,.85],'fill-outline-color':'rgba(0,0,0,.5)'}},
   {id:'cell2d',type:'fill',source:'cells2d',layout:{visibility:'none'},paint:{'fill-color':['case',['==',['get','t'],'B'],colExpr('B'),colExpr('A')],'fill-opacity':zi([[10,.85],[14,.55],[16,.12]],1),'fill-outline-color':'rgba(0,0,0,.45)'}},
   {id:'ring',type:'line',source:'cells2d',filter:['==',['get','on'],1],paint:{'line-color':ACC,'line-width':zi([[10,1.2],[15,2.6]],1),'line-opacity':zi([[10,.95],[16,.5]],1)}},
@@ -1275,7 +1296,7 @@ function buildStyle(){
  ];
  return {version:8,glyphs:'cfm://g/{fontstack}/{range}',
   sources:{sat:{type:'raster',tiles:['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg'],tileSize:256,maxzoom:14,attribution:'Sentinel-2 cloudless 2023 by EOX (Copernicus Sentinel data 2023)'},v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:8,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},
-   cells2d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},ctx:{type:'geojson',data:{type:'FeatureCollection',features:[]}},lb:{type:'geojson',data:{type:'FeatureCollection',features:[]}},hyp:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heat:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heatA:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cr:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cells3d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
+   cells2d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},ctx:{type:'geojson',data:{type:'FeatureCollection',features:[]}},lb:{type:'geojson',data:{type:'FeatureCollection',features:[]}},hyp:{type:'geojson',data:{type:'FeatureCollection',features:[]}},heat:{type:'canvas',canvas:HVC,animate:false,coordinates:[[126.76,37.71],[127.2,37.71],[127.2,37.42],[126.76,37.42]]},heatA:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cr:{type:'geojson',data:{type:'FeatureCollection',features:[]}},cells3d:{type:'geojson',data:{type:'FeatureCollection',features:[]}},
    sel:empty,pins:empty,farc:{type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:[]}},fdot:empty,fend:empty},layers:L};
 }
 
@@ -1359,7 +1380,7 @@ function updateSel(){if(!map)return;const c=S.sel;map.getSource('sel').setData({
 
 // ---------------------------------------------------------------- camera
 function pad(){const m=innerWidth<=760;const dr=!$('#drawer').hidden;
- if(m)return dr?{left:20,right:20,top:80,bottom:innerHeight*.66}:{left:20,right:66,top:84,bottom:RS==='peek'?200:innerHeight*.56};
+ if(m)return dr?{left:20,right:20,top:80,bottom:innerHeight*($('#drawer').dataset.k==='area'&&!BR.on?.56:.66)}:{left:20,right:66,top:84,bottom:RS==='peek'?200:innerHeight*.56};
  return {left:420,right:dr?440:70,top:40,bottom:190}}
 function fitB(b,dur=1400){map.fitBounds(b,{padding:pad(),easing:EZ,duration:RM?0:dur,pitch:S.mode==='3d'?55:0,bearing:S.mode==='3d'?-12:0,maxZoom:15.5})}
 function flyCell(c,z=15.6){if(c.adm)z=Math.min(z,14);const p=pad();map.easeTo({center:[c.lon,c.lat],zoom:z,pitch:S.mode==='3d'?58:0,bearing:S.mode==='3d'?-12:0,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],easing:EZ,duration:RM?0:1600})}
@@ -1403,7 +1424,7 @@ function updateLegend(){let el=$('#mapLeg');if(!el){el=document.createElement('d
  if(LS.shift)L.push(['흐름 이동',g('rgba(176,124,255,.1),#C9A2FF,#FFF3D1','옛 중심','번진 곳')]);
  if(LS.hyp)L.push(['가설 겹쳐 보기',g('#5a2a1a,#FF6A3C,#FFD08A','1개','5개')]);
  if(LS.ind){const [,nm]=IND[indK];const sp=[...document.querySelectorAll('#indLeg span')].map((x,i)=>`<span class="st" style="background:${IC[i]}"></span><small>${x.textContent}</small>`).join('');L.push([nm,`<div class="steps">${sp}</div>`])}
- if(LS.heat){const fm=v=>v>=1e4?(v/1e4).toFixed(1).replace(/\.0$/,'')+'만':Math.round(v/100)*100+'';L.push([`유동인구 ${$('#heatClk')?.textContent||''} · ${$('#heatYr')?.textContent||''}`,(map&&map.getZoom()<13?`<small>서울 전체: 행정동별 ㎢당 사람 수 (높이·색)</small><div class="steps">${HAC.map((c,i)=>`<span class="st" style="background:${c}"></span><small>${i===0?'~'+fm(HAQ[0]||0):i===HAC.length-1?fm(HAQ[i-1]||0)+'+':''}</small>`).join('')}</div>`:'<small>골목 단위: 집계구 1만9천 곳</small>'+g('rgba(255,224,138,.2),#FFE08A,#FF8A3C,#D6283C','적음','많음'))])}
+ if(LS.heat){const fm=v=>v>=1e4?(v/1e4).toFixed(1).replace(/\.0$/,'')+'만':Math.round(v/100)*100+'';L.push([`유동인구 ${$('#heatClk')?.textContent||''} · ${$('#heatYr')?.textContent||''}`,(map&&map.getZoom()<12.4?`<small>서울 전체: 행정동별 ㎢당 사람 수 (높이·색)</small><div class="bulg"><span>${fm(HAQ[0]||0)}</span><i style="background:${HEATP.BAR}"></i><span>${fm(HAQ[7]||0)}+</span></div>`:`<small>100m 네모 안에 머무는 사람</small><div class="bulg"><span>${HVLO}명</span><i style="background:${HEATP.BAR}"></i><span>${cm(HVHI)}명+</span></div>`)])}
  if(LS.land)L.push(['땅값 (평당 만원)',`<div class="steps">${[['#1d2b4a','1,500'],['#3d5fa8','2,500'],['#8f7bd6','3,500'],['#e98ab8','5,000'],['#ffd3a3','8,000+']].map(([c,t])=>`<span class="st" style="background:${c}"></span><small>${t}</small>`).join('')}</div>`]);
  if(LS.sub)L.push([`지하철 하차 ${subY||''}`,dot('#cfd8d6','width:8px;height:8px')+dot('#cfd8d6','width:16px;height:16px')+'<small>원 크기=하루 하차</small>'+g('#4a7bd6,#cfd8d6,#ff8a3c','4년 전보다 줄어듦','늘어남')]);
  if(LS.born)L.push(['새로 연 가게',dot('#7CF29A')+'<small>올해·지난해 개업</small>']);
@@ -1441,7 +1462,7 @@ function shiftTick(now){const F=[];for(let j=0;j<SH.arcs.length;j++){const P=SH.
 let ambT=0,HOLD=0;function ambientTick(now){if(RM||!map||HOLD||now-ambT<66)return;ambT=now;const b=.5+.5*Math.sin(now/900);
  if(map.getLayer('cglow')&&LS.cols&&!LS.heat&&!LS.hyp)map.setPaintProperty('cglow','circle-opacity',.38+.3*b);
  if(S.sel&&map.getLayer('sel'))map.setPaintProperty('sel','line-opacity',.55+.45*(.5+.5*Math.sin(now/420)))}
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(HOLD){requestAnimationFrame(loop);return}ambientTick(now);
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(HOLD){requestAnimationFrame(loop);return}ambientTick(now);buTick(now);
  if(S.play){S.yf+=dt*S.speed*0.9;if(S.yf>=S.target){S.yf=S.target;setPlay(false);syncTime();updateCells(true);onPlayEnd()}else{syncTime();updateCells()}}
  if(FA)flowTick(now);
  if(HLA)hlTick(now);
@@ -1805,6 +1826,40 @@ function flowTick(now){const A=FA;const el=now-A.t0;if(el<0)return;const hf=(A.h
   return {type:'Feature',properties:{a:u>.85?(1-u)/.15:1},geometry:{type:'Point',coordinates:[p[i][0]+(p[i+1][0]-p[i][0])*q,p[i][1]+(p[i+1][1]-p[i][1])*q]}}}).flatMap((f,j)=>{const d=A.dots[j],u=(now-d.t)/DUR,out=[{...f,properties:{...f.properties,r:1,h:1}}];for(let m=1;m<6;m++){const uu=u-m*.022;if(uu<=0)break;const e=uu<.5?2*uu*uu:1-(-2*uu+2)**2/2;out.push({type:'Feature',properties:{a:f.properties.a*(1-m/6)**1.5,r:1-m/7,h:0},geometry:{type:'Point',coordinates:ptAt(d.a.p,e)}})}return out})})}
 
 // ---------------------------------------------------------------- lenses (도시 읽기 렌즈)
+const HEATP=(()=>{// 머무는 사람을 온도처럼. 집계구(서울이 나눈 작은 구역)마다 있는 사람 수를 가운데 점에서 둥글게 번지게 해 100m 네모 안의 사람 수로 바꾼다.
+// CITY FLOW MAP(지도 전체, 버퍼, 이미지, 동네 브리핑)과 BOUND MANAGER 상권조사가 같은 색, 같은 셈을 쓴다. 설명은 README.md
+const STOP = [[0, 38, 66, 158], [.22, 46, 139, 206], [.42, 143, 211, 208], [.58, 250, 224, 120], [.76, 250, 143, 58], [1, 216, 38, 40]];
+const LUT = (() => { const o = new Uint8Array(1024); for (let i = 0; i < 256; i++) { const v = i / 255, k = Math.max(1, STOP.findIndex(s => v <= s[0])), a = STOP[k - 1], b = STOP[k], t = (v - a[0]) / (b[0] - a[0]); for (let c = 0; c < 3; c++) o[i * 4 + c] = Math.round(a[c + 1] + (b[c + 1] - a[c + 1]) * t); o[i * 4 + 3] = 255; } return o; })();
+const BAR = `linear-gradient(90deg,${STOP.map(s => `rgb(${s.slice(1)}) ${s[0] * 100}%`).join(',')})`;
+const near = v => { const k = v >= 1000 ? 100 : v >= 100 ? 10 : 5; return Math.max(k, Math.round(v / k) * k); };
+/* P [[동쪽 m, 북쪽 m, 평일 12칸, 토요일 12칸]…], r 반경 → { n, r, maps 평일 12장·토요일 12장(0~255, 남쪽 줄부터), lo·hi 색의 양 끝(100m 네모 안의 사람) }
+   o.around 원 밖의 점까지 넣었을 때(가장자리 바로잡기를 하지 않는다) · o.n 한 변의 칸 수 · o.sg 번지는 폭 m · o.lo, o.hi 색의 양 끝을 못 박을 때 · o.sq 원이 아니라 네모 전체에서 색의 양 끝을 고를 때 */
+function field(P, r, o = {}) {
+  const n = o.n || 128, inn = o.around ? P.filter(p => p[0] * p[0] + p[1] * p[1] <= r * r).length : P.length, sg = o.sg || Math.max(42, Math.min(120, .7 * Math.sqrt(Math.PI * r * r / Math.max(1, inn)))), c = 2 * r / n, A = 1e4 / (2 * Math.PI * sg * sg), R = Math.ceil(3.2 * sg / c), F = Array.from({ length: 24 }, () => new Float32Array(n * n));
+  const X = new Float64Array(2 * R + 3);
+  for (const p of P) { const gx = (p[0] + r) / c - .5, gy = (p[1] + r) / c - .5, i0 = Math.max(0, Math.floor(gx - R)), i1 = Math.min(n - 1, Math.floor(gx + R)), j0 = Math.max(0, Math.floor(gy - R)), j1 = Math.min(n - 1, Math.floor(gy + R)); if (i1 < i0 || j1 < j0) continue; const q = -c * c / (2 * sg * sg); for (let i = i0; i <= i1; i++) X[i - i0] = Math.exp(q * (i - gx) ** 2);
+    for (let h = 0; h < 24; h++) { const f = F[h], v = (h < 12 ? p[2][h] : p[3][h - 12]) * A; if (!v) continue; for (let j = j0; j <= j1; j++) { const w = v * Math.exp(q * (j - gy) ** 2), k = j * n; for (let i = i0; i <= i1; i++) f[k + i] += w * X[i - i0]; } } }
+  // 원 밖은 자료가 없어 가장자리가 식어 보인다. 번짐이 원 안에 든 몫으로 나눠 바로잡는다
+  const D = (i, j) => Math.hypot((i + .5) * c - r, (j + .5) * c - r); if (!o.around) { const K = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const t = (r - D(i, j)) / sg; K[j * n + i] = Math.max(.42, t > 3 ? 1 : 1 / (1 + Math.exp(-1.7 * t))); } for (const f of F) for (let k = 0; k < f.length; k++) f[k] /= K[k]; }
+  let lo = o.lo, hi = o.hi; if (lo == null) { const V = []; for (const f of F) for (let k = 0; k < f.length; k += 7) if (o.sq || D(k % n, Math.floor(k / n)) < r) V.push(f[k]); V.sort((a, b) => a - b); lo = V[Math.floor(V.length * .04)]; hi = Math.max(lo + 1, V[Math.floor(V.length * .992)]); }
+  return { n, r, lo: near(lo), hi: near(hi), maps: F.map(f => { const u = new Uint8Array(n * n), g = 255 / (hi - lo); for (let k = 0; k < u.length; k++) { const v = (f[k] - lo) * g; u[k] = v < 0 ? 0 : v > 255 ? 255 : v; } return u; }) };
+}
+const MEM = new WeakMap();
+/* BOUND MANAGER 상권조사 자료(sv)의 유동인구 장면에서 바로 만들 때 */
+function heat(sv) {
+  if (MEM.has(sv)) return MEM.get(sv); const q = sv.scenes.find(s => s.id === 'flow'); if (!q || !q.d.p || q.d.p.length < 3) return null; const o = { ...field(q.d.p, sv.r), w: q.d.w, s: q.d.s }; MEM.set(sv, o); return o;
+}
+let cv = null;
+/* 한 때의 그림을 작은 캔버스로(북쪽이 위). h는 0~12 사이 두 시간 칸, a는 불투명도, fade를 주면 사람이 적은 곳(0~fade)이 비쳐 보인다 */
+function pic(H, h, sat, a = 1, fade = 0) {
+  const n = H.n, i = Math.floor(h) % 12, f = h - Math.floor(h), k = sat ? 12 : 0, A = H.maps[k + i], B = H.maps[k + (i + 1) % 12], c = cv || (cv = document.createElement('canvas')); if (c.width !== n) c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }), im = x.createImageData(n, n), D = im.data;
+  for (let j = 0; j < n; j++) for (let q = 0; q < n; q++) { const s = (n - 1 - j) * n + q, z = A[s] * (1 - f) + B[s] * f, v = Math.round(z) * 4, t = (j * n + q) * 4; D[t] = LUT[v]; D[t + 1] = LUT[v + 1]; D[t + 2] = LUT[v + 2]; D[t + 3] = (fade ? Math.min(1, z / 255 / fade) : 1) * a * 255; } x.putImageData(im, 0, 0); return c;
+}
+const key = H => `<span class="htk"><em>적음</em><i style="background:${BAR}"></i><em>많음</em></span>`;
+
+return{LUT,BAR,field,pic}})();
+const HVC=document.createElement('canvas');HVC.width=HVC.height=900;  // 2의 거듭제곱 크기는 maplibre가 검게 그린다
+const HAS=[0,.15,.3,.45,.6,.75,.88,1],HAC=HAS.map(v=>{const k=Math.round(v*255)*4;return `rgb(${HEATP.LUT[k]},${HEATP.LUT[k+1]},${HEATP.LUT[k+2]})`});let HAQ=[];
 let LENS=null,HEAT=null;const LS={sub:false,ind:false,cols:true,ring:true,pins:true,rev:true,bld3:true,roads:true,labels:true,gu:true,clouds:true,gone:false,born:false,sat:true,hill:true,shift:true,cr:false,uni:false,cons:false,lodge:false,old:false,heat:false,hyp:false,poi:true,land:false};let heatH=19,heatDay='w',heatPlay=false,heatT=0;
 const HYP=[
  ['취향 가게 신호','독립 양식·일식·카페가 4년 새 서울 몫 1.5배+'],
@@ -1820,19 +1875,26 @@ function updateHyp(){if(!map||!LENS)return;const f=[];for(const c of cells){cons
  map.getSource('hyp').setData({type:'FeatureCollection',features:f});$('#hypN').textContent=f.filter(x=>x.properties.n>=4).length+'곳'}
 let POP=null,popY=0;const POPYRS=[2018,2019,2020,2021,2022,2023,2024,2025,2026];
 function popYear(){const Y=Yi();let b=POPYRS[0];for(const y of POPYRS)if(y<=Y)b=y;return Math.max(b,POPYRS[0])}
-function buildHeat(){const y=popYear();if(POP&&popY===y)return Promise.resolve();popY=y;return getJSON(y===2026?'pop.json':`pop_${y}.json`).then(d=>{if(popY!==y)return;POP=d;map.getSource('heat').setData({type:'FeatureCollection',features:d.p.map(p=>{const pr={};p[2].forEach((v,k)=>pr['w'+k]=v);p[3].forEach((v,k)=>pr['s'+k]=v);return {type:'Feature',properties:pr,geometry:{type:'Point',coordinates:[p[0],p[1]]}}})});const n=$('#heatYr');if(n)n.textContent=`${y}년 7월`}).catch(()=>{if(y!==2026){POPYRS.splice(POPYRS.indexOf(y),1);popY=0;return buildHeat()}$('#heatClk').textContent='자료 없음'})}
-function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP)return;const h=Math.floor(heatH),b=Math.floor(h/2),k=(heatDay==='s'?'s':'w')+b;
- heatWeight();
- $('#heatClk').textContent=`${String(b*2).padStart(2,'0')}~${String(b*2+2).padStart(2,'0')}시`;$('#heatR').value=h;updateHeatA(b).then(updateLegend)})}
-const HAC=['#1b1233','#3a1858','#6a1f6e','#a3305f','#d9503f','#ff9440','#ffd27a','#fff6d6'];let HAQ=[];
-function updateHeatA(b){return ensureAdm().then(()=>{const ks=Object.keys(ADM.pop).map(Number).sort();const y=popYear();let yy=ks[0];for(const k of ks)if(k<=y)yy=k;const P=ADM.pop[yy][heatDay==='s'?'s':'w'];
- const ds=ADM.d.map((a,i)=>a.a>.05?P[i][b]/a.a:0);const so=ds.filter(x=>x>0).sort((a,b)=>a-b),q=f=>so[Math.floor(f*(so.length-1))];HAQ=[.15,.3,.45,.6,.75,.88,.96].map(q);
- const col=d=>{let i=0;while(i<HAQ.length&&d>HAQ[i])i++;return HAC[i]};
- map.getSource('heatA').setData({type:'FeatureCollection',features:ADM.d.map((a,i)=>({type:'Feature',properties:{c:col(ds[i]),h:Math.min(4200,ds[i]/26),d:Math.round(ds[i]),n:a.n},geometry:a.g}))})}).catch(()=>{})}
+function buildHeat(){const y=popYear();if(POP&&popY===y)return Promise.resolve();popY=y;HV.k='';return getJSON(y===2026?'pop.json':`pop_${y}.json`).then(d=>{if(popY!==y)return;POP=d;const n=$('#heatYr');if(n)n.textContent=`${y}년 7월`}).catch(()=>{if(y!==2026){POPYRS.splice(POPYRS.indexOf(y),1);popY=0;return buildHeat()}$('#heatClk').textContent='자료 없음'})}
+// 확대하면 보이는 골목 온도: 화면에 걸친 만큼만 셈해 그림 한 장으로 깐다. 색의 양 끝은 서울 어디서나 같다
+const HV={k:'',H:null},HVLO=15,HVHI=1500;
+function heatView(){if(!POP||!map||map.getZoom()<11.8)return false;const b=map.getBounds(),c=map.getCenter(),kx=mlon(c.lat),r=Math.min(9000,Math.max((b.getEast()-b.getWest())*kx,(b.getNorth()-b.getSouth())*MLAT)/2*1.1);
+ if(HV.H&&HV.y===popY&&hav(HV.c,[c.lng,c.lat])<HV.r*.09&&r<HV.r*1.02&&r>HV.r*.6)return false;
+ const n=Math.min(200,Math.max(96,Math.ceil(2*r/45))),m=r+400,P=[];for(const q of POP.p){const x=(q[0]-c.lng)*kx,y=(q[1]-c.lat)*MLAT;if(Math.abs(x)<m&&Math.abs(y)<m)P.push([x,y,q[2],q[3]])}
+ Object.assign(HV,{c:[c.lng,c.lat],r,y:popY,H:HEATP.field(P,r,{around:1,sq:1,n,sg:Math.max(70,2*r/n*.95),lo:HVLO,hi:HVHI})});
+ map.getSource('heat').setCoordinates([[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,d])=>[c.lng+a*r/kx,c.lat+d*r/MLAT]));return true}
+function heatPaint(){if(!HV.H||map.getZoom()<11.8)return;const S=HVC.width,x=HVC.getContext('2d');x.clearRect(0,0,S,S);x.imageSmoothingQuality='high';x.drawImage(HEATP.pic(HV.H,heatH/2,heatDay==='s',1,.1),0,0,S,S);const s=map.getSource('heat');s.play();clearTimeout(HV.t);HV.t=setTimeout(()=>s.pause(),180)}
+const heatNow=()=>`${String(Math.floor(heatH)).padStart(2,'0')}:${String(Math.floor(heatH%1*6)*10).padStart(2,'0')}`;
+function updateHeat(){if(!map||!LS.heat)return;buildHeat().then(()=>{if(!POP||!LS.heat)return;heatWeight();$('#heatClk').textContent=heatNow();if(!heatPlay)$('#heatR').value=heatH;updateLegend()})}
+// 서울 전체로 볼 때의 행정동 기둥: 색 여덟 칸은 온도와 같은 색이다
+const HAA={y:0,P:null};
+function heatAdm(){if(!map.getSource('heatA')||map.getZoom()>12.7)return;ensureAdm().then(()=>{if(!LS.heat)return;const y=popYear();if(HAA.y!==y){const ks=Object.keys(ADM.pop).map(Number).sort();let yy=ks[0];for(const k of ks)if(k<=y)yy=k;HAA.P=ADM.pop[yy];HAA.y=y;const V=[];ADM.d.forEach((a,i)=>{if(a.a>.05)for(const d of['w','s'])for(const v of HAA.P[d][i])V.push(v/a.a)});V.sort((a,b)=>a-b);HAQ=HAS.map(f=>V[Math.floor((.02+f*.97)*(V.length-1))])}
+  if(!HAA.on){HAA.on=1;map.getSource('heatA').setData({type:'FeatureCollection',features:ADM.d.map((a,i)=>({type:'Feature',id:i+1,properties:{n:a.n},geometry:a.g}))})}
+  const P=HAA.P[heatDay==='s'?'s':'w'],x=heatH/2,b=Math.floor(x)%12,f=x-Math.floor(x);ADM.d.forEach((a,i)=>{const d=a.a>.05?(P[i][b]*(1-f)+P[i][(b+1)%12]*f)/a.a:0;let k=HAQ.length-1;while(k>0&&d<HAQ[k])k--;const v=k===HAQ.length-1?1:HAS[k]+(HAS[k+1]-HAS[k])*Math.max(0,Math.min(1,(d-HAQ[k])/(HAQ[k+1]-HAQ[k]||1)));map.setFeatureState({source:'heatA',id:i+1},{v,h:Math.min(4200,d/26)})})}).catch(()=>{})}
 function setLens(k,on){LS[k]=on;const L={sub:['sub','sub-l'],ind:['ind'],cols:['cell3d','cell2d','cglow','cshadow'],ring:['ring'],pins:['pin','pin-l'],rev:[],bld3:['bld3'],roads:['path','minor-c','mid-c','major-c','minor','mid','major','hwy-c','hwy','rail'],labels:['road-l','dong-l','gu-l'],gu:['gu'],clouds:[],gone:['gone'],born:['born'],sat:['sat'],hill:['hill'],shift:['sh-glow','sh-line','sh-dotg','sh-dot','sh-l'],land:['land','land-l'],cr:['cr','cr-l'],old:['old'],uni:['uni','uni-o','uni-l'],cons:['cons','cons-o','cons-l'],lodge:['lodge','lodge-p'],heat:['heat','heatA'],hyp:['hyp','hyp-l'],poi:['poi1','poi','poi-l1','poi-l2','poi-l3']}[k];
  if(k==='shops'){S.shops=on;updateShops()}else L.forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none'));
  document.querySelector(`#lensP [data-k="${k}"]`)?.setAttribute('aria-pressed',on);
- if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on)updateHeat();else heatPlay=false}
+ if(k==='heat'){$('#heatCtl').hidden=!on;$('#heatLeg').hidden=!on;if(on){updateHeat();if(!RM&&!BR.on)heatRun(true)}else heatRun(false)}
  if(k==='heat'||k==='hyp'){const dim=LS.heat||LS.hyp;['cglow','cshadow'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',dim||!LS.cols?'none':'visible'));
   ['cell3d','cell2d','ring'].forEach(l=>map.setPaintProperty(l,l==='cell3d'?'fill-extrusion-opacity':l==='ring'?'line-opacity':'fill-opacity',dim?(LS.hyp&&!LS.heat?.08:.15):(l==='cell3d'?zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1):l==='ring'?zi([[10,.95],[16,.5]],1):zi([[10,.85],[14,.55],[16,.12]],1))))}
  if(k==='hyp'&&on)ensureLens().then(updateHyp);
@@ -1846,9 +1908,9 @@ function setLens(k,on){LS[k]=on;const L={sub:['sub','sub-l'],ind:['ind'],cols:['
  if(k==='land'){$('#landLeg').hidden=!on;if(on)ensureBiz().then(buildLand)}
  if((k==='uni'||k==='cons'||k==='lodge')&&on&&!map.getSource('ctx')._loaded){map.getSource('ctx').setData('ctx.json');map.getSource('ctx')._loaded=1}
  if(k==='cr'&&on&&!map.getSource('cr')._loaded){map.getSource('cr').setData('creative.json');map.getSource('cr')._loaded=1}}
-function heatWeight(){if(!POP||!map.getLayer('heat'))return;const x=heatH/2,b0=Math.floor(x)%12,b1=(b0+1)%12,f=heatPlay?x-Math.floor(x):0,p=heatDay==='s'?'s':'w';
- map.setPaintProperty('heat','heatmap-weight',['interpolate',['linear'],['+',['*',['get',p+b0],1-f],['*',['get',p+b1],f]],0,0,300,.12,1000,.4,3000,.75,8000,1])}
-let hwT=0;function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;heatH=(heatH+(now-heatT)/900*brX())%24;  /* film-speed */ heatT=now;if(now-hwT>70){hwT=now;heatWeight();const c=$('#heatClk'),h=Math.floor(heatH);if(c)c.textContent=`${String(h).padStart(2,'0')}:${String(Math.floor((heatH-h)*60)).padStart(2,'0')}`}const b=Math.floor(heatH/2);if(b!==updateHeat._h){updateHeat._h=b;updateHeat()}}
+const heatRun=v=>{heatPlay=v;heatT=0;const b=$('#heatPP');if(b)b.textContent=v?'❚❚':'▶'};
+function heatWeight(){if(!POP||!map.getLayer('heat'))return;heatView();heatPaint();heatAdm()}
+let hwT=0;function heatTick(now){if(!heatPlay)return;if(!heatT)heatT=now;const z=map.getZoom()>12.6;heatH=(heatH+Math.min(300,now-heatT)/900*brX())%24;  /* film-speed */ heatT=now;if(now-hwT<(z?50:110))return;hwT=now;if(!HV.H&&z)heatView();if(z)heatPaint();else{heatPaint();heatAdm()}const c=$('#heatClk');if(c){c.textContent=heatNow();$('#heatR').value=heatH}if(now-heatTick.l>900||!heatTick.l){heatTick.l=now;updateLegend()}}
 const PRE=[['지금 뜨는 곳','가게 기둥과 신호',['cols','ring','shift','pins','poi','shops']],['작업실과 노포','가게보다 먼저 오는 것',['cr','old','ring','shops']],['가짜 신호 거르기','대학·공사·숙박',['cols','ring','uni','cons','lodge']],['사람은 어디에','시간대별 인구',['heat','poi']]];
 function lensPre(i){const on=PRE[i][2];Object.keys(LS).forEach(k=>{if(['sat','hill','bld3','roads','labels','gu','clouds','rev'].includes(k))return;const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops!==on.includes('shops'))setLens('shops',on.includes('shops'));document.querySelectorAll('#lpre button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
 function buildLens(){const el=document.createElement('div');el.id='lensP';el.className='lensp float';el.hidden=true;
@@ -1866,9 +1928,9 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  <h5 class="lgh">사람과 돈</h5>
  ${row('sub','지하철역 내리는 사람','역마다 하루 평균 하차 인원(원 크기)과 4년 전 대비 변화(색). 누르면 시간대 그래프. 자료 2015~2026','background:linear-gradient(90deg,#4a7bd6,#cfd8d6,#ff8a3c)')}
  <div id="subLeg" class="lleg" hidden><span>줄어듦</span><span>그대로</span><span>늘어남</span></div>
- ${row('heat','유동인구 온도','서울 생활인구의 시간대별 인구입니다. 서울 전체로 볼 때는 행정동별 ㎢당 사람 수를 높이와 색으로, 확대하면 집계구 1만9천 곳 단위의 골목 열지도로 바뀝니다. 자료 2018~2026년 7월, 타임바 연도를 따라 바뀝니다','background:linear-gradient(90deg,#FFE08A,#FF8A3C,#D6283C)')}
+ ${row('heat','유동인구 온도','서울 생활인구의 시간대별 인구입니다. 서울 전체로 볼 때는 행정동별 ㎢당 사람 수를 높이와 색으로, 확대하면 100m 네모 안에 머무는 사람을 온도 색으로 보여 줍니다(집계구 1만9천 곳으로 어림). 자료 2018~2026년 7월, 타임바 연도를 따라 바뀝니다',`background:${HEATP.BAR}`)}
  <div id="heatLeg" class="lleg heat" hidden><span>적음</span><span>2시간 평균 인구</span><span>많음</span></div>
- <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23" step="1" value="19"><b id="heatClk">19:00</b><small id="heatYr" class="mini"></small><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
+ <div id="heatCtl" class="heatc" hidden><button id="heatPP" aria-label="재생">▶</button><input id="heatR" type="range" min="0" max="23.9" step="0.1" value="19" aria-label="시각"><b id="heatClk">19:00</b><small id="heatYr" class="mini"></small><div class="seg mini2" id="heatDay"><button data-d="w" aria-pressed="true">평일</button><button data-d="s" aria-pressed="false">토</button></div></div>
  <h5 class="lgh">가게와 장소</h5>
  ${row('born','새로 연 가게','올해와 지난해 문 연 가게. 확대하면 초록 점으로 반짝입니다','background:#7CF29A')}
  ${row('gone','문 닫은 자리','최근 3년 사이 문 닫은 가게 자리. 빈 1층이 어디서 생기는지 봅니다','background:#FF5468')}
@@ -1901,8 +1963,8 @@ function buildLens(){const el=document.createElement('div');el.id='lensP';el.cla
  el.querySelector('#gearFromLayer').onclick=()=>{el.hidden=true;$('#gearBtn').click()};
  el.addEventListener('click',e=>{const b=e.target.closest('.lrow');if(b){const k=b.dataset.k;document.querySelectorAll('#lpre button').forEach(x=>x.setAttribute('aria-pressed','false'));setLens(k,!(k==='shops'?S.shops:LS[k]))}});
  $('#lensX').onclick=()=>{el.hidden=true;$('#shopBtn').setAttribute('aria-pressed','false')};
- $('#heatR').oninput=e=>{heatH=+e.target.value;heatPlay=false;$('#heatPP').textContent='▶';updateHeat()};
- $('#heatPP').onclick=()=>{heatPlay=!heatPlay;heatT=0;$('#heatPP').textContent=heatPlay?'❚❚':'▶'};
+ $('#heatR').oninput=e=>{heatH=+e.target.value;heatRun(false);updateHeat()};
+ $('#heatPP').onclick=()=>heatRun(!heatPlay);
  $('#heatDay').onclick=e=>{const b=e.target.closest('button');if(!b)return;heatDay=b.dataset.d;$('#heatDay').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateHeat()};
  const sb=$('#shopBtn');sb.textContent='레이어';sb.setAttribute('aria-label','레이어 켜고 끄기');sb.setAttribute('aria-pressed','false');
  sb.onclick=()=>{el.hidden=!el.hidden;sb.setAttribute('aria-pressed',!el.hidden);if(!el.hidden){$('#gear').hidden=true;$('#gearBtn').setAttribute('aria-pressed','false')}}}
@@ -2264,7 +2326,7 @@ async function init(){
   tp.textContent=t;tp.style.left=Math.min(innerWidth-tp.offsetWidth-8,e.originalEvent.clientX+14)+'px';tp.style.top=(e.originalEvent.clientY+14)+'px';tp.style.opacity=1});
  map.on('mouseout',()=>{$('#tip').style.opacity=0;bHover(0)});
  map.on('zoomend',()=>{if(S.viz==='spike'){lastCellsKey='';updateCells(true)}});
- {let zz=0;map.on('zoomend',()=>{const b=map.getZoom()<13;if(b!==zz){zz=b;if(LS.heat)updateLegend()}})}
+ {let zz=0;map.on('zoomend',()=>{const b=map.getZoom()<12.4;if(b!==zz){zz=b;if(LS.heat)updateLegend()}});map.on('moveend',()=>{if(LS.heat&&POP&&heatView())heatPaint()})}
  map.on('dragstart',stopIntro);map.on('wheel',stopIntro);
 }
 
@@ -2310,7 +2372,7 @@ function tSteps(){const mob=MQ.matches,c=tCell(),cn=c?nameOf(c):'';const nl=litN
  {ch:2,st:{cell:c&&c.id,tab:'story'},t:'#dShare',pad:6,t2:'#drawer',k:'동네 페이지 · 링크',h:'링크 복사',x:'보고 있는 동네와 탭까지 담긴 주소가 복사됩니다. 메신저에 붙이면 받은 사람도 같은 화면에서 시작합니다.'},
  {ch:2,st:{cell:c&&c.id,tab:'story'},t:'#dModel',pad:4,t2:'#drawer',k:'동네 페이지 · 정밀 모형',h:'정밀 모형과 걸어 보기',x:'이 골목의 건물을 실제 층수와 길 폭대로 세우고 가게 간판을 단 모형이 열립니다. 걸어 보기를 누르면 사람 눈높이로 내려가 골목을 직접 걷습니다. 시간과 계절을 바꾸면 그림자와 사람 수가 따라 바뀝니다.'},
  {ch:2,st:{cell:c&&c.id,tab:'story'},t:'#dBrief',pad:4,t2:'#drawer',k:'동네 페이지 · 브리핑',h:'동네 브리핑',x:'건물, 가게, 유동인구, 매출이 1분 남짓한 영상으로 이어지고 해 질 무렵의 동네로 끝납니다. 지도 오른쪽 브리핑 단추로도 켜고, 끄면 보던 지도 그대로 돌아옵니다. 보던 장면은 그림으로 저장할 수 있습니다.'},
- {ch:2,st:{cell:c&&c.id,tab:'story'},t:'#dMore',pad:4,t2:'#drawer',k:'동네 페이지 · 대상지 분석',h:'재고, 견주고, 장표로 받습니다',x:'구역 재기는 이 자리 반경 안의 가게와 사람을 셉니다. 비교 담기로 세 곳까지 나란히 놓고, 장표 받기를 누르면 대상지 분석이 파워포인트 파일로 내려옵니다. 글자와 숫자, 그래프를 그대로 고칠 수 있습니다.'},
+ {ch:2,st:{cell:c&&c.id,tab:'story'},t:'#dMore',pad:4,t2:'#drawer',k:'동네 페이지 · 대상지 분석',h:'재고, 견주고, 장표로 받습니다',x:'버퍼는 이 자리 둘레에 원을 놓고 가게와 사람을 셉니다. 비교 담기로 세 곳까지 나란히 놓고, 장표 받기를 누르면 대상지 분석이 파워포인트 파일로 내려옵니다. 글자와 숫자, 그래프를 그대로 고칠 수 있습니다.'},
  {ch:2,st:{bld:{f:1}},t:'#drawer',k:'건물 페이지',h:'건물을 누르면 층이 벌어집니다',x:'골목까지 확대하면 건물을 하나씩 누를 수 있습니다. 지금 열린 곳은 연남장입니다. 건축물대장에 적힌 층별 용도를 색으로 나누고, 그 층에 지금 있는 가게와 이 자리를 거쳐 간 음식점을 함께 적습니다.'},
  {ch:2,st:{bld:{f:3,go:'#bFit'}},t:'#bFit',t2:'#drawer',k:'건물 페이지 · 층마다',h:'이 동네에서 이 층에 맞는 업종',x:'층을 고르면 동네 조건으로 셈한 업종 넷과 이유, 5년 버틴 비율이 나옵니다. 근린생활시설 100㎡ 한 층을 두고 셈한 답이라, 그 건물의 크기나 임대료까지 본 것은 아닙니다.'},
  {ch:2,st:{cam:'seoul'},t:'#dayBtn',pad:4,k:'오른쪽 버튼 · 하루',h:'서울의 하루',x:'사람들이 몇 시에 어디로 모이는지 점의 흐름으로 돌려 봅니다. 토요일에 더 붐비는 동네 순위가 있어, 일부러 찾아가는 동네를 숫자로 고를 수 있습니다.'},
@@ -2320,10 +2382,10 @@ function tSteps(){const mob=MQ.matches,c=tCell(),cn=c?nameOf(c):'';const nl=litN
  {ch:2,st:{cam:'seoul',mode:'2d'},t:'#mode',pad:4,k:'오른쪽 버튼 · 3D',h:'3D와 2D',x:'2D로 바꾸면 위에서 내려다본 평면 지도가 됩니다. 출력하거나 캡처해서 문서에 넣을 때 편합니다.'},
  {ch:2,st:{cam:'seoul',base:'map',lens:1},t:'#base',pad:4,k:'레이어 · 바탕',h:'위성과 지도',x:'바탕을 위성사진과 어두운 지도 사이에서 바꿉니다. 골목 가까이 들어가면 실제 높이로 세운 건물이 올라옵니다.'},
  {ch:2,st:{lens:1},t:'#lensP',k:'오른쪽 버튼 · 레이어',h:`레이어 ${nLay}가지를 한 곳에서 켜고 끕니다`,x:'흐름과 신호, 분석 지표, 사람과 돈, 가게와 장소, 걸러 읽을 곳, 바탕으로 나눴습니다. 모든 레이어는 아래 타임바 연도를 따라 함께 바뀝니다.'},
- {ch:2,dim:.3,st:{lens:1,ls:{heat:true},cam:'seoul'},t:'#lensP [data-k=heat]',k:'레이어 · 유동인구',h:'유동인구',x:'시간대별 생활인구입니다. 서울 전체로 보면 행정동별 격차가, 가까이 들어가면 집계구 단위 열지도가 보입니다. 재생하면 하루가 돌아갑니다.'},
+ {ch:2,dim:.3,st:{lens:1,ls:{heat:true},cam:'seoul'},t:'#lensP [data-k=heat]',k:'레이어 · 유동인구',h:'유동인구',x:'시간대별 생활인구입니다. 서울 전체로 보면 행정동별 격차가, 가까이 들어가면 100m 네모에 머무는 사람이 파랑에서 빨강까지 온도로 보입니다. 하루가 저절로 흐르고, 막대로 시각을 고를 수 있습니다.'},
  {ch:2,dim:.3,st:{lens:1,ls:{uni:true,cons:true,lodge:true},cam:{center:[126.975,37.555],zoom:12.2}},t:'#lensP [data-k=uni]',k:'레이어 · 걸러 읽을 곳',h:'가짜 신호 걸러 읽기',x:'대학 캠퍼스, 공사·재개발 터, 숙박 밀집입니다. 신호가 켜졌어도 학생 수요, 새 아파트 입주, 관광객 때문일 수 있습니다. 이런 곳 옆의 신호는 한 번 더 의심해 봅니다.'},
  {ch:2,st:{gear:1},t:'#gear',k:'레이어 · 신호 기준값',h:'신호 기준값을 모두 공개합니다',x:'1.5배, 10곳, 25% 같은 기준을 화면에서 바로 바꿀 수 있고, 바꾸면 켜지는 칸이 즉시 다시 계산됩니다. 기준을 숨기지 않는 게 이 도구의 원칙입니다.'},
- {ch:2,st:{cam:'seoul'},t:'#areaBtn',pad:4,k:'오른쪽 버튼 · 구역',h:'구역 재기',x:'대상지를 직접 고르는 버튼입니다. 반경을 골라 지도를 누르거나 모서리를 차례로 찍어 대상지 모양대로 그리면, 그 안의 가게 수와 4년 변화, 시간대별 사람 수가 서울 값과 나란히 나옵니다.'},
+ {ch:2,st:{cam:'seoul'},t:'#areaBtn',pad:4,k:'오른쪽 버튼 · 버퍼',h:'버퍼',x:'지도를 누르면 그 자리에 원이 놓입니다. 가장자리 손잡이를 끌면 크기가, 가운데 점을 끌면 자리가 바뀌고 머무는 사람의 온도와 가게 수가 바로 따라옵니다. 원 안의 바탕색은 유동인구, 건물 쓰임, 매출 가운데 고르고, 켜 둔 그대로 이미지로 받습니다.'},
  {ch:2,st:{walk:1},t:'#walkP',k:'오른쪽 버튼 · 답사',h:'답사 코스 만들기',x:'출발점과 도착점을 찍으면 걸어갈 길을 그리고, 길목에서 들를 만한 가게를 최대 7곳 골라 설명을 붙입니다. 그 길을 정밀 모형에서 미리 걸어 볼 수 있고, 코스는 링크로 공유됩니다.'},
  {ch:2,dim:.3,st:{year:YMAX},t:'#mapLeg',pad:4,k:'범례',h:'켜진 것만 범례에 나옵니다',x:'레이어를 켜고 끌 때마다 범례가 따라 바뀝니다. 접어 둘 수도 있습니다.'},
  {ch:2,st:{},t:mob?'#mtop':'.search',pad:4,k:'검색',h:'부르던 이름으로 찾기',x:'연남동 같은 동 이름과 해방촌, 가로수길 같은 별명은 물론 지하철역, 길, 장소, 가게 이름으로도 찾습니다. 연무장길처럼 길을 고르면 그 길이 지도에서 빛나고, 주소를 넣으면 그 건물이 열립니다.'},
@@ -2635,7 +2697,7 @@ function arPop(R,w=360,h=90){const m=Math.max(1,...R.w,...R.s),X=i=>i/11*w,V=v=>
 const AR={on:false,r:500,a:null,res:null,pts:[],keep:null,ghost:null,job:0};
 const shopRow=(s,k)=>`<button class="arsh" data-s="${k}"><b>${esc(s.n)}</b><small>${esc(s.u)} · ${s.o}년부터</small></button>`;
 function areaHTML(R){const n=R.i+R.f,F5=arFrom(R),K=R.kinds.slice(0,6),mk=Math.max(1,...K.map(k=>Math.max(k[1],k[2])));
- return `<div class="sec aract"><button class="btn" id="arDeck">장표로 받기</button><button class="btn ghost" id="arCmp">비교에 담기</button><div class="arlk"><button class="lnk" id="arPng">지도 그림</button><button class="lnk" id="arCsv">가게 목록</button><a class="lnk" id="arMdl" href="${modelURL(R.cen[0],R.cen[1],R.n)}">정밀 모형</a><button class="lnk" id="arNm">이름 바꾸기</button></div><p class="mini" id="arMsg" aria-live="polite">장표는 글자, 표, 그래프를 고칠 수 있는 파워포인트 파일입니다.</p></div>
+ return `<div class="sec aract"><button class="btn" id="arDeck">장표로 받기</button><button class="btn ghost" id="arCmp">비교에 담기</button><div class="arlk"><button class="lnk" id="arCsv">가게 목록</button><a class="lnk" id="arMdl" href="${modelURL(R.cen[0],R.cen[1],R.n)}">정밀 모형</a><button class="lnk" id="arNm">이름 바꾸기</button></div><p class="mini" id="arMsg" aria-live="polite">장표는 글자, 표, 그래프를 고칠 수 있는 파워포인트 파일입니다.</p></div>
  <div class="sec"><div class="sh"><h3>한눈에</h3><span>${R.km.toFixed(2)}㎢</span></div>${arRead(R).map(t=>`<p class="lede">${esc(t).replace(/\)(?=[가-힣])/g,')\u2060')}</p>`).join('')}${n?arChart(R):''}</div>
  ${n?`<div class="sec"><div class="sh"><h3>문 연 곳과 닫은 곳</h3><span>독립 가게, 해마다</span></div>${arBars(R)}<p class="mini">최근 4년 동안 ${R.o4}곳이 열고 ${R.c4}곳이 닫았습니다. 지금 가게의 나이 중간값은 ${R.age==null?'없음':R.age+'년'}입니다(서울 ${SEO.age}년). 10년 넘은 가게는 ${R.old10}곳입니다.</p></div>
  <div class="sec"><div class="sh"><h3>업종</h3><span>지금, 괄호는 4년 새</span></div>${K.map(k=>`<div class="orow"><span>${esc(k[0])}</span><div><i style="width:${k[1]/mk*100}%"></i></div><em>${k[1]}<small> (${k[1]===k[2]?'그대로':sgn(k[1]-k[2])})</small></em></div>`).join('')}<p class="mini">독립 가게 가운데 술집은 ${R.night}%입니다(서울 ${SEO.night}%).</p></div>`:''}
@@ -2646,10 +2708,9 @@ function areaHTML(R){const n=R.i+R.f,F5=arFrom(R),K=R.kinds.slice(0,6),mk=Math.m
  ${R.sp.length?`<div class="sec"><div class="sh"><h3>안에 있는 장소</h3><span>공원, 문화시설, 시장 등</span></div><div class="names">${R.sp.slice(0,14).map(q=>`<span>${esc(q.n)}<i>${esc(q.g)}</i></span>`).join('')}</div></div>`:''}
  ${n?`<div class="sec"><div class="sh"><h3>먼저 볼 가게</h3><span>누르면 지도에 표시</span></div>${R.olds.length?`<p class="arh">오래 버틴 가게</p>${R.olds.slice(0,5).map((s,i)=>shopRow(s,'o'+i)).join('')}`:''}${R.news.length?`<p class="arh">최근에 연 가게</p>${R.news.slice(0,5).map((s,i)=>shopRow(s,'n'+i)).join('')}`:''}<p class="mini">연도는 영업 신고를 한 해입니다. 이름만 바꿔 이어받은 가게가 섞여 있을 수 있습니다.</p></div>`:''}
  <div class="sec"><div class="sh"><h3>무엇을 셌나</h3><span>읽을 때 주의</span></div><p class="mini" style="margin:0">카페, 양식, 일식, 이국 음식, 베이커리, 디저트, 술집만 셉니다. 한식, 분식, 중식과 편의점, PC방은 세지 않습니다. 상호와 개업일은 서울시 인허가 자료(${ARDATE})이고, 신고하지 않고 문을 닫은 곳이 남아 있을 수 있습니다. 사람 수는 서울 생활인구의 집계구 ${R.np}곳을 더한 값입니다. 숫자는 현장 확인 전 초안입니다.</p></div>`}
-function arShow(R){AR.res=R;$('#dKick').textContent='구역 페이지';$('#dTitle').textContent=R.n;const c=R.c0;$('#dSub').textContent=`${guOf(c)} ${c?c.short:''} 일대 · ${R.km.toFixed(2)}㎢`;
+function arShow(R){AR.res=R;$('#dKick').textContent='버퍼 페이지';$('#dTitle').textContent=R.n;const c=R.c0;$('#dSub').textContent=`${guOf(c)} ${c?c.short:''} 일대 · ${R.km.toFixed(2)}㎢`;
  const B=$('#dBody');B.innerHTML=areaHTML(R);B.scrollTop=0;
  $('#arDeck').onclick=e=>arJob(e.currentTarget,()=>deck([AR.res]),'장표를 받았습니다. 파워포인트에서 글자, 표, 그래프를 바로 고칠 수 있습니다.');
- $('#arPng').onclick=e=>arJob(e.currentTarget,()=>mapPng(AR.res),'지도 그림을 받았습니다. 출처 줄은 지우지 말아 주세요.');
  $('#arCsv').onclick=e=>arJob(e.currentTarget,async()=>shopCsv(AR.res),'가게 목록을 받았습니다. 엑셀이나 시트에서 열립니다.');
  $('#arCmp').onclick=()=>{const m=cmpAdd(AR.res);$('#arMsg').textContent=m};
  $('#arNm').onclick=()=>{const h=$('#dTitle');if(h.querySelector('input'))return;h.innerHTML=`<input class="in" id="arIn" maxlength="24" aria-label="구역 이름" value="${esc(AR.res.n)}">`;const i=$('#arIn');i.focus();i.select();let done=0;const end=ok=>{if(done)return;done=1;const v=i.value.trim();if(ok&&v){AR.a.n=v;AR.res={...AR.res,n:v};arHash();CMP.forEach(c=>{if(arKey(c.A)===arKey(AR.a))c.n=c.A.n=v});cmpTray()}h.textContent=AR.res.n};i.onblur=()=>end(1);i.onkeydown=e=>{if(e.key==='Enter')end(1);if(e.key==='Escape'){end(0);e.stopPropagation()}}};
@@ -2673,31 +2734,31 @@ function arLayers(){if(map.getSource('ar'))return;['ar','arm','arg','arp','arv']
 const POLYF=R=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[R]}});
 const shopK=s=>s.f?'f':s.o>YMAX-4?'n':'i';
 // 재고 나면 브랜드 이름표를 치워 가게 점이 보이게 한다
-const arPoi=()=>['poi','poi-l2','poi-l3'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',AR.a||!LS.poi?'none':'visible'));
-function arDraw(){const A=AR.a;arPoi();map.getSource('ar').setData(FC(A?[POLYF(arRing(A))]:[]));map.getSource('arm').setData(FC(A?[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[126,37],[128,37],[128,38.2],[126,38.2],[126,37]],arRing(A).reverse()]}}]:[]));
- map.getSource('arp').setData(FC(AR.res&&A?AR.res.now.map((s,i)=>PTF([s.lon,s.lat],{k:shopK(s),n:s.n,i})):[]))}
-function arGhost(p){let g=[],v=[];if(AR.r){if(p&&!MQ.matches)g=[POLYF(arRing({k:'c',c:p,r:AR.r}))]}else{const P=AR.pts;v=P.map((q,i)=>PTF(q,{i}));const Q=p&&!MQ.matches?[...P,p]:P;if(Q.length>=3)g=[POLYF([...Q,Q[0]])];else if(Q.length===2)g=[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:Q}}]}
+const arPoi=()=>['poi1','poi','poi-l1','poi-l2','poi-l3'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',(AR.a?BU.on.poi:LS.poi)?'visible':'none'));
+function arRingDraw(A){map.getSource('ar').setData(FC(A?[POLYF(arRing(A))]:[]));map.getSource('arm').setData(FC(A?[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[126,37],[128,37],[128,38.2],[126,38.2],[126,37]],arRing(A).reverse()]}}]:[]))}
+function arDraw(){const A=AR.a;arPoi();arRingDraw(A);if(A)buSet(A);else{buOut();map.getSource('arp').setData(FC([]))}}
+function arGhost(p){let g=[],v=[];if(AR.r){if(p&&!MQ.matches&&!AR.a)g=[POLYF(arRing({k:'c',c:p,r:AR.r}))]}else{const P=AR.pts;v=P.map((q,i)=>PTF(q,{i}));const Q=p&&!MQ.matches?[...P,p]:P;if(Q.length>=3)g=[POLYF([...Q,Q[0]])];else if(Q.length===2)g=[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:Q}}]}
  map.getSource('arg').setData(FC(g));map.getSource('arv').setData(FC(v))}
-function arBar(){let el=$('#areaBar');if(!el){el=document.createElement('div');el.id='areaBar';el.className='abar float';el.setAttribute('role','region');el.setAttribute('aria-label','구역 재기');document.body.appendChild(el);
-  el.innerHTML=`<div class="seg sm" role="group" aria-label="재는 범위">${[300,500,1000,0].map(r=>`<button data-r="${r}">${r?rTxt(r):'직접 그리기'}</button>`).join('')}</div><p id="abT"></p><span id="abA"></span><button class="x" id="abX" aria-label="구역 재기 끝내기">×</button>`;
+function arBar(){let el=$('#areaBar');if(!el){el=document.createElement('div');el.id='areaBar';el.className='abar float';el.setAttribute('role','region');el.setAttribute('aria-label','버퍼');document.body.appendChild(el);
+  el.innerHTML=`<div class="seg sm" role="group" aria-label="재는 범위">${[300,500,1000,0].map(r=>`<button data-r="${r}">${r?rTxt(r):'직접 그리기'}</button>`).join('')}</div><p id="abT"></p><span id="abA"></span><button class="x" id="abX" aria-label="버퍼 끄기">×</button>`;
   el.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;AR.r=r;AR.pts=[];arGhost();arDbl();if(r&&AR.a&&AR.a.k==='c')arSet({k:'c',c:AR.a.c,r,n:AR.a.pn?`${AR.a.pn} 반경 ${rTxt(r)}`:undefined,pn:AR.a.pn});else if(!r&&AR.a){closeDrawer()}arTx()};
   $('#abX').onclick=()=>arExit();
   el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='undo'){AR.pts.pop();arGhost();arTx()}else arDone()})}
  el.hidden=false;arTx()}
 const arDbl=()=>map.doubleClickZoom[AR.on&&!AR.r?'disable':'enable']();
 function arTx(){const el=$('#areaBar');if(!el)return;el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===AR.r));const n=AR.pts.length;
- $('#abT').textContent=AR.r?(AR.a?'다른 곳을 누르면 거기를 다시 잽니다.':'지도를 누르면 그 자리를 중심으로 가게와 사람을 셉니다.'):n?(n<3?`모서리를 ${3-n}번 더 누릅니다.`:'모서리를 더 누르거나 완성을 누릅니다.'):AR.a?'새로 그리려면 지도에서 모서리를 다시 누릅니다.':'잴 구역의 모서리를 차례로 누릅니다.';
+ $('#abT').textContent=AR.r?(AR.a?'원의 손잡이를 끌면 크기가 바뀝니다. 다른 곳을 누르면 거기로 옮깁니다.':'지도를 누르면 그 자리에 원을 놓고 안쪽을 셉니다.'):n?(n<3?`모서리를 ${3-n}번 더 누릅니다.`:'모서리를 더 누르거나 완성을 누릅니다.'):AR.a?'새로 그리려면 지도에서 모서리를 다시 누릅니다.':'잴 구역의 모서리를 차례로 누릅니다.';
  $('#abA').innerHTML=!AR.r&&n?`<button class="btn ghost" data-a="undo">하나 지우기</button><button class="btn" data-a="ok" ${n<3?'disabled':''}>완성</button>`:''}
-function arClick(e){const p=[e.lngLat.lng,e.lngLat.lat];if(AR.r){const h=AR.a?map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['arp']}):[];if(h.length&&map.getZoom()>=14.6){const s=AR.res.now[h[0].properties.i];if(s){arPin([s.lon,s.lat],`${s.n} · ${s.u} · ${s.o}년부터`);return}}arSet({k:'c',c:p,r:AR.r});return}
+function arClick(e){const p=[e.lngLat.lng,e.lngLat.lat];if(AR.r){const h=AR.a?map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['arp']}):[];if(h.length&&map.getZoom()>=14.6){const s=BU.now[h[0].properties.i];if(s){arPin([s.lon,s.lat],`${s.n} · ${s.u} · ${s.o}년부터`);return}}arSet({k:'c',c:p,r:AR.r});return}
  if(AR.pts.length>=3){const a=map.project(AR.pts[0]);if(Math.hypot(a.x-e.point.x,a.y-e.point.y)<16){arDone();return}}if(AR.a)closeDrawer();if(AR.pts.length<24)AR.pts.push(p);arGhost();arTx()}
-function arMove(e){const c=map.getCanvas();c.style.cursor='crosshair';const tp=$('#tip');const h=AR.res&&AR.a?map.queryRenderedFeatures(e.point,{layers:['arp']}):[];if(h.length){const s=AR.res.now[h[0].properties.i];c.style.cursor='pointer';if(s){tp.textContent=`${s.n} · ${s.u} · ${s.o}년부터${s.f?' · 프랜차이즈':''}`;tp.style.opacity=1;tp.style.left=Math.min(innerWidth-240,e.point.x+14)+'px';tp.style.top=e.point.y+14+'px'}arGhost();return}
+function arMove(e){const c=map.getCanvas();c.style.cursor='crosshair';const tp=$('#tip');if(BU.drag)return;const h=AR.a?map.queryRenderedFeatures(e.point,{layers:['arp']}):[];if(h.length){const s=BU.now[h[0].properties.i];c.style.cursor='pointer';if(s){tp.textContent=`${s.n} · ${s.u} · ${s.o}년부터${s.f?' · 프랜차이즈':''}`;tp.style.opacity=1;tp.style.left=Math.min(innerWidth-240,e.point.x+14)+'px';tp.style.top=e.point.y+14+'px'}arGhost();return}
  tp.style.opacity=0;arGhost([e.lngLat.lng,e.lngLat.lat])}
 function arDone(){if(AR.pts.length<3)return;const A={k:'p',p:AR.pts.slice()};if(arKm(A)>ARMAX){$('#abT').textContent=`${arKm(A).toFixed(1)}㎢는 너무 넓습니다. ${ARMAX}㎢보다 작게 그려 주세요.`;return}AR.pts=[];arGhost();arSet(A)}
 function arSet(A,o={}){const [w,s,e,n]=arBB(A);if(w<DB.w[0]||s<DB.w[1]||e>DB.e[0]||n>DB.e[1]){$('#abT')&&($('#abT').textContent='서울 안에서 골라 주세요.');return}
- AR.a=A;AR.res=null;const j=++AR.job;S.sel=null;updateSel();if(map.getSource('lb'))map.getSource('lb').setData(FC([]));arGhost();arDraw();arTx();
- const D_=$('#drawer');D_.hidden=false;D_.dataset.k='area';document.body.classList.add('dopen');if(MQ.matches)$('#rail').style.display='none';$('#dKick').textContent='구역 페이지';$('#dTitle').textContent=arLabel(A);$('#dSub').textContent='';$('#dBody').innerHTML='<div class="sec"><p class="lede">이 범위 안의 가게와 사람을 세는 중입니다.</p></div>';arHash();
- if(o.fit!==0){const p=pad();map.fitBounds([[w,s],[e,n]],{padding:{left:p.left+24,right:p.right+24,top:p.top+(MQ.matches?8:60),bottom:MQ.matches?p.bottom:60},pitch:0,bearing:0,duration:RM?0:1100,maxZoom:16.4,easing:EZ})}
- return measure(A).then(R=>{if(j!==AR.job||!AR.a)return;arShow(R);arDraw()}).catch(e=>{console.error(e);if(j===AR.job)$('#dBody').innerHTML='<div class="sec"><p class="lede">자료를 불러오지 못했습니다. 지도를 다시 눌러 주세요.</p></div>'})}
+ AR.a=A;AR.res=null;const j=++AR.job;if(!BU.A&&!RM&&BU.base==='heat'&&!o.soft)BU.play=true;S.sel=null;updateSel();if(map.getSource('lb'))map.getSource('lb').setData(FC([]));arGhost();arDraw();arTx();
+ const D_=$('#drawer');D_.hidden=false;D_.dataset.k='area';document.body.classList.add('dopen');if(MQ.matches)$('#rail').style.display='none';$('#dKick').textContent='버퍼 페이지';$('#dTitle').textContent=arLabel(A);const keep=o.soft&&$('#dBody .aract');D_.classList.toggle('stale',!!keep);if(!keep){$('#dSub').textContent='';$('#dBody').innerHTML='<div class="sec"><p class="lede">이 범위 안의 가게와 사람을 세는 중입니다.</p></div>'}buPanel();arHash();
+ if(o.fit!==0){const p=BR.on&&!MQ.matches?{left:500,right:290,top:50,bottom:120}:pad(),Q=o.fitR?arBB({k:'c',c:A.c,r:o.fitR}):[w,s,e,n];map.fitBounds([[Q[0],Q[1]],[Q[2],Q[3]]],{padding:{left:p.left+24,right:p.right+(MQ.matches?34:84),top:MQ.matches?(BR.on?innerHeight*.21:p.top+8):p.top+60,bottom:MQ.matches?(BR.on?innerHeight*.46+66:p.bottom):60},pitch:0,bearing:0,duration:RM?0:1100,maxZoom:16.4,easing:EZ})}
+ return measure(A).then(R=>{if(j!==AR.job||!AR.a)return;D_.classList.remove('stale');const y=$('#dBody').scrollTop;arShow(R);buPanel();if(o.soft)$('#dBody').scrollTop=y;arDraw()}).catch(e=>{console.error(e);D_.classList.remove('stale');if(j===AR.job)$('#dBody').innerHTML='<div class="sec"><p class="lede">자료를 불러오지 못했습니다. 지도를 다시 눌러 주세요.</p></div>'})}
 function arClear(){AR.job++;AR.a=null;AR.res=null;const D_=$('#drawer');delete D_.dataset.k;$('#dKick').textContent='동네 페이지';if(map&&map.getSource('ar')){arDraw();arGhost()}arTx()}
 function arEnter(){if(AR.on)return;stopIntro();if(FP)stopFilm();if(!$('#drawer').hidden)closeDrawer();stopFlow();setPlay(false);['#lensP','#gear','#walkP'].forEach(s=>$(s)&&($(s).hidden=true));['#shopBtn','#walkBtn'].forEach(s=>$(s).setAttribute('aria-pressed','false'));WALK.pick=null;
  arLayers();AR.on=true;AR.keep=layersQuiet(['poi']);document.body.classList.add('areaing');$('#areaBtn').setAttribute('aria-pressed','true');AR.pts=[];arBar();arDbl();map.getCanvas().style.cursor='crosshair';if(MQ.matches)setRailMin(true)}
@@ -2715,10 +2776,10 @@ function shopCsv(R){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,Y=YMAX,L=
  rows.push([],[`${R.n}, ${R.km.toFixed(2)}㎢. 서울시 인허가 자료 ${ARDATE} 기준. 카페·양식·일식·이국 음식·베이커리·디저트·술집만 있고 한식·분식·중식과 편의점·PC방은 없습니다. 폐업은 최근 4년치입니다.`]);
  saveBlob(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),fname(R,'가게 목록')+'.csv')}
 // 흰 바탕 지도: 위성 사진 없이 우리 지도 자료만으로 그린다 (제안서에 넣어도 되는 그림)
-function paperStyle(R){const A=R.A,near=R.st.filter(s=>s.d<A.r*1.8||s.d<900).slice(0,6),B=SUB?SUB.s:[];
+function paperStyle(R,o={}){const A=R.A,near=R.st.filter(s=>s.d<A.r*1.8||s.d<900).slice(0,6),B=SUB?SUB.s:[];
  const pts=R.now.map(s=>PTF([s.lon,s.lat],{k:shopK(s),n:s.n})),sts=B.filter(q=>near.some(s=>s.n===q[0]&&hav([q[1],q[2]],R.cen)<1300)).map(q=>PTF([q[1],q[2]],{n:q[0]+'역'})),sp=R.sp.filter(q=>q.r).slice(0,8).map(q=>PTF(q.c,{n:q.n}));
  const rd=(id,lay,kd,w,c,mz)=>({id,type:'line',source:'v','source-layer':lay,minzoom:mz,filter:['in',kind,['literal',kd]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':zi(w)}});
- return {version:8,glyphs:'cfm://g/{fontstack}/{range}',sources:{v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:8,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},m:{type:'geojson',data:FC([{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[126,37],[128,37],[128,38.2],[126,38.2],[126,37]],arRing(A).reverse()]}}])},a:{type:'geojson',data:FC([POLYF(arRing(A))])},p:{type:'geojson',data:FC(pts)},s:{type:'geojson',data:FC(sts)},q:{type:'geojson',data:FC(sp)}},
+ const sty={version:8,glyphs:'cfm://g/{fontstack}/{range}',sources:{v:{type:'vector',tiles:['cfm://t/{z}/{x}/{y}'],minzoom:8,maxzoom:15,bounds:[126.6,37.3,127.35,37.8]},...(o.img?{bz:{type:'image',url:o.img,coordinates:o.box}}:{}),lz:{type:'geojson',data:FC(o.lab||[])},m:{type:'geojson',data:FC([{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[126,37],[128,37],[128,38.2],[126,38.2],[126,37]],arRing(A).reverse()]}}])},a:{type:'geojson',data:FC([POLYF(arRing(A))])},p:{type:'geojson',data:FC(pts)},s:{type:'geojson',data:FC(sts)},q:{type:'geojson',data:FC(sp)}},
  layers:[{id:'bg',type:'background',paint:{'background-color':'#F3F3EF'}},
   {id:'wood',type:'fill',source:'v','source-layer':'landcover',filter:['==',kind,'wood'],paint:{'fill-color':'#DFE8D9'}},
   {id:'green',type:'fill',source:'v','source-layer':'landuse',filter:['in',kind,['literal',['park','cemetery','pitch','farm']]],paint:{'fill-color':'#DCE7D5'}},
@@ -2727,6 +2788,7 @@ function paperStyle(R){const A=R.A,near=R.st.filter(s=>s.d<A.r*1.8||s.d<900).sli
   rd('r0','roads2',['minor','svc'],[[13,1],[15,4.4],[18,17]],'#FFFFFF',12),rd('r1','roads',['mid'],[[11,1.4],[14,5],[18,24]],'#FFFFFF',10),rd('r2','roads',['major','hwy'],[[9,1.4],[12,3],[14,7],[18,30]],'#FFFFFF',9),
   {id:'rail',type:'line',source:'v','source-layer':'roads',filter:['==',kind,'rail'],paint:{'line-color':'#B9BDB8','line-width':zi([[10,.8],[15,2]]),'line-dasharray':[5,2]}},
   {id:'b',type:'fill',source:'v','source-layer':'buildings',minzoom:13,paint:{'fill-color':'#C6CAC5'}},
+  ...(o.img?[{id:'bz',type:'raster',source:'bz',paint:{'raster-opacity':o.op||.8,'raster-fade-duration':0}}]:[]),
   {id:'m',type:'fill',source:'m',paint:{'fill-color':'#FAFAF7','fill-opacity':.62}},
   {id:'al',type:'line',source:'a',paint:{'line-color':'#F0531F','line-width':3}},
   {id:'p',type:'circle',source:'p',layout:{'circle-sort-key':['match',['get','k'],'n',3,'i',2,1]},paint:{'circle-radius':zi([[13.4,2.4],[14.4,3.4],[16,6]],1.3),'circle-color':['match',['get','k'],'n','#F0531F','f','#8B9794','#14897D'],'circle-stroke-color':'#fff','circle-stroke-width':.9}},
@@ -2734,23 +2796,136 @@ function paperStyle(R){const A=R.A,near=R.st.filter(s=>s.d<A.r*1.8||s.d<900).sli
   ...(R.now.length<=60?[{id:'pn',type:'symbol',source:'p',layout:{'text-field':['get','n'],'text-font':F.med,'text-size':12,'text-anchor':'top','text-offset':[0,.7],'text-max-width':9,'text-optional':true,'symbol-sort-key':['match',['get','k'],'f',2,1]},paint:{'text-color':'#46534F','text-halo-color':'#fff','text-halo-width':1.8}}]:[]),
   {id:'sd',type:'circle',source:'s',paint:{'circle-radius':6,'circle-color':'#23302E','circle-stroke-color':'#fff','circle-stroke-width':2}},
   {id:'sl',type:'symbol',source:'s',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':16,'text-anchor':'top','text-offset':[0,.6],'text-allow-overlap':true},paint:{'text-color':'#1B2624','text-halo-color':'#fff','text-halo-width':2.4}},
-  {id:'ql',type:'symbol',source:'q',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':14,'text-max-width':8,'text-padding':6},paint:{'text-color':'#2B3A37','text-halo-color':'#fff','text-halo-width':2.4}}]}}
-async function paperMap(R,w,h,pr){const box=document.createElement('div');box.setAttribute('aria-hidden','true');box.style.cssText=`position:fixed;left:-9999px;top:0;width:${w}px;height:${h}px`;document.body.appendChild(box);pr=pr||(MQ.matches?1.5:2);let m;
- try{const [a,b,c,d]=arBB(R.A);m=new maplibregl.Map({container:box,style:paperStyle(R),interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:pr,canvasContextAttributes:{antialias:true,preserveDrawingBuffer:true},bounds:[[a,b],[c,d]],fitBoundsOptions:{padding:Math.round(h*.07)},localIdeographFontFamily:"'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"});
+  {id:'ql',type:'symbol',source:'q',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':14,'text-max-width':8,'text-padding':6},paint:{'text-color':'#2B3A37','text-halo-color':'#fff','text-halo-width':2.4}},
+  {id:'lz',type:'symbol',source:'lz',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':17,'text-offset':[0,-2],'text-allow-overlap':true},paint:{'text-color':'#1B2624','text-halo-color':'#fff','text-halo-width':2.6}}]};
+ if(!o.dark)return sty;
+ // 어두운 판: 같은 그림의 색만 바꾼다
+ const DK={'#F3F3EF':'#101C1F','#DFE8D9':'#15282A','#DCE7D5':'#17302F','#CBDCE3':'#0B1A2A','#FFFFFF':'#2B3F43','#B9BDB8':'#3A4F53','#C6CAC5':'#1C2D31','#FAFAF7':'#080F11','#7C8784':'#93A5A6','#fff':'#0B1517','#46534F':'#C4D0CE','#23302E':'#EAF1EF','#1B2624':'#FFFFFF','#2B3A37':'#EAF1EF','#8B9794':'#93A5A6','#14897D':'#3FC3B4'};
+ return JSON.parse(JSON.stringify(sty),(k,v)=>typeof v==='string'&&DK[v]?DK[v]:v)}
+async function paperMap(R,w,h,pr,o={}){const box=document.createElement('div');box.setAttribute('aria-hidden','true');box.style.cssText=`position:fixed;left:-9999px;top:0;width:${w}px;height:${h}px`;document.body.appendChild(box);pr=pr||(MQ.matches?1.5:2);let m;
+ try{const [a,b,c,d]=arBB(R.A);m=new maplibregl.Map({container:box,style:paperStyle(R,o),interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:pr,canvasContextAttributes:{antialias:true,preserveDrawingBuffer:true},bounds:[[a,b],[c,d]],fitBoundsOptions:{padding:Math.round(h*.07)},localIdeographFontFamily:"'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"});
   await new Promise(r=>{let t=setTimeout(()=>{if(m.areTilesLoaded())r();else t=setTimeout(r,15000)},15000);m.once('idle',()=>{clearTimeout(t);r()})});
   const cv=document.createElement('canvas');cv.width=Math.round(w*pr);cv.height=Math.round(h*pr);const x=cv.getContext('2d');x.drawImage(m.getCanvas(),0,0,cv.width,cv.height);x.scale(pr,pr);
   const mpp=78271.517*Math.cos(R.cen[1]*Math.PI/180)/2**m.getZoom(),L=[100,200,300,500].filter(v=>v/mpp<w*.2).pop()||100,l=L/mpp;x.font='600 14px "Pretendard Variable",Pretendard,sans-serif';
-  x.fillStyle='rgba(255,255,255,.9)';x.fillRect(16,h-50,l+28,36);x.fillStyle='#23302E';x.fillText(`${L}m`,30,h-31);x.fillRect(30,h-25,l,3);
-  const s='지도 © OpenStreetMap 기여자 · Overture Maps · 서울 열린데이터';x.font='500 12px "Pretendard Variable",Pretendard,sans-serif';const tw=x.measureText(s).width;x.fillStyle='rgba(255,255,255,.88)';x.fillRect(w-tw-20,h-26,tw+20,26);x.fillStyle='#5B6663';x.fillText(s,w-tw-10,h-9);
+  const bg=o.dark?'rgba(14,25,27,.9)':'rgba(255,255,255,.9)',ik=o.dark?'#EAF1EF':'#23302E';x.fillStyle=bg;x.fillRect(16,h-50,l+28,36);x.fillStyle=ik;x.fillText(`${L}m`,30,h-31);x.fillRect(30,h-25,l,3);
+  const s='지도 © OpenStreetMap 기여자 · Overture Maps · 서울 열린데이터';x.font='500 12px "Pretendard Variable",Pretendard,sans-serif';const tw=x.measureText(s).width;x.fillStyle=bg;x.fillRect(w-tw-20,h-26,tw+20,26);x.fillStyle=o.dark?'#93A5A6':'#5B6663';x.fillText(s,w-tw-10,h-9);
   return cv}finally{if(m)m.remove();box.remove()}}
 const cvBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-async function mapPng(R){const w=1500,h=1000,cv=await paperMap(R,w,h),pr=cv.width/w,x=cv.getContext('2d');x.setTransform(pr,0,0,pr,0,0);
- const G=[['#F0531F','최근 4년에 연 가게'],['#14897D','그 전부터 있던 독립 가게'],['#8B9794','프랜차이즈']];x.font='600 14px "Pretendard Variable",Pretendard,sans-serif';const W=G.map(g=>x.measureText(g[1]).width+34);x.fillStyle='rgba(255,255,255,.92)';x.fillRect(16,16,W.reduce((a,b)=>a+b,0)+14,36);let a=30;G.forEach((g,i)=>{x.fillStyle=g[0];x.beginPath();x.arc(a+5,34,5.5,0,7);x.fill();x.fillStyle='#23302E';x.fillText(g[1],a+16,39);a+=W[i]});
- saveBlob(await cvBlob(cv,'image/png'),fname(R,'지도')+'.png')}
 // 서울 안에서 어디인지 보여 주는 작은 지도
 function locator(A,w=900,h=640){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);const X0=mx(126.755),X1=mx(127.19),Y0_=my(37.708),k=Math.min(w/(X1-X0),h/(my(37.42)-Y0_)),ox=(w-(X1-X0)*k)/2,P=c=>[ox+(mx(c[0])-X0)*k,(my(c[1])-Y0_)*k];
  x.fillStyle=x.strokeStyle='#DDE1DD';x.lineWidth=1;for(const a of ADM.d)for(const p of(a.g.type==='MultiPolygon'?a.g.coordinates:[a.g.coordinates])){x.beginPath();p[0].forEach((c,i)=>{const q=P(c);i?x.lineTo(...q):x.moveTo(...q)});x.closePath();x.fill();x.stroke()}
  (Array.isArray(A)?A:[A]).forEach(a=>{const q=P(arCen(a));x.fillStyle='rgba(240,83,31,.22)';x.beginPath();x.arc(...q,30,0,7);x.fill();x.fillStyle='#F0531F';x.beginPath();x.arc(...q,12,0,7);x.fill()});return cv}
+// ---------------------------------------------------------------- 버퍼: 원을 끌면 안쪽 색과 숫자가 바로 따라온다
+// 바탕색은 하나만(유동인구 온도, 건물 쓰임, 매출), 가게 점은 그 위에 겹친다. 온도의 색과 셈은 heat.js(BOUND MANAGER와 같은 부품)
+const BUMAX=1500,BUMIN=100;
+const BU={A:null,c:null,r:0,base:'heat',on:{n:true,i:true,f:true,poi:false},h:6,sat:false,play:false,L:null,B:null,at:{},now:[],W:null,H:null,sl:[],un:[],busy:0,t:0,ang:0,hd:null,cd:null,drag:false,cv:null,uc:null};
+const BUB=[['heat','유동인구'],['use','건물 쓰임'],['sales','매출'],['off','없음']],BUS=[['n','새로 연 가게'],['i','전부터 있던 독립 가게'],['f','프랜차이즈']];
+const SLR=[[0,56,48,78],[.35,112,78,150],[.65,190,112,160],[.85,240,170,140],[1,255,226,170]],slC=v=>{const k=Math.max(1,SLR.findIndex(s=>v<=s[0])),a=SLR[k-1],b=SLR[k],t=(v-a[0])/(b[0]-a[0]);return `rgb(${[1,2,3].map(i=>Math.round(a[i]+(b[i]-a[i])*t))})`},SLB=`linear-gradient(90deg,${SLR.map(s=>`rgb(${s.slice(1)}) ${s[0]*100}%`)})`;
+const buRad=A=>{const c=arCen(A);return A.k==='c'?A.r:Math.max(...A.p.map(p=>hav(c,p)))+4};
+const buXY=(p,c)=>[(p[0]-c[0])*mlon(c[1]),(p[1]-c[1])*MLAT];
+const buOff=(c,dx,dy)=>[c[0]+dx/mlon(c[1]),c[1]+dy/MLAT];
+// ---- 자료: 원보다 조금 넓게 받아 두고, 끄는 동안에는 받아 둔 것 안에서 골라 센다
+const buHas=(q,c,r)=>q&&hav(q.c,c)+r<=q.R;
+function buNeed(k,c,r,get){const q=BU.at[k];if(q&&(buHas(q,c,r)))return;const R=Math.min(BUMAX+250,Math.max(r*1.35,r+250)),job={c:c.slice(),R};BU.at[k]=job;BU.busy++;buDim();
+ get(job).then(v=>{if(BU.at[k]===job)job.v=v},e=>{console.error(e);if(BU.at[k]===job)delete BU.at[k]}).then(()=>{BU.busy--;buDim();if(BU.A&&BU.at[k]===job)buLive()})}
+const buTiles=(c,R)=>{const [w,s,e,n]=arBB({k:'c',c,r:R}),T=[];for(let x=tX(w);x<=tX(e);x++)for(let y=tY(n);y<=tY(s);y++)T.push([x,y]);return T};
+const buGrp=new Map(),buUse=u=>{if(!buGrp.has(u))buGrp.set(u,bGrp(u));return buGrp.get(u)};
+async function buBld(q){await ensureBA();const T=buTiles(q.c,q.R),[G]=await Promise.all([Promise.all(T.map(t=>bTileGeo(...t).catch(()=>[]))),Promise.all(T.map(t=>bPack(...t).catch(()=>null)))]),D=new Map();
+ for(const fs of G)for(const f of fs){const o=D.get(f.id);if(o){o.P.push(...f.P);continue}const t=bTile(f.id),P=t&&BPD.get(t[0]+'_'+t[1]),b=P&&P.b[f.id-P.i],R=b&&b[3];let u='x';if(R&&R.length){let m=R[0];for(const r of R)if(r[7]>m[7])m=r;const s=P.D[m[10]];u=s?buUse(s):'x'}const p=f.P[0][0][0];D.set(f.id,{P:f.P.slice(),u,lon:p[0],lat:p[1]})}
+ const L=[...D.values()],S=2048,cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d'),k=S/2/q.R,X=p=>{const m=buXY(p,q.c);return [S/2+m[0]*k,S/2-m[1]*k]};
+ for(const g in BG){x.fillStyle=g==='x'?'#5B6F74':BG[g][1];x.beginPath();for(const b of L)if(b.u===g)for(const r of b.P)for(const h of r)h.forEach((p,i)=>{const v=X(p);i?x.lineTo(...v):x.moveTo(...v)});x.fill()}
+ return {L,cv,k}}
+const buPop=()=>popNow().then(d=>{if(d&&!d.x)d.x=1;return d});
+// ---- 세기
+function buCount(){const A=BU.A,c=BU.c,r=BU.r,ok=arIn(A),Y=YMAX,s=BU.at.shop,b=BU.at.bld,P=BU.P;
+ if(s&&s.v){BU.now=s.v.filter(q=>alive(q,Y)&&ok(q.lon,q.lat));BU.n={n:0,i:0,f:0};BU.now.forEach(q=>BU.n[shopK(q)]++)}
+ if(b&&b.v&&BU.base==='use'){const U={};let T=0;for(const q of b.v.L)if(ok(q.lon,q.lat)){U[q.u]=(U[q.u]||0)+1;T++}BU.un=Object.entries(U).sort((a,b)=>b[1]-a[1]);BU.ut=T}
+ if(P){const w=new Array(12).fill(0),t=new Array(12).fill(0),R=r+380,dx=R/mlon(c[1]),dy=R/MLAT,N=[];let np=0;for(const q of P.p){if(Math.abs(q[0]-c[0])>dx||Math.abs(q[1]-c[1])>dy)continue;N.push([...buXY(q,c),q[2],q[3]]);if(ok(q[0],q[1])){np++;for(let i=0;i<12;i++){w[i]+=q[2][i];t[i]+=q[3][i]}}}
+  BU.W=[w,t];BU.np=np;BU.H=BU.base==='heat'&&N.length>2?HEATP.field(N,r,{around:1,n:BU.drag||BR.on?64:128}):null}
+ if(BU.base==='sales'&&SALES&&ADMU){const G=[],n=26;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const p=buOff(c,((i+.5)/n*2-1)*r,((j+.5)/n*2-1)*r);if(ok(...p))G.push(p)}const M=new Map();for(const p of G){let u=BU.lu&&buInU(BU.lu,p)?BU.lu:ADMU.find(u=>buInU(u,p));BU.lu=u;if(!u)continue;const m=M.get(u)||[0,0,0];m[0]++;m[1]+=p[0];m[2]+=p[1];M.set(u,m)}
+  BU.sl=[...M].map(([u,m])=>({u,d:SALES.d[u.adm],f:m[0]/G.length,p:[m[1]/m[0],m[2]/m[0]]})).sort((a,b)=>b.f-a.f)}}
+const buInU=(u,p)=>(u.g.type==='MultiPolygon'?u.g.coordinates:[u.g.coordinates]).some(P=>inRing(P[0],...p));
+// ---- 그리기: 고른 범위만큼 오려 낸 그림 한 장
+function buClip(x,S){const A=BU.A,k=S/2/BU.r;x.beginPath();if(A.k==='c')x.arc(S/2,S/2,S/2,0,7);else{A.p.forEach((p,i)=>{const m=buXY(p,BU.c);x[i?'lineTo':'moveTo'](S/2+m[0]*k,S/2-m[1]*k)});x.closePath()}x.clip()}
+function buPaint(cv,S,o={}){if(cv.width!==S)cv.width=cv.height=S;const x=cv.getContext('2d'),a=o.a||1;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,S,S);if(!BU.A||BU.base==='off')return cv;x.save();buClip(x,S);x.imageSmoothingQuality='high';const k=S/2/BU.r;
+ if(BU.base==='heat'){if(BU.H){x.globalAlpha=a;x.drawImage(HEATP.pic(BU.H,BU.h,BU.sat),0,0,S,S)}}
+ else if(BU.base==='use'){const q=BU.at.bld;if(q&&q.v){const m=buXY(BU.c,q.c),s=k/q.v.k;x.globalAlpha=a;x.drawImage(q.v.cv,S/2-(1024+m[0]*q.v.k)*s,S/2-(1024-m[1]*q.v.k)*s,2048*s,2048*s)}}
+ else for(const s of BU.sl){x.globalAlpha=(o.sa||.62)*a;x.fillStyle=s.d?slC((s.d.rk??0)/100):'#33464a';x.beginPath();for(const P of(s.u.g.type==='MultiPolygon'?s.u.g.coordinates:[s.u.g.coordinates]))for(const R of P)R.forEach((p,i)=>{const m=buXY(p,BU.c);x[i?'lineTo':'moveTo'](S/2+m[0]*k,S/2-m[1]*k)});x.fill('evenodd');x.globalAlpha=.9;x.strokeStyle=o.line||'#0B1517';x.lineWidth=S/400;x.stroke()}
+ x.restore();return cv}
+const buBox=()=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>buOff(BU.c,a*BU.r,b*BU.r));
+function buLayers(){if(map.getSource('buf'))return;BU.cv=document.createElement('canvas');BU.cv.width=BU.cv.height=500;const up=map.getLayer('sel')?'selg':undefined;
+ map.addSource('buf',{type:'canvas',canvas:BU.cv,animate:false,coordinates:[[127,37.6],[127.01,37.6],[127.01,37.59],[127,37.59]]});map.addSource('bufl',{type:'geojson',data:FC([])});
+ map.addLayer({id:'buf',type:'raster',source:'buf',layout:{visibility:'none'},paint:{'raster-opacity':.82,'raster-fade-duration':0}},map.getLayer('arm')?'arm':up);
+ map.addLayer({id:'buf-l',type:'symbol',source:'bufl',layout:{'text-field':['get','n'],'text-font':F.semi,'text-size':14,'text-offset':[0,-2.1],'text-max-width':12,'symbol-sort-key':['get','k']},paint:{'text-color':'#fff','text-halo-color':'#0B1517','text-halo-width':1.8}},'lb')}
+// 그림이 바뀐 때만 지도에 다시 올린다
+function buPush(){const s=map.getSource('buf');if(!s)return;s.play();clearTimeout(BU.pt);BU.pt=setTimeout(()=>s.pause(),180)}
+function buDraw(){if(!BU.A)return;const S=BU.base==='use'?(BU.drag||MQ.matches?1000:2000):500;  // 2의 거듭제곱 크기는 maplibre가 밉맵을 찾다가 검게 그린다
+ buPaint(BU.cv,S);map.getSource('buf').setCoordinates(buBox());map.setPaintProperty('buf','raster-opacity',BU.base==='heat'?.8:.92);map.setLayoutProperty('buf','visibility',BU.base==='off'?'none':'visible');buPush()}
+function buPts(){map.getSource('arp').setData(FC(BU.A?BU.now.map((s,i)=>[s,i]).filter(([s])=>BU.on[shopK(s)]).map(([s,i])=>PTF([s.lon,s.lat],{k:shopK(s),n:s.n,i})):[]));map.getSource('bufl').setData(FC(BU.A&&BU.base==='sales'?BU.sl.filter(s=>s.f>.05).map(s=>PTF(s.p,{k:-s.f,n:`${s.u.dong.split(' ').pop()}\n${s.d?cm(s.d.T)+'억 원':'자료 없음'}`})):[]))}
+// 지금 모양으로 한 번에 다시 센다. 끄는 동안에도 이 길 하나로만 간다
+function buLive(){const A=BU.A;if(!A)return;const {c,r}=BU;buNeed('shop',c,r,q=>shopsIn({k:'c',c:q.c,r:q.R}));if(BU.base==='use')buNeed('bld',c,r,buBld);
+ if(!BU.P)popNow().then(d=>{if(d&&!BU.P){BU.P=d;buLive()}});if(BU.base==='sales'&&!(SALES&&ADMU))Promise.all([ensureBiz(),ensureAdm()]).then(()=>{if(SALES&&ADMU&&BU.A)buLive()});
+ buCount();buDraw();buPts();buNums()}
+let buQ=0;const buSoon=()=>{if(buQ)return;buQ=requestAnimationFrame(()=>{buQ=0;buLive()})};
+// ---- 켜고 끄기
+function buSet(A){buLayers();const same=BU.A&&arKey(BU.A)===arKey(A);BU.A=A;BU.c=arCen(A);BU.r=buRad(A);buPanel();buHandles();if(!same||!BU.now.length)buLive();else{buDraw();buPts();buNums()}buPlay(BU.play)}
+function buOut(){if(!BU.A&&!BU.el)return;BU.A=null;BU.now=[];[BU.hd,BU.cd].forEach(m=>m&&m.remove());BU.hd=BU.cd=null;if(map.getSource('buf')){map.setLayoutProperty('buf','visibility','none');map.getSource('bufl').setData(FC([]))}if(BU.el)BU.el.hidden=true;document.body.classList.remove('buffing')}
+function buPlay(v){BU.play=v;BU.t=0;const b=BU.el&&BU.el.querySelector('#buPP');if(b){b.textContent=v?'❚❚':'▶';b.setAttribute('aria-label',v?'멈추기':'하루 재생')}}
+let buF=0;function buTick(now){if(!BU.A||!BU.play||BU.base!=='heat'||BU.drag)return void(BU.t=0);if(!BU.t)BU.t=now;const d=now-BU.t;if(d<(MQ.matches?66:45))return;BU.t=now;BU.h=(BU.h+Math.min(200,d)/1500*brX())%12;if(!BU.H)return;buPaint(BU.cv,500);buPush();buClock()}
+// ---- 손잡이: 가장자리는 크기, 가운데는 자리
+function buHandles(){const c=BU.A.k==='c';if(!c){[BU.hd,BU.cd].forEach(m=>m&&m.remove());BU.hd=BU.cd=null;return}
+ if(!BU.hd){const mk=(cl,t,h)=>{const e=document.createElement('div');e.className=cl;e.title=t;e.innerHTML=h;return new maplibregl.Marker({element:e,draggable:true,anchor:'center'})};
+  BU.hd=mk('buh','끌어서 크기 바꾸기','<i></i><b></b>').setLngLat(BU.c).addTo(map);BU.cd=mk('buc','끌어서 자리 옮기기','<i></i>').setLngLat(BU.c).addTo(map);
+  BU.hd.on('dragstart',buGrab);BU.hd.on('drag',()=>{const p=BU.hd.getLngLat(),m=buXY([p.lng,p.lat],BU.c),d=Math.hypot(...m);if(d>5)BU.ang=Math.atan2(m[1],m[0]);buMove({k:'c',c:BU.c,r:buR(d)})});BU.hd.on('dragend',buDrop);
+  BU.cd.on('dragstart',buGrab);BU.cd.on('drag',()=>{const p=BU.cd.getLngLat();buMove({k:'c',c:[p.lng,p.lat],r:BU.r})});BU.cd.on('dragend',buDrop);
+  [BU.hd,BU.cd].forEach(m=>m.getElement().addEventListener('click',e=>e.stopPropagation()))}
+ buHand()}
+const buR=d=>Math.max(BUMIN,Math.min(BUMAX,Math.round(d/10)*10));
+function buHand(){if(!BU.hd)return;BU.hd.setLngLat(buOff(BU.c,BU.r*Math.cos(BU.ang),BU.r*Math.sin(BU.ang)));BU.cd.setLngLat(BU.c);const e=BU.hd.getElement();e.querySelector('b').textContent=rTxt(BU.r);e.classList.toggle('l',Math.cos(BU.ang)<-.2)}
+function buGrab(){BU.drag=true;AR.job++;document.body.classList.add('budrag');$('#tip').style.opacity=0}
+// 끄는 동안: 원, 손잡이, 색, 점, 숫자를 한 장 안에 같이 바꾼다. 구역 페이지의 긴 셈은 놓았을 때 한다
+function buMove(A){if(A.c[0]<DB.w[0]||A.c[1]<DB.w[1]||A.c[0]>DB.e[0]||A.c[1]>DB.e[1])return buHand();BU.A=A;BU.c=A.c;BU.r=A.r;AR.a=A;if(A.r)AR.r=A.r;arRingDraw(A);buHand();$('#drawer').classList.toggle('stale',!BR.on);$('#dTitle').textContent=arLabel(A);if(A.r)$('#dSub').textContent=$('#dSub').textContent.replace(/[\d.]+㎢/,(Math.PI*A.r*A.r/1e6).toFixed(2)+'㎢');buSoon()}
+function buDrop(){if(!BU.drag)return;BU.drag=false;document.body.classList.remove('budrag');const A={k:'c',c:BU.c.map(v=>+v.toFixed(5)),r:BU.r},[w,s,e,n]=arBB(A),p=pad(),a=map.project([w,n]),b=map.project([e,s]),big=a.x<p.left-20||a.y<(MQ.matches?60:64)||b.x>innerWidth-p.right+20||b.y>innerHeight-(MQ.matches?p.bottom-10:16),small=b.x-a.x<(innerWidth-p.left-p.right)*.5;BU.H=null;BU.A=null;arSet(A,{fit:big||small?1:0,soft:1})}
+// ---- 판: 숫자, 크기, 바탕색, 겹쳐 보기, 이미지
+function buPanel(){let el=BU.el;if(!el){el=BU.el=document.createElement('section');el.id='bufP';el.className='bufp';el.setAttribute('aria-label','버퍼');
+  el.innerHTML=`<div class="buk"><div><small>독립 가게</small><b id="buI">–</b></div><div><small>4년 새 문 연 곳</small><b id="buN">–</b></div><div><small id="buPL">머무는 사람</small><b id="buP">–</b></div></div>
+  <label class="burl" id="buRL"><span>반경</span><input id="buRg" type="range" min="${BUMIN}" max="${BUMAX}" step="10" aria-label="버퍼 반경"><b id="buRt"></b></label>
+  <h5>바탕색 <small>하나만 켭니다</small></h5><div class="seg sm bubs" role="group" aria-label="바탕색">${BUB.map(b=>`<button data-b="${b[0]}">${b[1]}</button>`).join('')}</div>
+  <div id="buX"></div>
+  <h5>가게 겹쳐 보기</h5><div class="buon">${BUS.map(s=>`<button data-o="${s[0]}"><i style="background:${ARC[s[0]]}"></i>${s[1]}<em></em></button>`).join('')}<button data-o="poi"><i class="t">가</i>장소 이름</button></div>
+  <div class="bupn"><span>켜 둔 그대로 이미지로 받기</span><button class="btn ghost" data-p="light">밝은 바탕</button><button class="btn ghost" data-p="dark">어두운 바탕</button></div><p class="mini" id="buM" aria-live="polite"></p>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.b){BU.base=d.b;buUI();buLive();if(d.b==='heat'&&!RM)buPlay(true)}else if(d.o){BU.on[d.o]=!BU.on[d.o];buUI();if(d.o==='poi')arPoi();else buPts()}else if(d.p)buPng(b,d.p);else if(b.id==='buPP')buPlay(!BU.play);else if(d.d){BU.sat=d.d==='s';buUI();buDraw();buNums()}});
+  const rg=el.querySelector('#buRg');rg.oninput=()=>{if(!BU.A||BU.A.k!=='c')return;if(!BU.drag)buGrab();buMove({k:'c',c:BU.c,r:+rg.value})};rg.onchange=()=>buDrop();
+  el.addEventListener('input',e=>{if(e.target.id!=='buH')return;BU.h=+e.target.value;buPlay(false);buDraw();buClock()})}
+ // 컴퓨터에서는 지도 왼쪽 아래에 뜨고, 폰에서는 구역 페이지 맨 위에 들어간다
+ if(MQ.matches){el.classList.remove('float');const B=$('#dBody');if(el.parentNode!==B||B.firstElementChild!==el)B.prepend(el)}else{el.classList.add('float');if(el.parentNode!==document.body)document.body.appendChild(el)}
+ el.hidden=false;document.body.classList.add('buffing');buUI()}
+function buUI(){const el=BU.el;if(!el)return;const c=BU.A&&BU.A.k==='c';el.querySelector('#buRL').hidden=!c;el.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===BU.base));el.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',!!BU.on[b.dataset.o]));
+ const X=el.querySelector('#buX');if(X.dataset.k!==BU.base){X.dataset.k=BU.base;X.innerHTML=BU.base==='heat'?`<div class="heatc buhc"><button id="buPP"></button><input id="buH" type="range" min="0" max="11.99" step="0.05" aria-label="시각"><b id="buC"></b><div class="seg mini2"><button data-d="w">평일</button><button data-d="s">토</button></div></div><div class="bulg"><span id="buLo"></span><i style="background:${HEATP.BAR}"></i><span id="buHi"></span></div><p class="mini">100m 네모 안에 머무는 사람입니다. 집계구(서울이 나눈 작은 구역)로 어림한 값이라 건물 하나하나의 수는 아닙니다. 서울 생활인구 2026년 7월.</p>`:BU.base==='use'?'<div class="buul" id="buU"></div><p class="mini">건물마다 가장 큰 쓰임 하나로 칠했고, 숫자는 건물 동수의 몫입니다. 건축물대장 기준입니다.</p>':BU.base==='sales'?`<div class="bulg"><span>적은 동</span><i style="background:${SLB}"></i><span>많은 동</span></div><p class="mini">행정동 전체의 분기 매출입니다(${SALES?SALES.q:'2026년 2분기'}, 추정). 원 안만 잘라 센 값이 아닙니다. 색은 서울 모든 동 가운데의 순위입니다.</p>`:'';if(BU.base==='heat')buPlay(BU.play)}
+ el.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.d==='s')===BU.sat));buClock()}
+const buTm=()=>{const h=BU.h*2,m=Math.floor((h%1)*6)*10;return `${String(Math.floor(h)).padStart(2,'0')}:${String(m).padStart(2,'0')}`},buPpl=()=>{if(!BU.W)return null;const a=BU.W[BU.sat?1:0],i=Math.floor(BU.h)%12,f=BU.h-Math.floor(BU.h);return a[i]*(1-f)+a[(i+1)%12]*f};
+const buRnd=v=>v>=1000?Math.round(v/100)*100:Math.round(v/10)*10;
+function buClock(){const el=BU.el;if(!el)return;const q=s=>el.querySelector(s),v=buPpl();q('#buPL').textContent=`${BU.sat?'토요일':'평일'} ${Math.floor(BU.h*2)}시`;q('#buP').innerHTML=v==null?'–':BU.np?`${cm(buRnd(v))}<u>명</u>`:'없음';const c=q('#buC');if(c){c.textContent=buTm();const r=q('#buH');if(document.activeElement!==r||BU.play)r.value=BU.h}}
+function buNums(){const el=BU.el;if(!el||!BU.A)return;const q=s=>el.querySelector(s),n=BU.n;if(n){q('#buI').innerHTML=`${cm(n.n+n.i)}<u>곳</u>`;q('#buN').innerHTML=`${cm(n.n)}<u>곳</u>`;BUS.forEach(s=>q(`[data-o=${s[0]}] em`).textContent=cm(n[s[0]]))}
+ if(BU.A.k==='c'){q('#buRg').value=BU.r;q('#buRt').textContent=rTxt(BU.r)}if(BU.H&&q('#buLo')){q('#buLo').textContent=`${cm(BU.H.lo)}명`;q('#buHi').textContent=`${cm(BU.H.hi)}명`}
+ const U=q('#buU');if(U)U.innerHTML=BU.ut?BU.un.slice(0,8).map(([k,v])=>`<span><i style="background:${BG[k][1]}"></i>${BG[k][0]} <b>${v/BU.ut<.01?'1% 미만':Math.round(v/BU.ut*100)+'%'}</b></span>`).join(''):'<span>건물을 불러오는 중입니다.</span>';buClock();buDim()}
+const buDim=()=>{if(BU.el)BU.el.classList.toggle('wait',BU.busy>0)};
+// ---- 이미지: 켜 둔 바탕색과 점, 그 시각 그대로
+async function buPng(b,th){const P=$('#buM');if(BU.png)return;BU.png=1;const t=b.textContent;b.textContent='만드는 중…';P.textContent='';try{await still(async()=>{const w=1500,h=1000,cv=await buShot(w,h,th);saveBlob(await cvBlob(cv,'image/png'),`${arLabel(BU.A).replace(/[\\/:*?"<>|]/g,'')}_${BUB.find(x=>x[0]===BU.base)[1].replace('없음','가게')}_${TODAY.replace(/-/g,'')}.png`)});P.textContent='이미지를 받았습니다. 출처 줄은 지우지 말아 주세요.'}catch(e){console.error(e);P.textContent='만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}b.textContent=t;BU.png=0}
+async function buShot(w,h,th){const A=BU.A,dk=th==='dark',S=2048,im=buPaint(document.createElement('canvas'),BU.base==='heat'?1024:S,{line:dk?'#0B1517':'#fff',sa:dk?.62:.8}).toDataURL('image/png');await ensureSub();const st=SUB?SUB.s.map(q=>({n:q[0],d:hav(BU.c,[q[1],q[2]])})).filter(s=>s.d<1200).sort((a,b)=>a.d-b.d):[];
+ const R={A,cen:BU.c,st,sp:[],now:BU.now.filter(s=>BU.on[shopK(s)])},lab=BU.base==='sales'?BU.sl.filter(s=>s.f>.05).map(s=>PTF(s.p,{n:`${s.u.dong.split(' ').pop()}\n${s.d?cm(s.d.T)+'억 원':'자료 없음'}`})):[];
+ const cv=await paperMap(R,w,h,2,{dark:dk,img:BU.base==='off'?null:im,box:buBox(),op:BU.base==='heat'?.8:.95,lab}),pr=cv.width/w,H=124,o=document.createElement('canvas');o.width=cv.width;o.height=(h+H)*pr;const x=o.getContext('2d'),C=dk?['#0E191B','#EAF1EF','#93A5A6','#223538']:['#FFFFFF','#1B2624','#5B6663','#E1E5E1'],ft=(s,z)=>`${s} ${z}px "Pretendard Variable",Pretendard,sans-serif`;
+ x.drawImage(cv,0,0);x.scale(pr,pr);x.fillStyle=C[0];x.fillRect(0,h,w,H);x.textBaseline='alphabetic';
+ const tx=(s,X,Y,f,c)=>{x.font=f;x.fillStyle=c;x.fillText(s,X,Y);return x.measureText(s).width};
+ // 왼쪽 위: 제목과 색 읽는 법
+ const ti=arLabel(A),sub=BU.base==='heat'?`${BU.sat?'토요일':'평일'} ${Math.floor(BU.h*2)}시에 머무는 사람`:BU.base==='use'?'건물의 가장 큰 쓰임':BU.base==='sales'?`행정동 분기 매출 (${SALES.q}, 추정)`:'영업 중인 음식점·카페';x.font=ft(700,26);const tw=Math.max(x.measureText(ti).width,(x.font=ft(500,17),x.measureText(sub).width),BU.base==='off'?0:330);
+ const ul=BU.base==='use'?BU.un.filter(u=>u[1]/BU.ut>=.01).slice(0,7):[],bh=92+(BU.base==='heat'?46:BU.base==='sales'?46:ul.length?Math.ceil(ul.length/2)*26+14:0);x.globalAlpha=.94;x.fillStyle=C[0];x.beginPath();x.roundRect(18,18,tw+44,bh,12);x.fill();x.globalAlpha=1;tx(ti,40,56,ft(700,26),C[1]);tx(sub,40,86,ft(500,17),C[2]);
+ if(BU.base==='heat'||BU.base==='sales'){const g=x.createLinearGradient(40,0,40+tw,0),L=BU.base==='heat'?[...Array(11)].map((_,i)=>[i/10,`rgb(${[0,1,2].map(c=>HEATP.LUT[Math.round(i*25.5)*4+c])})`]):SLR.map(s=>[s[0],`rgb(${s.slice(1)})`]);L.forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.beginPath();x.roundRect(40,104,tw,10,5);x.fill();const e=BU.base==='heat'?[`${cm(BU.H.lo)}명`,`${cm(BU.H.hi)}명 (100m 네모)`]:['서울에서 적은 동','많은 동'];tx(e[0],40,136,ft(600,15),C[2]);x.font=ft(600,15);tx(e[1],40+tw-x.measureText(e[1]).width,136,ft(600,15),C[2])}
+ ul.forEach(([k,v],i)=>{const X=40+(i%2)*(tw/2),Y=122+(i>>1)*26;x.fillStyle=BG[k][1];x.fillRect(X,Y-11,12,12);tx(`${BG[k][0]} ${Math.round(v/BU.ut*100)}%`,X+20,Y,ft(600,15),C[1])});
+ // 아래 줄: 이 범위의 숫자
+ const p=buPpl(),N=[['독립 가게',`${cm(BU.n.n+BU.n.i)}곳`],['4년 새 문 연 곳',`${cm(BU.n.n)}곳`],['프랜차이즈',`${cm(BU.n.f)}곳`],...(p==null||!BU.np?[]:[[`${BU.sat?'토요일':'평일'} ${Math.floor(BU.h*2)}시`,`${cm(buRnd(p))}명`]]),['넓이',`${arKm(A).toFixed(2)}㎢`]];N.forEach(([a,b],i)=>{const X=40+i*168;tx(a,X,h+46,ft(500,16),C[2]);tx(b,X,h+82,ft(700,26),C[1])});
+ let X=w-40;BUS.filter(s=>BU.on[s[0]]).reverse().forEach(s=>{x.font=ft(600,15);const q=x.measureText(s[1]).width;X-=q;tx(s[1],X,h+54,ft(600,15),C[1]);x.fillStyle=ARC[s[0]];x.beginPath();x.arc(X-13,h+49,6,0,7);x.fill();X-=42});
+ const src=['가게 서울시 인허가 '+ARDATE,BU.base==='heat'||p!=null?'사람 서울 생활인구 2026년 7월(집계구로 어림)':'',BU.base==='use'?'건축물대장':''].filter(Boolean).join(' · ');x.font=ft(500,13);tx(src,w-40-x.measureText(src).width,h+86,ft(500,13),C[2]);return o}
 
 // ---------------------------------------------------------------- 건물 페이지: 누른 건물의 층별 용도, 지금 가게, 거쳐 간 가게, 이 동네에서 층마다 맞는 업종
 // 자료: b/area.wasm(칸마다 맞는 업종·버틴 비율·타일 번호표), b/<타일>.wasm(건물), b/addr.wasm(주소 찾기). 건물 번호는 지도 타일의 건물 번호와 같다.
@@ -3144,17 +3319,17 @@ const gCell=t=>{const c=brCell(CINSPOT);openCell(c,t);flyCell(c)};
 const ONB=[
  {v:'about',k:'이 지도는',h:'다음 성수, 다음 홍대를 먼저 알아보기 위한 지도입니다',p:'동네가 뜨기 몇 년 전에는 늘 비슷한 일이 먼저 일어납니다. 작은 독립 카페와 식당이 하나둘 문을 열고, 작업실이 들어오고, 오래된 가게는 자리를 지킵니다. 서울시 음식점 인허가 26년치에 유동인구, 매출, 땅값을 겹쳐 그 변화를 보여 드리고 기획자의 해석을 더했습니다.',b:['전체 소개 보기',()=>cinStart(true)],b2:['단추 하나씩 배우기',()=>startTour()]},
  {v:'col',k:'기둥과 신호',h:'기둥은 동네의 독립 가게 수입니다',p:'서울을 300m 칸으로 나누고 그해 영업 중인 독립 가게 수를 높이로 세웠습니다. 프랜차이즈는 빼고 카페, 양식, 일식, 와인바처럼 동네 색을 만드는 업종만 셉니다. 주황 테두리는 4년 사이 서울에서 차지하는 몫이 1.5배 넘게 커진 칸입니다. 이것을 신호가 켜졌다고 부릅니다.',b:['신호 켜진 후보 보기',()=>{setPane('today');if(MQ.matches)setSheet('full');setTimeout(()=>$('#cand')?.scrollIntoView({behavior:RM?'auto':'smooth'}),250)}]},
- {v:'city',k:'도시 바꾸기',h:'서울 밖 231개 시군구도 같은 지도로 봅니다',p:'도시 바꾸기를 누르고 광역시의 구나 도의 시군을 고르면 그 도시의 가게와 건물만 불러옵니다. 기둥, 신호, 건물의 층별 쓰임, 구역 재기를 그대로 씁니다. 서울 밖은 2021년부터 네 번치 자료라 26년 흐름과 유동인구, 매출은 나오지 않습니다.',b:['도시 고르기',()=>cityOpen()],b2:['전국 지도 열기',()=>{location.href='kr/'}]},
+ {v:'city',k:'도시 바꾸기',h:'서울 밖 231개 시군구도 같은 지도로 봅니다',p:'도시 바꾸기를 누르고 광역시의 구나 도의 시군을 고르면 그 도시의 가게와 건물만 불러옵니다. 기둥, 신호, 건물의 층별 쓰임, 반경 재기를 그대로 씁니다. 서울 밖은 2021년부터 네 번치 자료라 26년 흐름과 유동인구, 매출은 나오지 않습니다.',b:['도시 고르기',()=>cityOpen()],b2:['전국 지도 열기',()=>{location.href='kr/'}]},
  {v:'time',k:'시간 돌리기',h:'아래 타임바로 2000년부터 지금까지 돌려 봅니다',p:'막대를 끌거나 재생 단추를 누르면 기둥과 모든 레이어가 그해 모습으로 함께 바뀝니다. 홍대에서 연남과 망원으로, 건대 앞에서 성수로 기둥이 옮겨 가는 것이 보입니다. 키보드 화살표로 한 해씩 넘길 수도 있습니다.',b:['재생해 보기',()=>{$('#zall').click();setYear(YMIN);setTimeout(()=>setPlay(true),500)}]},
  {v:'find',k:'검색',h:'부르던 이름으로 찾습니다',p:'동네 이름과 별명은 물론 지하철역, 길, 장소, 가게 이름까지 알아듣습니다. 연무장길처럼 길을 고르면 그 길이 지도에서 빛나고, 주소를 넣으면 그 건물이 열립니다.',b:['검색해 보기',()=>{const q=$('#q');q.value='연무장길';ensureFind().then(doSearch).catch(()=>{});q.focus();doSearch()}]},
  {v:'page',k:'동네 페이지',h:'칸을 누르면 그 동네 보고서가 열립니다',p:'기획자가 쓴 이야기, 사람들이 어디서 오는지, 업종과 매출, 비슷하게 컸던 과거 동네까지 다섯 탭에 나눠 담았습니다. 링크 복사를 누르면 보던 탭 그대로 동료에게 보낼 수 있습니다.',b:['성수 페이지 열기',()=>gCell('story')]},
  {v:'bld',k:'건물 페이지',h:'건물을 누르면 층이 벌어집니다',p:'골목까지 확대해 건물을 누르면 대장에 적힌 층별 용도와 지금 있는 가게, 거쳐 간 음식점이 나옵니다. 층을 고르면 이 동네에서 그 층에 맞는 업종과 이유가 이어집니다. 번지나 도로명 주소를 검색해도 그 건물이 바로 열립니다.',b:['연남장 열어 보기',()=>bShow({f:1},{far:1})]},
  {v:'model',k:'정밀 모형과 걷기',h:'골목 안으로 들어가 걸어 봅니다',p:'동네 페이지의 정밀 모형이나 지도 오른쪽 모형 단추를 누르면 그 자리의 골목이 섭니다. 걸어 보기를 누르면 사람 눈높이로 내려가고, 키보드나 손가락으로 걷거나 알아서 걷게 둡니다. 걷는 동안 둘레 건물은 창과 가게 앞까지 모형으로 섭니다. 시간과 계절을 바꾸면 그림자와 사람 수가 따라 바뀝니다.',b:['연남동 걸어 보기',()=>{location.href='model/?p=yeonnam&walk=1'}]},
  {v:'brief',k:'동네 브리핑',h:'켜면 보던 동네를 1분 영상으로 보여 드립니다',p:'오른쪽 브리핑 단추를 누르면 건물, 가게, 유동인구, 어디서 오는지, 매출, 역에서 오는 길이 차례로 지나가고 해 질 무렵의 동네로 끝납니다. 장면 이름을 누르면 그 장면으로 가고, 보던 장면은 그림으로 저장해 문서에 넣을 수 있습니다. 끄기를 누르면 보던 지도 그대로 돌아옵니다.',b:['성수 브리핑 켜기',()=>{const c=brCell(CINSPOT);bfOpen({c:[c.lon,c.lat],n:nameOf(c),t:null})}]},
- {v:'layer',k:'레이어',h:'필요한 정보를 겹쳐 봅니다',p:'유동인구, 지하철, 땅값, 매출, 새로 연 가게와 문 닫은 자리까지 켜고 끕니다. 켠 레이어의 범례는 지도 왼쪽 위에 함께 뜹니다. 한 번에 두세 개만 겹치는 편이 읽기 좋습니다.',b:['레이어 열기',()=>{const l=$('#lensP');if(!l||l.hidden)$('#shopBtn').click()}]},
+ {v:'layer',k:'레이어',h:'필요한 정보를 겹쳐 봅니다',p:'유동인구, 지하철, 땅값, 새로 연 가게와 문 닫은 자리까지 켜고 끕니다. 유동인구 온도는 켜자마자 하루가 흐르고, 가까이 가면 100m 네모 단위로 색이 바뀝니다. 켠 레이어의 범례는 지도 왼쪽 위에 함께 뜹니다. 한 번에 두세 개만 겹치는 편이 읽기 좋습니다.',b:['레이어 열기',()=>{const l=$('#lensP');if(!l||l.hidden)$('#shopBtn').click()}]},
  {v:'day',k:'서울의 하루',h:'사람이 몇 시에 어디로 모이는지 돌려 봅니다',p:'점 하나가 이동 약 200건입니다. 평일과 토요일을 바꿔 보고, 동을 누르면 그 동으로 오는 점만 남습니다. 토요일에 더 붐비는 순서에서 일부러 찾아가는 동네를 고를 수 있습니다.',b:['하루 돌려 보기',()=>dayOpen()]},
- {v:'area',k:'구역 재기',h:'대상지를 고르면 그 안을 바로 셉니다',p:'오른쪽 구역 단추를 누르고 반경을 골라 지도를 누르거나, 모서리를 차례로 찍어 대상지 모양대로 그립니다. 가게 수와 4년 변화, 개업과 폐업, 시간대별 사람 수, 오는 사람들의 출발지가 서울 값과 나란히 나옵니다.',b:['구역 재 보기',()=>arEnter()]},
- {v:'deck',k:'비교와 장표',h:'세 곳까지 견주고 파워포인트로 받습니다',p:'구역 페이지나 동네 페이지에서 비교 담기를 누르면 같은 축척의 지도와 표로 나란히 봅니다. 장표 받기를 누르면 대상지 분석이 파워포인트 파일로 내려오고, 글자와 숫자, 그래프를 그대로 고칠 수 있습니다. 지도 그림과 가게 목록도 따로 받습니다.',b:['성수 페이지에서 해 보기',()=>{gCell('story');setTimeout(()=>{const e=$('#dMore');if(e){e.classList.add('look');setTimeout(()=>e.classList.remove('look'),4200)}},900)}]},
+ {v:'area',k:'버퍼',h:'원을 끌면 안쪽이 바로 다시 세어집니다',p:'오른쪽 버퍼 단추를 누르고 지도를 누르면 원이 놓입니다. 가장자리 손잡이로 100m에서 1.5km까지 크기를 바꾸고, 가운데 점으로 자리를 옮깁니다. 바탕색은 유동인구 온도, 건물 쓰임, 매출 가운데 하나를 고르고 새 가게, 전부터 있던 가게, 프랜차이즈 점은 따로 켜고 끕니다. 켜 둔 모습 그대로 밝은 바탕이나 어두운 바탕 이미지로 받습니다. 모서리를 찍어 대상지 모양대로 그려도 됩니다.',b:['성수에서 해 보기',()=>{arEnter();arSet({k:'c',c:[127.0561,37.5432],r:500})}]},
+ {v:'deck',k:'비교와 장표',h:'세 곳까지 견주고 파워포인트로 받습니다',p:'버퍼 페이지나 동네 페이지에서 비교 담기를 누르면 같은 축척의 지도와 표로 나란히 봅니다. 장표 받기를 누르면 대상지 분석이 파워포인트 파일로 내려오고, 글자와 숫자, 그래프를 그대로 고칠 수 있습니다. 가게 목록도 따로 받습니다.',b:['성수 페이지에서 해 보기',()=>{gCell('story');setTimeout(()=>{const e=$('#dMore');if(e){e.classList.add('look');setTimeout(()=>e.classList.remove('look'),4200)}},900)}]},
  {v:'walk',k:'답사 코스',h:'걸을 길을 그려 드립니다',p:'오른쪽 답사 단추를 누르고 출발점과 도착점을 찍으면 들를 곳을 최대 7곳 골라 설명을 붙입니다. 그 길을 정밀 모형에서 미리 걸어 볼 수도 있습니다. 코스는 주소에 담겨 그대로 공유됩니다.',b:['코스 만들기',()=>{const w=$('#walkP');if(!w||w.hidden)walkOpen()}]},
  {v:'film',k:'상권 이야기',h:'회의실에서 발표처럼 틉니다',p:'홍대, 성수, 을지로, 용산, 가로수길이 어떻게 자라고 꺾였는지 사진과 그해 가게 수, 기획자의 해석으로 보여 드립니다. 재생하는 동안 다른 도구는 숨습니다. 좌우 화살표 키로 넘기고 Esc로 닫습니다.',b:['서울 상권 흐름 보기',()=>playFilm('seoul',0)]},
  {v:'judge',k:'판정 남기기',h:'마지막 답은 걸어 본 사람이 정합니다',p:'동네 페이지의 판정 탭에서 1분 인터뷰에 답하고 사진과 추천 가게를 남깁니다. 남긴 판정은 지도에 핀으로 뜨고 이 브라우저에 저장됩니다. 판정 기록에서 표로 복사해 팀과 나눕니다.',b:['판정 탭 열기',()=>gCell('judge')]}];
@@ -3268,14 +3443,15 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  {ch:4,d:5.8,pos:'tr',day:{h:15,v:.7,tab:'sat'},show:['#dayP','#dayB'],spot:'#dayP .seg',s:'토요일에 더 붐비는 곳',h:'일부러 찾아가는 동네',p:'평일보다 토요일에 사람이 더 오는 순서입니다. 일터와 목적지가 여기서 갈립니다.'},
  {ch:4,d:6.4,pos:'tr',day:{h:16,v:.8,tab:'now',sel:'11440660'},show:DS,s:'동을 누르면',h:'서교동으로 오는 점만 남습니다',p:'어느 동네 사람들이 이곳을 찾는지, 몇 시에 가장 붐비는지 봅니다.'},
  lay('shift',5.4,`레이어 ${nLay}가지`,'가게가 번지는 방향','홍대에서 연남과 망원으로, 건대에서 성수로. 빛이 흐르는 쪽이 다음 자리입니다.',{ls:['shift','cols']}),
- lay('heat',5.4,'유동인구 온도','하루 동안 숨 쉬는 서울','멀리서는 행정동의 높이로, 가까이 가면 골목 열지도로 바뀝니다.',{heat:1,cam:{c:yb,z:11,p:55,b:10}}),
+ lay('heat',9.4,'유동인구 온도','하루 동안 숨 쉬는 서울','멀리서는 행정동의 높이로, 가까이 가면 100m 네모에 머무는 사람의 온도로 바뀝니다.',{heat:1,cam2:[3.6,{c:[127.034,37.507],z:13.6,p:40,b:0}],cam:{c:yb,z:11,p:55,b:10}}),
  lay('ind',4.8,'지표 지도','돈이 도는 곳','매출, 주말 비중, 폐업 압력처럼 열한 가지 지표로 골목을 칠합니다.',{ind:4,cam:{c:yb,z:11.1,p:40,b:0}}),
  lay('land',4.4,'땅값 온도','아직 비싸지 않은 곳','평당 거래가를 겹쳐 신호는 켜졌는데 값은 덜 오른 골목을 찾습니다.',{ls:['land','ring'],cam:{c:yb,z:11.2,p:40,b:-14}}),
  lay('sub',4.4,'지하철','역에서 내리는 사람','원이 클수록 많이 내리고, 주황이면 4년 전보다 늘어난 역입니다.',{cam:{c:yb,z:11.3,p:35,b:-6}}),
  lay('cr',5,'작업실과 노포','가게보다 먼저 오는 것','분홍은 디자인 사무소와 공방, 노랑은 오래 버틴 가게입니다. 홍대도 문래도 작업실이 먼저였습니다.',{ls:['cr','old'],cam:{c:[126.985,37.566],z:13.2,p:55,b:20}}),
  lay('uni',5.4,'가짜 신호 거르기','한 번 더 의심할 곳','대학가, 재개발 터, 숙박 밀집 지역입니다. 이 옆에서 켜진 신호는 다르게 읽습니다.',{ls:['uni','cons','lodge','ring'],cam:{c:[126.95,37.555],z:12.5,p:45,b:-10}}),
  lay('unit',4.4,'칸 크기','골목으로, 행정동으로','답사할 땐 300m 칸이, 보고서를 쓸 땐 행정동이 편합니다.',{spot:'#unit',st:{unit:'adm'},ls:['cols'],cam:{c:yb,z:10.95,p:52,b:14}}),
- {ch:6,d:8.6,pos:'bl',st:{},area:BRAR[0],show:MQ.matches?['#drawer']:['#drawer','#areaBar'],down:.42,cam:null,ls:null,s:'구역 재기',h:'누른 자리에서 500m를 셉니다',p:'독립 가게와 프랜차이즈, 4년 사이 문 연 곳과 닫은 곳, 요일별 사람 수가 나옵니다. 모서리를 찍어 대상지 모양대로 그려도 됩니다.'},
+ {ch:6,d:9.6,pos:'bl',st:{},area:BRAR[0],show:MQ.matches?['#drawer']:['#bufP','#areaBar'],buf:[[1.2,300],[4.2,980],[6.2,980],[8.2,520]],fitR:980,cam:null,ls:null,s:'버퍼',h:'원을 끌면 안쪽이 바로 따라옵니다',p:'반경을 넓히고 줄이는 동안 머무는 사람의 온도와 가게 수가 함께 바뀝니다. 가운데 점을 끌면 자리도 옮깁니다.'},
+ {ch:6,d:8.4,pos:'bl',st:{},area:BRAR[0],show:MQ.matches?['#drawer']:['#bufP','#areaBar'],base:[[0,'use'],[4.4,'sales']],fitR:520,cam:null,ls:null,s:'버퍼 안 레이어',h:'바탕색을 갈아 끼웁니다',p:'건물 쓰임, 매출, 유동인구 가운데 하나를 깔고 가게 점을 겹칩니다. 켜 둔 그대로 이미지로 받습니다.'},
  {ch:6,d:7.2,pos:'l',st:{},cmp:BRAR,show:['#cmpP'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'나란히 비교',h:'후보지를 같은 자로 잽니다',p:'세 곳까지 담아 가게 수, 버틴 비율, 붐비는 때, 평당 거래가를 한 표에서 봅니다.'},
  {ch:6,d:9.4,pos:'bl',st:{},deck:1,dim:1,cam:{c:yb,z:10.8,p:50,b:8},ls:['cols'],s:'장표로 받기',h:'대상지 분석이 파워포인트로 나옵니다',p:'지도와 표, 그래프가 들어간 장표 한 벌입니다. 글자와 숫자, 그래프를 파워포인트에서 그대로 고칩니다.'},
  {ch:7,d:7.4,pos:'bl',st:{walk:1},show:['#walkP'],walk:1,cam:{c:[127.0512,37.5448],z:14.7,p:55,b:10},ls:['bld3','ring','labels'],s:'답사',h:'걸을 길을 그려 줍니다',p:'출발점과 도착점을 찍으면 길목에서 들를 곳을 최대 7곳 골라 설명을 붙입니다. 그 길을 정밀 모형 안에서 미리 걸어 볼 수도 있습니다.'},
@@ -3283,7 +3459,7 @@ function brScenes(){const c=brCell(CINSPOT),nl=litN(),nm=nameOf(c),SS=CINSPOT,yb
  {ch:7,d:5.6,pos:'l',st:{mk:1},show:['#mk'],cam:{c:yb,z:10.8,p:50,b:0},ls:['cols'],s:'동네 지수',h:'동네를 주가처럼 읽습니다',p:'서울 독립 가게 1만 곳 가운데 이 동네가 몇 곳인지의 선입니다. 오르는 선이 사람들이 고르는 동네입니다.'},
  {ch:7,d:4.4,pos:'bl',st:{mode:'2d',base:'map'},show:['#mapctl'],spot:'#mode',cam:{c:[126.985,37.553],z:11.1,p:0,b:0},ls:['cols','ring','labels','gu'],s:'2D',h:'문서에 넣을 땐 평면으로',p:'버튼 하나로 내려다본 지도가 됩니다. 캡처해서 그대로 씁니다.'},
  {ch:8,d:9.8,pos:'bl',st:{},vid:'kr',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'도시 바꾸기',h:'서울 밖 231개 시군구도 봅니다',p:'부산 해운대구든 전북 전주시든 고르면 그 도시만 불러옵니다. 2021년부터 지금까지 독립 가게가 어디로 모였는지 같은 기둥으로 봅니다.'},
- {ch:8,d:7.8,pos:'bl',st:{},vid:'kr2',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 전포동',h:'건물과 가게까지 내려갑니다',p:'건물을 누르면 층마다 쓰임과 가게가, 구역을 재면 반경 안의 가게 목록이 나옵니다. 유동인구와 매출은 서울에만 있습니다.'},
+ {ch:8,d:7.8,pos:'bl',st:{},vid:'kr2',cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'부산 전포동',h:'건물과 가게까지 내려갑니다',p:'건물을 누르면 층마다 쓰임과 가게가, 반경을 재면 그 안의 가게 목록이 나옵니다. 유동인구와 매출은 서울에만 있습니다.'},
  {ch:9,d:7.4,pos:'c',dim:1,cam:{c:yb,z:10.7,p:50,b:-6},ls:['cols'],s:'근거',h:'전부 공공데이터입니다',html:'<ul class="brsrc"><li><b>음식점 인허가</b>1996년부터, 매일 아침 갱신</li><li><b>생활이동과 생활인구</b>행정동 사이의 시간대별 이동</li><li><b>추정매출과 실거래가</b>카드 결제 기반 매출, 평당 거래가</li><li><b>건축물대장과 상가정보</b>건물 58만 동의 층별 용도와 가게</li><li><b>지하철 승하차</b>역마다 하루 평균</li></ul>'},
  {ch:9,d:8,pos:'c',dim:1,cam:{c:yb,z:10.6,p:52,b:-9},ls:['cols','ring'],s:'얼마나 맞나',h:'다섯 곳 중 한 곳이 뜹니다',html:'<div class="brn"><div><b>9<i>/13</i></b><span>이미 뜬 동네 가운데 뜨기 전에 신호가 먼저 켜졌던 곳</span></div><div><b>1<i>/5</i></b><span>신호가 켜진 동네 가운데 6년 안에 목적지가 된 곳. 아무 데나 고를 때의 약 3배입니다</span></div></div><p>나머지 넷을 걸러 내는 일이 기획자의 몫입니다.</p>'},
  {ch:9,d:3.4,pos:'bl',cam:'end',ls:['cols','ring'],s:'',h:'이제 걸어 볼 차례입니다',p:''}]}
@@ -3298,7 +3474,7 @@ const brX=()=>BR.on?spd.v:1,brPace=()=>{document.querySelectorAll('#brV video').
 function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id='brc';el.innerHTML='<button data-a="prev" aria-label="이전 장면"><svg viewBox="0 0 16 16"><path d="M12 2L5 8l7 6zM3 2h2v12H3z" fill="currentColor"/></svg></button><button data-a="pp" aria-label="멈춤"></button><button data-a="next" aria-label="다음 장면"><svg viewBox="0 0 16 16"><path d="M4 2l7 6-7 6zM11 2h2v12h-2z" fill="currentColor"/></svg></button><nav></nav><span id="brT"></span><button data-a="sp" class="brsp"></button><button data-a="skip" class="brsk">건너뛰고 지도 쓰기</button>';$('#cin').append(el);const s=document.createElement('div');s.id='brS';$('#cin').append(s);const g=document.createElement('div');g.id='brG';$('#cin').prepend(g);
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='prev')brGo(BR.t>1.6?BR.i:BR.i-1);else if(a==='next')brNext();else if(a==='pp')brPlay(!BR.play);else if(a==='sp'){spNext();spMark(b);brPace()}else if(a==='skip')brEnd();else if(b.dataset.c)brGo(BR.L.findIndex(s=>s.ch===+b.dataset.c))}}
  el.querySelector('nav').innerHTML=BRCH.map((n,k)=>`<button data-c="${k}" style="flex:${BR.L.filter(s=>s.ch===k).reduce((a,s)=>a+s.d,0)}"><i><u></u></i><span>${n}</span></button>`).join('')}
-function brPlay(on){BR.play=on;spMark($('#brc .brsp'));brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat){heatPlay=on;heatT=0}}
+function brPlay(on){BR.play=on;spMark($('#brc .brsp'));brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat)heatRun(on);if(BR.sc?.area&&BU.A)buPlay(on)}
 function brStart(){BR.L=brScenes();BR.tot=BR.L.reduce((a,s)=>a+s.d,0);BR.on=true;BR.i=-1;document.body.classList.add('brief');brUI();BR.w={a:WALK.a,b:WALK.b,route:WALK.route,stops:WALK.stops};BR.cmp=CMP.slice();BR.rt=null;
  fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${BRA.join(',')};${BRZ.join(',')}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{BR.rt=r.routes[0].geometry.coordinates}).catch(()=>{});
  ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0);setTimeout(()=>{if(!BR.on)return;brVidPre();ensureFind().catch(()=>{});BRAR.reduce((q,A)=>q.then(()=>BR.on&&measure(A)).catch(()=>{}),Promise.resolve())},6000)}
@@ -3316,7 +3492,7 @@ function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.s
   if(sc.day)brDay(sc);else if(sc.film!=null)playFilm('seoul',sc.film);else brCam(sc);
   if(sc.flow)ensureFlow().then(()=>{if(BR.sc!==sc||!S.sel)return;fday='s';renderDrawer();startFlow(S.sel);if(FA)Object.assign(FA,{h0:9,hm:900/spd.v})});
   if(sc.area)brArea(sc);if(sc.cmp)Promise.all(sc.cmp.map(measure)).then(L=>{if(BR.sc!==sc)return;CMP.splice(0,9,...L.map(R=>({A:R.A,R,n:R.n})));cmpOpen();$('#cmpP').classList.add('bshow');document.activeElement?.blur()}).catch(()=>{});if(sc.deck)brDeck(1);
-  if(sc.heat){heatDay='s';heatH=6;heatT=0;heatPlay=BR.play}
+  if(sc.heat){heatDay='s';heatH=6;document.querySelectorAll('#heatDay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==='s'));heatRun(BR.play)}
   if(sc.ind!=null)document.querySelector(`#indBox [data-i="${sc.ind}"]`)?.click();
   if(sc.walk){const c=BR.rt||Array.from({length:41},(_,k)=>[BRA[0]+(BRZ[0]-BRA[0])*k/40,BRA[1]+(BRZ[1]-BRA[1])*k/40]);let len=0;const cum=[0];for(let k=1;k<c.length;k++){len+=hav(c[k-1],c[k]);cum.push(len)}Object.assign(WALK,{pick:null,a:BRA,b:BRZ,route:{c,len,straight:!BR.rt}});SCP.then(()=>{if(BR.sc!==sc)return;WALK.stops=walkStops(c,cum);walkDraw();walkUI();walkRoads()})}
   brCap(sc)}
@@ -3326,13 +3502,16 @@ function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.s
 function brDay(sc){const D=sc.day,go=()=>{if(BR.sc!==sc)return;dayPlay(false);DAY.h=D.h;DAY.tab=D.tab;if(DAY.day!=='s')daySet('s');if(DAY.sel!==(D.sel||null))dayPick(D.sel||null);else{dayPanel();dayFrame(true)}document.querySelectorAll(sc.show.join()).forEach(e=>e.classList.add('bshow'))};if(DAY.on)go();else dayOpen().then(go)}
 function brCap(sc){const el=$('#cinT');el.classList.remove('show');el.className='cintx';el.innerHTML=`${sc.s?`<small>${esc(sc.s)}</small>`:''}<h2>${esc(sc.h)}</h2>${sc.p?`<p>${esc(sc.p)}</p>`:''}${sc.html||''}`;void el.offsetWidth;el.classList.add('show')}
 // 구역 재기: 실제로 지도를 누른 것과 같은 길로 연다
-function brArea(sc){arEnter();AR.r=sc.area.r;arSet(sc.area);document.querySelectorAll(sc.show.join()).forEach(e=>e.classList.add('bshow'))}
+function brArea(sc){arEnter();AR.r=sc.area.r;BU.base=sc.base?sc.base[0][1]:'heat';BU.on.poi=false;BU.h=5;BU.sat=true;const A={...sc.area};if(sc.buf){A.r=sc.buf[0][1];delete A.n}arSet(A,{fitR:sc.fitR});buPlay(BR.play);document.querySelectorAll(sc.show.join()).forEach(e=>e.classList.add('bshow'))}
 // 장표: 연무장길을 재서 실제로 받은 파일의 앞 여섯 장을 두 줄로 천천히 올린다
 function brDeck(on){let v=$('#brD');if(!v){if(!on)return;v=document.createElement('div');v.id='brD';v.setAttribute('aria-hidden','true');$('#cin').prepend(v)}v.classList.toggle('on',!!on);if(on){v.innerHTML=`<div>${Array.from({length:6},(_,i)=>`<img src="intro/deck/${i+1}.webp" alt="" width="1200" height="675">`).join('')}</div>`;v.firstChild.style.animationDuration=BR.sc.d+'s';v.firstChild.getAnimations().forEach(a=>a.playbackRate=spd.v)}}
 const brNext=()=>brGo(BR.i+1);
 function brTick(dt){dt*=spd.v;const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
   else{if(sc.day&&DAY.on){DAY.h=Math.min(28.9,DAY.h+dt*sc.day.v);dayFrame()}
    if(sc.year){const u=Math.max(0,Math.min(1,(BR.t-1)/(sc.d-2.4))),n=performance.now();if(n-BR.lt>80||u===1&&S.yf!==YMAX){BR.lt=n;S.yf=sc.year[0]+(sc.year[1]-sc.year[0])*u;syncTime();updateCells(u===1)}}
+   if(sc.cam2&&BR.t>sc.cam2[0]&&BR.go!==1){BR.go=1;brCam({...sc,cam:sc.cam2[1]},3400)}
+   if(sc.buf&&BU.A){const K=sc.buf,k=Math.max(1,K.findIndex(q=>q[0]>=BR.t)),a=BR.t>=K[K.length-1][0]?K[K.length-1]:K[k-1],b=BR.t>=K[K.length-1][0]?a:K[k],u=b===a?0:Math.max(0,Math.min(1,(BR.t-a[0])/(b[0]-a[0]))),r=buR(a[1]+(b[1]-a[1])*u*u*(3-2*u));if(r!==BU.r)buMove({k:'c',c:BU.c,r})}
+   if(sc.base&&BU.A){const b=sc.base.filter(q=>q[0]<=BR.t).pop()[1];if(b!==BU.base){BU.base=b;buUI();buLive()}}
    if(sc.type){const q=$('#q'),n=Math.min(sc.type.length,Math.floor(BR.t/.35));if(q.value.length!==n){q.value=sc.type.slice(0,n);doSearch()}}
    if(sc.to&&BD.o&&BR.t>sc.to[0]&&BR.go!==sc.d){BR.go=sc.d;$(sc.to[1])?.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
    if(sc.fl&&BD.o){const f=sc.fl.filter(x=>x[0]<=BR.t).pop();if(f&&BR.ff!==f[0]){BR.ff=f[0];bPick(f[1])}}
@@ -3355,7 +3534,7 @@ function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=docu
 const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
 function brVidPre(){['in','walk','day','city','kr','kr2'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
 
-window.CFM={openBld,BD,bAt,adrFind,ensureAdr,bGet,guide:v=>ONB.find(o=>o.v===v)?.b[1](),setYear,setLens,AR,CMP,arEnter,arExit,arSet,arGhost,measure,still,cmpAdd,cmpOpen,cmpClose,cmpTray,deck,paperMap,ensureFind,doSearch,pick,BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
+window.CFM={BU,buLive,openBld,BD,bAt,adrFind,ensureAdr,bGet,guide:v=>ONB.find(o=>o.v===v)?.b[1](),setYear,setLens,AR,CMP,arEnter,arExit,arSet,arGhost,measure,still,cmpAdd,cmpOpen,cmpClose,cmpTray,deck,paperMap,ensureFind,doSearch,pick,BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
 }
 </script>
