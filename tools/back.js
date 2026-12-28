@@ -36,7 +36,7 @@ document.readyState=='loading'?addEventListener('DOMContentLoaded',start):start(
 // 사용 기록(12/28 전체회의에서 알림): 연 때, 누른 단추 이름, 찾은 말, 오류의 종류. 보낼 곳은 통합 페이지를 비밀번호로 연 브라우저에만 있고, 없으면 아무것도 하지 않는다.
 // 누구인지는 여기서 보내지 않는다. 받는 쪽이 회사 구글 계정으로 알아본다. BID MAP은 제 화면에서 따로 보낸다.
 (()=>{
-const p=location.pathname,tool=/\/brand-map\//.test(p)?'BRAND MAP':/\/bound\//.test(p)?'BOUND MANAGER':/\/city-flow-map/.test(p)?'CITY FLOW MAP':'';let to;
+const p=location.pathname,tool=/\/brand-map\//.test(p)?'BRAND MAP':/\/bound\//.test(p)?'BOUND MANAGER':/\/city-flow-map/.test(p)?'CITY FLOW MAP':/\/invite\//.test(p)?'INVITE':'';let to;
 try{to=JSON.parse(localStorage.getItem('tbx-log'))}catch(e){}
 if(!tool||!to||!/^https:\/\/script\.google\.com\//.test(to.url))return;
 let L=[],n=0;const cut=(x,m)=>String(x||'').replace(/\s+/g,' ').trim().slice(0,m),safe=f=>e=>{try{f(e)}catch(x){}};
