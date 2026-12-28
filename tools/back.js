@@ -33,3 +33,17 @@ function start(){
 }
 document.readyState=='loading'?addEventListener('DOMContentLoaded',start):start();
 })();
+// 사용 기록(12/28 전체회의에서 알림): 연 때, 누른 단추 이름, 찾은 말, 오류의 종류. 보낼 곳은 통합 페이지를 비밀번호로 연 브라우저에만 있고, 없으면 아무것도 하지 않는다.
+// 누구인지는 여기서 보내지 않는다. 받는 쪽이 회사 구글 계정으로 알아본다. BID MAP은 제 화면에서 따로 보낸다.
+(()=>{
+const p=location.pathname,tool=/\/brand-map\//.test(p)?'BRAND MAP':/\/bound\//.test(p)?'BOUND MANAGER':/\/city-flow-map/.test(p)?'CITY FLOW MAP':'';let to;
+try{to=JSON.parse(localStorage.getItem('tbx-log'))}catch(e){}
+if(!tool||!to||!/^https:\/\/script\.google\.com\//.test(to.url))return;
+let L=[],n=0;const cut=(x,m)=>String(x||'').replace(/\s+/g,' ').trim().slice(0,m),safe=f=>e=>{try{f(e)}catch(x){}};
+const add=(a,q='',r='')=>{const z=L[L.length-1];if(z&&z[1]==a&&z[2]==q){z[4]++;return}if(++n<500)L.push([Date.now(),a,q,r,1]);if(L.length>=20)send()};
+const send=()=>{while(L.length){const d=L.splice(0,12);try{fetch(to.url+'?cb=f&only=1&p='+encodeURIComponent(to.p)+'&u='+encodeURIComponent(tool)+'&d='+encodeURIComponent(JSON.stringify(d)),{mode:'no-cors',credentials:'include',keepalive:true}).catch(()=>{})}catch(e){}}};
+add('열기');setTimeout(send,4000);setInterval(send,45000);addEventListener('pagehide',send);document.addEventListener('visibilitychange',()=>{if(document.hidden)send()});
+document.addEventListener('click',safe(e=>{if(!e.isTrusted)return;const b=e.target.closest('button,a,summary,[role=button],[role=tab]');if(b)add('누름: '+(cut(b.getAttribute('aria-label')||b.textContent||b.title,24)||'그림 단추'))}),true);
+const T=new WeakMap();document.addEventListener('input',safe(e=>{const i=e.target;if(i.tagName!='INPUT'||i.type=='password'||!(i.type=='search'||/찾|검색|주소/.test((i.placeholder||'')+(i.getAttribute('aria-label')||''))))return;clearTimeout(T.get(i));T.set(i,setTimeout(()=>{const v=cut(i.value,80);if(v.length>1)add('찾기',v)},2000))}),true);
+addEventListener('error',safe(e=>{if(e.message&&!/ResizeObserver/.test(e.message))add('오류','',cut(e.error&&e.error.name||'오류',20)+' '+cut(String(e.filename||'').split(/[/?]/).pop(),20)+':'+(e.lineno||''))}));
+})();
