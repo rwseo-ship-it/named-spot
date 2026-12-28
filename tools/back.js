@@ -19,7 +19,7 @@ function start(){
  const s=document.createElement('style');s.textContent=css;document.head.append(s);
  const q=x=>document.querySelector(x);let put;
  if(/\/bid-map-v2\//.test(path)){const a=make('float');document.body.append(a);put=()=>{const r=q('#lp')?.getBoundingClientRect();a.style.setProperty('--tbx',r&&innerWidth>760?r.right+12+'px':'12px')};put()}
- else if(/\/brand-map\//.test(path))q('.hd nav')?.prepend(make(''));
+ else if(/\/(brand-map|invite)\//.test(path))q('.hd nav')?.prepend(make(''));
  else if(/\/bound\//.test(path))q('header.top .tools')?.prepend(make(''));
  else if(q('#rail')){ // CITY FLOW MAP(서울·전국·소개). 넓은 화면은 왼쪽 창 제목 줄, 폰은 위쪽 막대나 찾기 칸 옆
   const a=make(''),r=q('#rail');
