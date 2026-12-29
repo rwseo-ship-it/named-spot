@@ -205,18 +205,6 @@ if(M==13){ // 땅속 단면: 옆에서 자른 땅. 마우스 아래에서 땅이
   const ty=y=>gy+246*z+up(y,246)*.35,rr=25*z;g.lineCap='round';const tube=(c,l)=>{g.strokeStyle=c;g.lineWidth=l;g.beginPath();for(let q=-40;q<=W+40;q+=20)q<0?g.moveTo(q,ty(q)):g.lineTo(q,ty(q));g.stroke()};tube('#4A666C',rr*2+4);tube('#0F1B1E',rr*2);
   const run=(o,v,c)=>{const p=((t*v+o)%(W+900)+W+900)%(W+900)-450;for(let i=0;i<6;i++){const q=p-i*62*z*Math.sign(v),y=ty(q);g.fillStyle=c;g.beginPath();g.rect(q-28*z,y-13*z,56*z,27*z);g.fill();g.fillStyle='#FFE3C2';for(let k=0;k<4;k++)g.fillRect(q-22*z+k*12*z,y-7*z,8*z,8*z)}};run(200,95,OR)};
 }
-if(M==14){ // 물결과 빛: 밤의 물 위에 떨어지는 빛
- const{T,R,S}=gl(),cam=new T.Camera(),N=10,U={r:{value:new T.Vector2()},t:{value:0},f:{value:new T.Vector2()},d:{value:Array.from({length:N},()=>new T.Vector3(0,0,-99))}};let k=0,next=0,lx=0,ly=0;
- const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform vec2 r,f;uniform float t;uniform vec3 d[${N}];${NOISE}
-  float H(vec2 p){float v=.0;vec2 q=p*3.2;v+=.5*n(q*vec2(1.,2.3)+vec2(t*.12,t*.22));v+=.26*n(q*vec2(2.1,4.6)-vec2(t*.2,-t*.3));v+=.12*n(q*vec2(5.,10.)+t*.42);
-   for(int i=0;i<${N};i++){float a=t-d[i].z,l=length((p-d[i].xy)*vec2(1.,1.75));float e=l-a*.23;v+=.30*sin(e*58.)*exp(-e*e*190.)*exp(-a*.62)*smoothstep(0.,.15,a);}return v;}
-  void main(){vec2 p=gl_FragCoord.xy/r.y,F=f/r.y;float e=.0022;float h0=H(p);vec2 g=vec2(H(p+vec2(e,0.))-h0,H(p+vec2(0.,e))-h0)/e;
-   vec3 c=mix(vec3(.05,.10,.115),vec3(.115,.185,.20),.5+.18*g.y);vec2 s=p+g*vec2(.055,.10);
-   float sun=exp(-pow(length((s-F-vec2(0.,.17))*vec2(1.,1.15))/.105,4.)),w=.055+.20*clamp((F.y+.1-p.y),0.,1.),path=exp(-pow((s.x-F.x)/w,2.))*smoothstep(F.y+.12,F.y-.05,p.y);
-   float glint=smoothstep(.15,1.15,g.y*.75+.35);c+=vec3(1.,.416,.235)*path*(.18+1.05*glint);c=mix(c,vec3(1.,.47,.28),sun);
-   c+=vec3(.72,.77,.76)*pow(clamp(g.y*.36+g.x*.10,0.,1.),3.)*.55;gl_FragColor=vec4(c,1.);}`}));q.frustumCulled=false;S.add(q);
- draw=t=>{const r=R.getPixelRatio(),f=F();U.r.value.set(W*r,H*r);U.f.value.set(f[0]*r,(H-f[1])*r);U.t.value=t;if(t>next||Math.hypot(mx-lx,my-ly)>90){const auto=t>next&&Math.hypot(mx-lx,my-ly)<=90;U.d.value[k++%N].set((auto?W*(small()?Math.random():.4+.58*Math.random()):mx)/H,1-(auto?H*(.1+.85*Math.random()):my)/H,t);lx=mx;ly=my;next=t+1.5}R.render(S,cam)};
-}
 if(M==15){ // 하루의 그림자: 바로 위에서 본 동네. 건물은 가만히 있고 해만 지난다(서울의 오늘쯤 해 높이)
  const{T,R,S}=gl(),cam=new T.OrthographicCamera(-1,1,1,-1,1,900);const old=resize;const fit=()=>{const h=small()?520:560,w=h*W/H,f=F(),x=60-(f[0]/W-.5)*w,z=(small()?-.02:0)*h+(.5-f[1]/H)*h*(small()?1:1);R.setSize(W,H,false);cam.left=-w/2;cam.right=w/2;cam.top=h/2;cam.bottom=-h/2;cam.position.set(x,500,z);cam.up.set(0,0,-1);cam.lookAt(x,0,z);cam.updateProjectionMatrix()};resize=fit;fit();
  const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(new T.Vector2(a[i]/10,a[i+1]/10));return o},A=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.y-b.x*a.y},0),roof=[],sh=[],road=[],wa=[];
@@ -249,5 +237,5 @@ const size=()=>{base();resize()};addEventListener('resize',size);addEventListene
 const loop=now=>{if(dead)return;raf=requestAnimationFrame(loop);const dt=cl((now-pt)/1000,0,.05);pt=now;T0+=dt;const t=still?6:T0;if(now-last>4000){const f=F();px=f[0]+Math.sin(T0*.27)*W*(small()?.3:.2);py=f[1]+Math.sin(T0*.36+1)*H*(small()?.13:.24)}
  const k=1-Math.exp(-dt*4);mx+=(px-mx)*k;my+=(py-my)*k;draw(t,dt)};raf=requestAnimationFrame(loop);
 return{stop(){dead=true;cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('pointermove',move);free()}}};
-{const K=[12, 13, 14, 15, 18],one=window.ngBg;window.NG_LIGHT=[...NG_LIGHT,...K.flatMap((k,i)=>NG_LIGHT2.includes(k)?[11+i]:[])];window.NG_BG=[...NG_BG,...K.map(k=>NG_BG2[k-11])];
+{const K=[12, 13, 15, 18],one=window.ngBg;window.NG_LIGHT=[...NG_LIGHT,...K.flatMap((k,i)=>NG_LIGHT2.includes(k)?[11+i]:[])];window.NG_BG=[...NG_BG,...K.map(k=>NG_BG2[k-11])];
 window.NG_MAP=[1,2,3,4,5,6,7,8,10,...K.flatMap((k,i)=>k==15?[11+i]:[])];window.ngBg=(c,D,n)=>n>10?ngBg2(c,D,K[n-11]):one(c,D,n)}
