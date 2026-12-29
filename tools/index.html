@@ -114,15 +114,15 @@ body.lt{color-scheme:light;background:#E4E1D9;color:#16262A}.lt #veil{--b:228,22
   send.disabled=false})})();
 </script><p id="a" hidden>새 판으로 여는 중이에요</p>
 <script>
-(()=>{const S="n0nRqMr8mAhTTgVvwtaMOg==",V="kZYMJ3mgYRg1Wreu",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=669a579264').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="X6eDoHsZbOPYvZnpEcuyoQ==",V="/hk+BpihYNOzUbo6",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=490ef6b32a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
  try{const c=await load(),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']),
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
-  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="669a579264";document.currentScript.remove()<\/script>';
+  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="490ef6b32a";document.currentScript.remove()<\/script>';
   if(window.__bg)window.__bg.stop();window.__bg=0;document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
  catch(x){$('a').hidden=true;b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 관리자 서락원님에게 문의해 주세요.';$('pw').select()}});
 // 열어 둔 탭을 새 판으로 바꿀 때 keep.js가 건넨 비밀번호. 받자마자 지우고 한 번만 쓴다
