@@ -66,19 +66,20 @@ body.lt{color-scheme:light;background:#E4E1D9;color:#16262A}.lt #veil{--b:228,22
  const el=(t,a,to)=>{const x=document.createElement(t);Object.assign(x,a);to&&to.append(x);return x};
  const go=el('button',{type:'button',textContent:'처음이면 회원가입'},f);go.style.cssText='background:none;color:inherit;border:1px solid currentColor;opacity:.8;margin-top:14px';
  const j=el('form',{hidden:true,className:f.className});j.noValidate=true;f.after(j);
- const ttl=el('h1',{textContent:'회원가입'},j);
- const fld=(t,a)=>{const say=a.placeholder||a.name,w=el('label',{hidden:false},j),h=el('span',{textContent:say},w);w.style.cssText='display:block;margin:0 0 12px';h.style.cssText='display:block;margin:0 0 6px;font-size:14px;opacity:.75';delete a.placeholder;const x=el(t,a,w);x.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0;padding:0 14px;font:inherit;color:#fff;background:#0F1B1E;border:1px solid #4A666C;border-radius:8px';return x};
- const nm=fld('input',{placeholder:'이름',autocomplete:'name',maxLength:20}),ml=fld('input',{placeholder:'회사 메일',type:'email',autocomplete:'email',autocapitalize:'none'}),
-  tm=fld('select',{name:'소속'}),firm=fld('input',{placeholder:'회사 이름',maxLength:30}),
+ const ttl=el('h1',{textContent:'회원가입'},j);ttl.style.cssText='grid-column:1/-1;margin-bottom:min(6px,.6vh)';
+ const fld=(t,a)=>{const say=a.placeholder||a.name,w=el('label',{hidden:false},j),h=el('span',{textContent:say},w);w.style.cssText='display:block;margin:0;min-width:0';h.style.cssText='display:block;margin:0 0 min(6px,.7vh);font-size:14px;line-height:1.4;opacity:.75;white-space:nowrap';delete a.placeholder;const x=el(t,a,w);x.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:clamp(44px,7vh,48px);margin:0;padding:0 14px;font:inherit;color:#fff;background:#0F1B1E;border:1px solid #4A666C;border-radius:'+getComputedStyle(p).borderRadius;return x};
+ // 두 칸씩 나란히 놓아 노트북 창에서도 스크롤 없이 들어오게(12/29 락원). 메일은 한 줄, 외부를 고르면 메일 옆에 회사 이름이 온다
+ const nm=fld('input',{placeholder:'이름',autocomplete:'name',maxLength:20}),tm=fld('select',{name:'소속'}),ml=fld('input',{placeholder:'회사 메일',type:'email',autocomplete:'email',autocapitalize:'none'}),
+  firm=fld('input',{placeholder:'회사 이름',maxLength:30}),
   p1=fld('input',{placeholder:'비밀번호 (8자 이상)',type:'password',autocomplete:'new-password'}),p2=fld('input',{placeholder:'비밀번호 한 번 더',type:'password',autocomplete:'new-password'});
- el('option',{value:'',textContent:'소속 팀 고르기'},tm);U.teams.forEach(t=>el('option',{value:t,textContent:t},tm));tm.onchange=()=>{firm.parentNode.style.display=tm.value!='외부'?'none':'block'};firm.parentNode.style.display='none';
- const safe=el('p',{textContent:'비밀번호는 알아볼 수 없게 바꿔서 확인에만 써요. 원문은 저장하지 않아서 관리자도 볼 수 없어요.'},j);safe.style.cssText='margin:0 0 12px;font-size:13px;line-height:1.55;color:#E7B349';
- const note=el('p',{textContent:'이름, 메일, 소속과 사용 기록(연 툴, 누른 것, 찾은 말)을 툴을 고치는 데 써요. 락원만 봐요. 퇴사하거나 지워 달라고 하면 지워요.'},j);note.style.cssText='font-size:13px;line-height:1.55;opacity:.75';
- const lb=el('label',{},j),ck=el('input',{type:'checkbox'},lb);lb.style.cssText='display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px';ck.style.cssText='width:18px;height:18px;min-height:0;margin:0;flex:none';lb.append('동의해요');
- const send=el('button',{textContent:'가입 신청'},j),msg=el('p',{},j);msg.setAttribute('role','alert');msg.style.cssText='min-height:24px;color:#E7B349';
- const back=el('button',{type:'button',textContent:'로그인으로 돌아가기'},j);back.style.cssText='background:none;color:inherit;border:1px solid currentColor;opacity:.8';
- const show=on=>{j.hidden=!on;f.style.display=on?'none':'';j.style.cssText=on?'width:100%;max-width:380px':''};go.onclick=()=>{mode('');show(true)};back.onclick=()=>show(false);
- const st=el('div',{hidden:true},j);st.style.display='none';j.insertBefore(st,back);
+ el('option',{value:'',textContent:'소속 팀 고르기'},tm);U.teams.forEach(t=>el('option',{value:t,textContent:t},tm));tm.onchange=()=>{const o=tm.value=='외부';firm.parentNode.style.display=o?'block':'none';ml.parentNode.style.gridColumn=o?'':'1/-1'};tm.onchange();
+ const safe=el('p',{textContent:'비밀번호는 알아볼 수 없게 바꿔서 확인에만 써요. 원문은 저장하지 않아서 관리자도 볼 수 없어요.'},j);safe.style.cssText='grid-column:1/-1;margin:0;font-size:13px;line-height:1.55;color:#E7B349';
+ const note=el('p',{textContent:'이름, 메일, 소속과 사용 기록(연 툴, 누른 것, 찾은 말)을 툴을 고치는 데 써요. 락원만 봐요. 퇴사하거나 지워 달라고 하면 지워요.'},j);note.style.cssText='grid-column:1/-1;margin:0;font-size:13px;line-height:1.55;opacity:.75';
+ const lb=el('label',{},j),ck=el('input',{type:'checkbox'},lb);lb.style.cssText='grid-column:1/-1;margin:0;display:flex;gap:8px;align-items:center;font-size:14px;min-height:28px';ck.style.cssText='width:18px;height:18px;min-height:0;margin:0;flex:none';lb.append('동의해요');
+ const msg=el('p',{},j),send=el('button',{textContent:'가입 신청'},j);msg.setAttribute('role','alert');msg.style.cssText='grid-column:1/-1;margin:0;min-height:20px;font-size:14px;line-height:20px;color:#E7B349';send.style.cssText='margin:0;padding:0 8px;min-height:clamp(44px,7vh,50px)';
+ const back=el('button',{type:'button',textContent:'로그인으로'},j);back.style.cssText='margin:0;padding:0 8px;min-height:clamp(44px,7vh,50px);background:none;color:inherit;border:1px solid currentColor;opacity:.8';
+ const show=on=>{j.hidden=!on;f.style.display=on?'none':'';j.style.cssText=on?'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:min(12px,1.5vh) 12px;width:100%;max-width:420px;word-break:keep-all':''};go.onclick=()=>{mode('');show(true)};back.onclick=()=>show(false);
+ const st=el('div',{hidden:true},j);st.style.cssText='display:none;grid-column:1/-1';j.insertBefore(st,back);
  const sl=el('p',{},st);sl.style.cssText='margin:0 0 12px;line-height:1.6';
  const cw=el('label',{},st),ct=el('span',{textContent:'인증번호 6자리'},cw),cn=el('input',{inputMode:'numeric',autocomplete:'one-time-code',maxLength:6},cw);cw.style.cssText='display:block;margin:0 0 12px';ct.style.cssText='display:block;margin:0 0 6px;font-size:14px;opacity:.75';
  cn.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:56px;margin:0;padding:0;text-align:center;font:inherit;font-size:28px;letter-spacing:.4em;color:#fff;background:#0F1B1E;border:1px solid #4A666C;border-radius:8px';
@@ -86,7 +87,7 @@ body.lt{color-scheme:light;background:#E4E1D9;color:#16262A}.lt #veil{--b:228,22
  // rid가 있으면 관리자가 비밀번호를 초기화한 사람: 새 비밀번호 두 칸만 보인다
  let rid='';const mode=id=>{rid=id;ttl.textContent=id?'새 비밀번호 정하기':'회원가입';send.textContent=id?'인증번호 받기':'가입 신청';[nm.parentNode,ml.parentNode,tm.parentNode,note,lb].forEach(x=>x.style.display=id?'none':x.dataset.d||'');if(id)firm.parentNode.style.display='none';else tm.onchange()};
  renew=id=>{mode(id);msg.textContent='관리자가 비밀번호를 초기화했어요. 새로 쓸 비밀번호를 정해 주세요.';show(true);p1.focus()};
- let who=null;const step=on=>{st.hidden=!on;st.style.display=on?'block':'none';[...j.children].forEach(x=>{if(x!==st&&x!==back&&x.tagName!='H1')x.style.display=on?'none':x.dataset.d||''})};
+ let who=null;const step=on=>{st.hidden=!on;st.style.display=on?'block':'none';back.style.gridColumn=on?'1/-1':'';[...j.children].forEach(x=>{if(x!==st&&x!==back&&x.tagName!='H1')x.style.display=on?'none':x.dataset.d||''})};
  [...j.children].forEach(x=>x.dataset.d=x.style.display);
  re.onclick=()=>{step(false);mode(rid);send.disabled=false;msg.textContent='비밀번호를 다시 적고 가입 신청을 눌러 주세요.'};
  const check=async()=>{if(!/^\d{6}$/.test(cn.value.trim())){cm.textContent='메일로 온 숫자 6자리를 적어 주세요.';return}cb.disabled=true;cm.textContent='확인하는 중이에요';
