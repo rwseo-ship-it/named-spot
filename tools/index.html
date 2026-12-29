@@ -39,7 +39,7 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
    if(r){const a=await crypto.subtle.importKey('raw',k.slice(32),'AES-GCM',false,['decrypt']);
     o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(r[0])},a,u(r[1]))))}
    else if(U.open){o=await ask({act:'login',id,a:b(k.slice(0,32))}).catch(x=>{why=NET;throw x});
-    if(o.r!='ok'){why=o.r=='wait'?WAIT:o.r=='slow'?'여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.':o.r=='no'?why:NET;throw 0}
+    if(o.r!='ok'){why=o.r=='wait'?WAIT:o.r=='code'?'메일 확인이 남았어요. 회원가입에서 같은 정보로 다시 신청해 주세요.':o.r=='slow'?'여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.':o.r=='no'?why:NET;throw 0}
     o.log.open=U.open}
    else throw 0;
    try{localStorage.setItem('tbx-who',JSON.stringify({id:o.id,t:o.t}));if(o.log&&o.log.url)localStorage.setItem('tbx-log',JSON.stringify(o.log))}catch(x){}
@@ -60,25 +60,40 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
  const send=el('button',{textContent:'가입 신청'},j),msg=el('p',{},j);msg.setAttribute('role','alert');msg.style.cssText='min-height:24px;color:#E7B349';
  const back=el('button',{type:'button',textContent:'로그인으로 돌아가기'},j);back.style.cssText='background:none;color:inherit;border:1px solid currentColor;opacity:.8';
  const show=on=>{j.hidden=!on;f.style.display=on?'none':'';j.style.cssText=on?'width:100%;max-width:380px':''};go.onclick=()=>show(true);back.onclick=()=>show(false);
- j.addEventListener('submit',async ev=>{ev.preventDefault();ev.stopPropagation();const mail=ml.value.trim().toLowerCase(),m=/^([a-z0-9._-]{1,30})@([a-z0-9-]+)(\.[a-z0-9-]+)+$/.exec(mail);
+ const st=el('div',{hidden:true},j);st.style.display='none';j.insertBefore(st,back);
+ const sl=el('p',{},st);sl.style.cssText='margin:0 0 12px;line-height:1.6';
+ const cw=el('label',{},st),ct=el('span',{textContent:'인증번호 6자리'},cw),cn=el('input',{inputMode:'numeric',autocomplete:'one-time-code',maxLength:6},cw);cw.style.cssText='display:block;margin:0 0 12px';ct.style.cssText='display:block;margin:0 0 6px;font-size:14px;opacity:.75';
+ cn.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:56px;margin:0;padding:0;text-align:center;font:inherit;font-size:28px;letter-spacing:.4em;color:#fff;background:#0F1B1E;border:1px solid #4A666C;border-radius:8px';
+ const cb=el('button',{type:'button',textContent:'확인'},st),cm=el('p',{},st),re=el('button',{type:'button',textContent:'번호 다시 받기'},st);cm.setAttribute('role','alert');cm.style.cssText='min-height:24px;color:#E7B349';re.style.cssText='background:none;color:inherit;border:1px solid currentColor;opacity:.8';
+ let who=null;const step=on=>{st.hidden=!on;st.style.display=on?'block':'none';[...j.children].forEach(x=>{if(x!==st&&x!==back&&x.tagName!='H1')x.style.display=on?'none':x.dataset.d||''})};
+ [...j.children].forEach(x=>x.dataset.d=x.style.display);
+ re.onclick=()=>{step(false);send.disabled=false;msg.textContent='비밀번호를 다시 적고 가입 신청을 눌러 주세요.'};
+ const check=async()=>{if(!/^\d{6}$/.test(cn.value.trim())){cm.textContent='메일로 온 숫자 6자리를 적어 주세요.';return}cb.disabled=true;cm.textContent='확인하는 중이에요';
+  try{const r=await ask({act:'verify',id:who.id,a:who.a,code:cn.value.trim()});
+   if(r.r=='ok'){st.replaceChildren(el('p',{textContent:'신청이 끝났어요. 승인되면 메일로 알려 드리고, 아이디 '+who.id+' 로 들어올 수 있어요.'}));return}
+   cm.textContent=r.r=='wrong'?'번호가 달라요. 다시 확인해 주세요.':r.r=='old'?'번호가 만료됐어요. 번호를 다시 받아 주세요.':r.r=='slow'?'여러 번 틀렸어요. 번호를 다시 받아 주세요.':NET}catch(x){cm.textContent=NET}
+  cb.disabled=false};
+ cb.onclick=check;
+ j.addEventListener('submit',async ev=>{ev.preventDefault();ev.stopPropagation();if(!st.hidden)return check();const mail=ml.value.trim().toLowerCase(),m=/^([a-z0-9._-]{1,30})@([a-z0-9-]+)(\.[a-z0-9-]+)+$/.exec(mail);
   const bad=!nm.value.trim()?'이름을 적어 주세요.':!m?'메일 주소를 다시 확인해 주세요.':!tm.value?'소속을 골라 주세요.':tm.value=='외부'&&!firm.value.trim()?'회사 이름을 적어 주세요.':p1.value.trim().length<8?'비밀번호는 8자 이상이에요.':p1.value!=p2.value?'비밀번호 두 칸이 달라요.':!ck.checked?'동의에 체크해 주세요.':'';
   if(bad){msg.textContent=bad;return}
   const id=(mail.endsWith('@urbanplay.co.kr')?m[1]:m[1]+'.'+m[2]).slice(0,30);send.disabled=true;msg.textContent='신청하는 중이에요';
   try{const k=await derive(id,p1.value.trim()),r=await ask({act:'join',a:b(k.slice(0,32)),n:nm.value.trim(),m:mail,g:tm.value,f:firm.value.trim(),ok:'1'});
+   if(r.r=='code'){who={id,a:b(k.slice(0,32))};p1.value=p2.value='';msg.textContent='';sl.textContent=mail+' 로 인증번호를 보냈어요. 메일이 안 보이면 스팸함도 확인해 주세요.';cn.value='';cm.textContent='';cb.disabled=false;step(true);cn.focus();return}
    if(r.r=='ok'){msg.textContent='신청했어요. 승인되면 아이디 '+id+' 로 들어올 수 있어요.';p1.value=p2.value='';return}
    msg.textContent=r.r=='taken'?'이미 신청했거나 쓰는 아이디예요. 관리자에게 문의해 주세요.':r.r=='slow'?'신청이 몰렸어요. 나중에 다시 해 주세요.':NET}catch(x){msg.textContent=NET}
   send.disabled=false})})();
 </script><p id="a" hidden>새 판으로 여는 중이에요</p>
 <script>
-(()=>{const S="A9gaBVKyyh/xYXnvcE2zgA==",V="c9t741h63khVwkDD",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=a1ffb4ae42').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="rRuF/cFRY/LVqeqc0oDecQ==",V="fG+cy++I0nhpmiEv",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=34af21edfe').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
  try{const c=await load(),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']),
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
-  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="a1ffb4ae42";document.currentScript.remove()<\/script>';
+  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="34af21edfe";document.currentScript.remove()<\/script>';
   document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
  catch(x){$('a').hidden=true;b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 관리자 서락원님에게 문의해 주세요.';$('pw').select()}});
 // 열어 둔 탭을 새 판으로 바꿀 때 keep.js가 건넨 비밀번호. 받자마자 지우고 한 번만 쓴다
