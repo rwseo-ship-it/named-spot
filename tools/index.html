@@ -18,7 +18,7 @@ body{place-items:center start;padding:24px 8vw}form{position:relative;z-index:1}
 #veil{pointer-events:none;opacity:0;--b:22,38,42;background:linear-gradient(180deg,rgba(var(--b),.8) 0,rgba(var(--b),0) 12%),linear-gradient(90deg,rgb(var(--b)) 0,rgba(var(--b),.94) 26%,rgba(var(--b),0) 58%)}#bg.on~#veil{opacity:1}
 #osm{position:fixed;right:24px;bottom:16px;font-size:12px;color:#8aa09f;margin:0}#osm[hidden]{display:none}#a{z-index:3}
 body.lt{color-scheme:light;background:#E4E1D9;color:#16262A}.lt #veil{--b:228,225,217}.lt label,.lt #adm,.lt form p{color:#43555a!important}.lt #adm:hover,.lt #adm:focus-visible{color:#16262A!important}.lt input:not([type=checkbox]),.lt select{background:#fff!important;color:#16262A!important;border-color:#8b9795!important}.lt input:focus{outline-color:#16262A}.lt #e,.lt form p[role=alert]{color:#A13A12!important}.lt #osm{color:#5f6b69}
-@media(max-width:899px){body{place-items:end center;padding:80px 24px 28px}h1{font-size:38px;margin-bottom:18px}#veil{background:linear-gradient(180deg,rgba(var(--b),.85) 0,rgba(var(--b),0) 13%),linear-gradient(0deg,rgb(var(--b)) 0,rgba(var(--b),.96) 48%,rgba(var(--b),0) 68%)}body:has(form~form:not([hidden])) #veil{background:rgba(var(--b),.94)}#osm{bottom:auto;top:52px}}
+@media(max-width:899px){body{place-items:end center;padding:80px 24px 28px}h1{font-size:38px;margin-bottom:18px}#veil{background:linear-gradient(180deg,rgba(var(--b),.85) 0,rgba(var(--b),0) 13%),linear-gradient(0deg,rgb(var(--b)) 0,rgba(var(--b),.95) 400px,rgba(var(--b),0) 560px)}body:has(form~form:not([hidden])) #veil{background:rgba(var(--b),.94)}#osm{bottom:auto;top:52px}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas><div id="veil"></div><p id="osm" hidden>지도 © OpenStreetMap contributors</p><a id="adm" href="https://script.google.com/a/macros/urbanplay.co.kr/s/AKfycbzGKCkdIYT9rt2jpauETvLVfbe5FiaJB3TQOaicH0jBf0BaBUQlKU2OPfWK0HvWrS6nKA/exec?admin=1" target="_blank" rel="noopener" onclick="this.blur()">관리자페이지</a><form id="lock"><h1>NEWGROUND</h1>
 <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
 <button id="ok">열기</button><p id="e" role="alert"></p>
@@ -108,15 +108,15 @@ body.lt{color-scheme:light;background:#E4E1D9;color:#16262A}.lt #veil{--b:228,22
   send.disabled=false})})();
 </script><p id="a" hidden>새 판으로 여는 중이에요</p>
 <script>
-(()=>{const S="dNwksmoOApoSvdr7h3AbzA==",V="2UvjQb4zcJR+ffQu",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=f0ec9791ad').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="YJ2m1ndDSDOH2LGq2vJI+A==",V="eh1BABeccymriBsy",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=721ba894c5').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
  try{const c=await load(),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']),
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
-  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="f0ec9791ad";document.currentScript.remove()<\/script>';
+  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="721ba894c5";document.currentScript.remove()<\/script>';
   if(window.__bg)window.__bg.stop();window.__bg=0;document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
  catch(x){$('a').hidden=true;b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 관리자 서락원님에게 문의해 주세요.';$('pw').select()}});
 // 열어 둔 탭을 새 판으로 바꿀 때 keep.js가 건넨 비밀번호. 받자마자 지우고 한 번만 쓴다
@@ -124,8 +124,8 @@ try{const o=JSON.parse(sessionStorage.getItem('tb-once'));sessionStorage.removeI
 </script><script>
 (async()=>{const c=document.getElementById('bg');if(!document.getElementById('a').hidden)return;
  try{const js=(src,h)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;if(h){s.integrity=h;s.crossOrigin='anonymous'}s.onload=ok;s.onerror=no;document.head.append(s)});
-  const [D]=await Promise.all([fetch('bg.json?v=11a9730907').then(r=>r.json()),js('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu'),js('bg.js?v=11a9730907')]);
+  const [D]=await Promise.all([fetch('bg.json?v=95b499bab7').then(r=>r.json()),js('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu'),js('bg.js?v=95b499bab7')]);
   if(!c.isConnected||window.__bg===0)return;
   let last=0;try{last=+localStorage.getItem('ng-bg')}catch{}const N=NG_BG.length;let n=+(location.hash.match(/^#b(\d+)$/)||[])[1]||0;if(n<1||n>N)do n=1+Math.floor(Math.random()*N);while(n==last);try{localStorage.setItem('ng-bg',n)}catch{}
-  window.__bg=ngBg(c,D,n);document.body.classList.toggle('lt',NG_LIGHT.includes(n));document.getElementById('osm').hidden=n==9;requestAnimationFrame(()=>c.classList.add('on'))}catch{}})();
+  window.__bg=ngBg(c,D,n);document.body.classList.toggle('lt',NG_LIGHT.includes(n));document.getElementById('osm').hidden=!NG_MAP.includes(n);requestAnimationFrame(()=>c.classList.add('on'))}catch{}})();
 </script></body></html>
