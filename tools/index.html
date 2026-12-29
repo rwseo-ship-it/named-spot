@@ -11,7 +11,8 @@ input{padding:0 16px;border:1px solid #4A666C;background:#0F1B1E;color:#fff}inpu
 button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650;cursor:pointer}button:disabled{opacity:.6}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #a{position:fixed;inset:0;display:grid;place-items:center;margin:0;background:#16262A;color:#A9BAB8}#a[hidden]{display:none}
 #e{min-height:26px;margin:10px 0 0;color:#E7B349}#n{margin:12px 0 0;color:#A9BAB8;font-size:15px}
-</style></head><body><form id="lock"><h1>NEWGROUND</h1>
+#adm{position:fixed;top:14px;right:24px;z-index:2;padding:10px 0;color:#A9BAB8;font-size:15px;text-decoration:none}#adm:hover,#adm:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
+</style></head><body><a id="adm" href="https://script.google.com/a/macros/urbanplay.co.kr/s/AKfycbzGKCkdIYT9rt2jpauETvLVfbe5FiaJB3TQOaicH0jBf0BaBUQlKU2OPfWK0HvWrS6nKA/exec?admin=1" target="_blank" rel="noopener">관리자페이지</a><form id="lock"><h1>NEWGROUND</h1>
 <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
 <button id="ok">열기</button><p id="e" role="alert"></p>
 <p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자 서락원님에게 문의해 주세요.</p></form><script>
@@ -99,15 +100,15 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
   send.disabled=false})})();
 </script><p id="a" hidden>새 판으로 여는 중이에요</p>
 <script>
-(()=>{const S="h+RwV8pahSNpMNsk845zsg==",V="od9dtIBfGS3lh+Qk",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin;const load=()=>bin??=fetch('data.bin?v=e1cb8ac371').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="Ri+SEfv+Jz3AQ30LsL88IA==",V="ly0tfPRhENhTnKjN",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin;const load=()=>bin??=fetch('data.bin?v=fd2dac66e6').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 $('lock').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('pw').value.trim(),b=$('ok'),e=$('e');if(!pw)return;
  if(!window.DecompressionStream){e.textContent='브라우저가 오래됐어요. 크롬이나 사파리를 최신으로 올려 주세요.';return}
  b.disabled=true;e.textContent='여는 중이에요';
  try{const c=await load(),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:N,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']),
   t=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V)},k,c),h=await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),
-  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="e1cb8ac371";document.currentScript.remove()<\/script>';
+  s='<script>window.__PW='+JSON.stringify(pw).replace(/</g,'\\u003c')+';window.__VER="fd2dac66e6";document.currentScript.remove()<\/script>';
   document.open();document.write(h.replace('<head>',()=>'<head>'+s));document.close()}
  catch(x){$('a').hidden=true;b.disabled=false;e.textContent=x.message=='net'?'파일을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.':'비밀번호가 맞지 않아요. 관리자 서락원님에게 문의해 주세요.';$('pw').select()}});
 // 열어 둔 탭을 새 판으로 바꿀 때 keep.js가 건넨 비밀번호. 받자마자 지우고 한 번만 쓴다
