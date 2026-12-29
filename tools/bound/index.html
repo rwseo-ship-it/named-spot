@@ -15,9 +15,29 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
 </style></head><body><form id="f"><h1>BOUND MANAGER</h1>
 <label for="p">비밀번호</label><input id="p" type="password" autocomplete="current-password" autofocus aria-describedby="e n">
 <button id="b">열기</button><p id="e" role="alert"></p>
-<p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form>
+<p id="n">BID MAP과 같은 비밀번호예요. 모르면 관리자에게 문의해 주세요.</p></form><script>
+(()=>{const U={"s": "VcGdCamB0kRETdzfU5l1TQ==", "n": 310000, "u": {"CdBdy6gwE/zolbKBNTwnyhw88xl4f06NdMYggV+Auyc=": ["yDTRxCPFljaPAT9g", "LpiwwKGvytCoj10cpFekpcL1eFm1Gqzxh4tSA0g+/B38qdXBtRWzzsKTbXM6IFZr+2VIq0Es/tBMF6edntDBTKKRcoCE03FNB1E+Z8o9HOppheVEZ5d0oycjaaYd/Q56adN2daX4xuVmPYWBN3zqLZ3kIjblqCCdsDJKyjIqnNHU12jC8cm5qUToUlDI2GBzlH/UmN21SPjeGyrRpxq3zLRVbCR0bJKL+2KaxjmYVAmPcVMhKw3rz7Hh/VueisLzBfjHJoj/CzyYpYtnIYa9DRdsmN53H8jxrBp8/vwhh/imOZsQIzC+13IyCDUXeP3zhO8AErQ4BJsQwvuqn3ZEWZfnwBk0phGk7tFrUh2OZBKvSgRXYJ8o5qen1TbmUPIKedOS"]}},f=document.querySelector('form'),p=f.querySelector('input[type=password]'),e=document.getElementById('e'),
+ u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b=a=>btoa(String.fromCharCode(...a));
+ const i=document.createElement('input');i.id='uid';i.name='username';i.autocomplete='username';i.autocapitalize='none';i.spellcheck=false;i.placeholder='아이디';i.setAttribute('aria-label','아이디 (개인 비밀번호일 때)');
+ i.style.marginBottom='8px';if(f.id=='f'&&!f.querySelector('label'))i.style.marginTop='18px',p.style.marginTop='0';
+ (f.querySelector('label')||p).before(i);p.placeholder='비밀번호';p.autofocus=false;i.autofocus=true;i.focus();
+ const m=document.createElement('p');m.textContent='개인 비밀번호는 아이디와 같이 적어요. 공용 비밀번호는 아이디를 비워 두세요. 아이디로 들어오면 연 툴과 누른 것이 기록돼요.';
+ m.style.cssText='margin:10px 0 0;font-size:12.5px;line-height:1.55;opacity:.7';f.append(m);
+ let typed=false,busy=false;p.addEventListener('input',ev=>{if(ev.isTrusted)typed=true});
+ addEventListener('submit',async ev=>{if(ev.target!==f)return;const id=i.value.trim().toLowerCase();
+  if(!id){if(typed)try{localStorage.removeItem('tbx-who')}catch(x){}return}
+  ev.preventDefault();ev.stopImmediatePropagation();const pw=p.value.trim();if(!pw||busy)return;busy=true;if(e)e.textContent='확인하는 중이에요';
+  try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(id+'\0'+pw),'PBKDF2',false,['deriveBits']),
+    k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:u(U.s),iterations:U.n,hash:'SHA-256'},k0,512)),r=U.u[b(k.slice(0,32))];
+   if(!r)throw 0;
+   const a=await crypto.subtle.importKey('raw',k.slice(32),'AES-GCM',false,['decrypt']),
+    o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(r[0])},a,u(r[1]))));
+   try{localStorage.setItem('tbx-who',JSON.stringify({id:o.id,t:o.t}));if(o.log&&o.log.url)localStorage.setItem('tbx-log',JSON.stringify(o.log))}catch(x){}
+   i.value='';typed=false;p.value=o.pw;busy=false;f.requestSubmit()}
+  catch(x){busy=false;if(e)e.textContent='아이디나 비밀번호가 맞지 않아요.';p.select()}},true)})();
+</script>
 <script>
-(()=>{const S="bj3QYfgPjgk0M3ye+2ED7Q==",V="nHJcZSSVX5+V5+lt",K="ELprV3m7X1Ng3dxUA5SwgtcasfmEUm/IiECuU5Dfr5ij+AGWLKhw+eWJSOeMXo7E",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+(()=>{const S="PdZOKDnZ8AhuC1JqeibqXA==",V="HlYG8tCaU8iZcQiw",K="lCtMI5NYUCO0AuEpvmW86q/Kc31f84yBDAzOcZ6px0c8mhEjA7MqFBr6YgQpWBII",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=b34a02cbd8').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 // 앱 열쇠로 화면을 풀어 이 자리에 편다. 비밀번호는 저장하지 않고, 열쇠만 이 창이 닫힐 때까지 둔다(폰은 뒤에 둔 창을 자주 다시 읽는다)
 async function show(raw){
