@@ -1,3 +1,5 @@
+// 탭 그림: 잠금 화면이 열리면 머리글이 새로 써져 사라지므로 여기서 다시 단다. 이미 있으면 그대로
+(()=>{const add=()=>{if(!document.head||document.querySelector('link[rel=icon]'))return;for(const[r,f,k,v]of[['icon','icon-32.png','sizes','32x32'],['icon','icon.svg','type','image/svg+xml'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=r;if(k)l.setAttribute(k,v);l.href='/named-spot/tools/'+f;document.head.append(l)}};add();document.readyState=='loading'&&addEventListener('DOMContentLoaded',add)})();
 // 도구마다 '통합 툴박스' 버튼을 단다. 저장소 tools/back.js로 그대로 올라가는 공개 파일이라 내부 정보를 넣지 않는다.
 // 통합 페이지 탭의 이름이 'toolbox'라서, 그 탭이 열려 있으면 거기로 옮겨 가고(비밀번호를 다시 묻지 않음) 닫혔으면 새로 연다.
 (()=>{
