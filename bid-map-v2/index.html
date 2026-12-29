@@ -34,7 +34,7 @@ label.k{display:flex;gap:6px;align-items:center;margin-top:12px;color:#A9BAB8;fo
   r.style.cssText='display:block;margin:0 0 12px';box.style.cssText='display:block;width:100%;box-sizing:border-box;margin:0';box.removeAttribute('placeholder');r.append(t,box);return r};
  p.before(row('아이디',i));const pr=document.createElement('span');p.before(pr);pr.replaceWith(row('비밀번호',p));top&&top.remove();
  p.autofocus=false;i.autofocus=true;i.focus();
- const m=document.createElement('p');m.textContent='아이디가 없으면 아이디를 비우고 공용 비밀번호를 적어요. 아이디로 들어오면 연 툴과 누른 것이 기록돼요. 문의는 관리자 서락원님에게 해 주세요.';
+ const m=document.createElement('p');m.textContent='아이디가 없으면 아이디를 비우고 공용 비밀번호를 적어요. 문의는 관리자 서락원님에게 해 주세요.';
  m.style.cssText='margin:12px 0 0;font-size:13px;line-height:1.6;opacity:.75';f.append(m);
  let typed=false,busy=false;p.addEventListener('input',ev=>{if(ev.isTrusted)typed=true});
  addEventListener('submit',async ev=>{if(ev.target!==f)return;const id=i.value.trim().toLowerCase();
