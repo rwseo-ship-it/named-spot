@@ -36,7 +36,11 @@ label.k{display:flex;gap:6px;align-items:center;margin-top:12px;color:#A9BAB8;fo
  p.autofocus=false;i.autofocus=true;i.focus();
  const m=document.createElement('p');m.textContent='아이디가 없으면 아이디를 비우고 공용 비밀번호를 적어요. 문의는 관리자 서락원님에게 해 주세요.';
  m.style.cssText='margin:12px 0 0;font-size:13px;line-height:1.6;opacity:.75';f.append(m);
- let typed=false,busy=false;p.addEventListener('input',ev=>{if(ev.isTrusted)typed=true});
+ let typed=false,busy=false,auto='';
+ // 아이디는 맞았는데 관리자가 저장해 둔 공용 비밀번호가 틀리면 잠금 화면이 '비밀번호가 맞지 않아요'를 띄운다. 그때 까닭을 바로 알려 준다
+ e&&new MutationObserver(()=>{if(!/^비밀번호가 맞지 않아요/.test(e.textContent))return;
+  if(auto){i.value=auto;auto='';p.value='';e.textContent='아이디와 비밀번호는 맞았어요. 관리자가 저장한 공용 비밀번호가 예전 것이라 못 열었어요. 관리자 서락원님에게 알려 주세요.'}
+  else e.textContent='공용 비밀번호와 달라요. 가입한 분은 아이디도 함께 적어 주세요.'}).observe(e,{childList:true,characterData:true,subtree:true});p.addEventListener('input',ev=>{if(ev.isTrusted)typed=true});
  addEventListener('submit',async ev=>{if(ev.target!==f)return;const id=i.value.trim().toLowerCase();
   if(!id){if(typed)try{localStorage.removeItem('tbx-who')}catch(x){}return}
   ev.preventDefault();ev.stopImmediatePropagation();const pw=p.value.trim();if(!pw||busy)return;busy=true;if(e)e.textContent='확인하는 중이에요';
@@ -49,7 +53,7 @@ label.k{display:flex;gap:6px;align-items:center;margin-top:12px;color:#A9BAB8;fo
     o.log.open=U.open}
    else throw 0;
    try{localStorage.setItem('tbx-who',JSON.stringify({id:o.id,t:o.t}));if(o.log&&o.log.url)localStorage.setItem('tbx-log',JSON.stringify(o.log))}catch(x){}
-   i.value='';typed=false;p.value=o.pw;busy=false;f.requestSubmit()}
+   auto=r?'':id;i.value='';typed=false;p.value=o.pw;busy=false;f.requestSubmit()}
   catch(x){busy=false;if(e)e.textContent=why;p.select()}},true);
  if(!U.open)return;
  const el=(t,a,to)=>{const x=document.createElement(t);Object.assign(x,a);to&&to.append(x);return x};
