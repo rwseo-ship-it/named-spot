@@ -8,9 +8,9 @@
 <title>CITY FLOW MAP 소개</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798547410">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798641604">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798547410">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798641604">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1139,7 +1139,7 @@ body.laying{overflow:hidden}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798547410';
+const VER='1798641604';
 const Y0=1996,YMIN=2000,YMAX=2026;
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
@@ -3597,14 +3597,14 @@ function brUI(){let el=$('#brc');if(!el){el=document.createElement('div');el.id=
 function brPlay(on){BR.play=on;spMark($('#brc .brsp'));brVidPlay(on);const b=$('#brc [data-a=pp]');b.innerHTML=dayIcon(on);b.setAttribute('aria-label',on?'멈춤':'재생');if(FP&&FP.paused===on)$('#fPP')?.click();if(BR.sc?.heat)heatRun(on);if(BR.sc?.area&&BU.A)buPlay(on)}
 function brStart(){BR.L=brScenes();BR.tot=BR.L.reduce((a,s)=>a+s.d,0);BR.on=true;BR.i=-1;document.body.classList.add('brief');brUI();BR.w={a:WALK.a,b:WALK.b,route:WALK.route,stops:WALK.stops};BR.cmp=CMP.slice();BR.rt=null;
  fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${BRA.join(',')};${BRZ.join(',')}?overview=full&geometries=geojson`).then(r=>r.json()).then(r=>{BR.rt=r.routes[0].geometry.coordinates}).catch(()=>{});
- ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0);setTimeout(()=>{if(!BR.on)return;brVidPre();ensureFind().catch(()=>{});BRAR.reduce((q,A)=>q.then(()=>BR.on&&measure(A)).catch(()=>{}),Promise.resolve())},6000)}
+ ensureLens();ensureBiz();ensureAdm();ensureFlow();fetch('pop.json').catch(()=>{});brPlay(true);brGo(0);setTimeout(()=>{if(!BR.on)return;ensureFind().catch(()=>{});BRAR.reduce((q,A)=>q.then(()=>BR.on&&measure(A)).catch(()=>{}),Promise.resolve())},6000)}
 function brLS(on){DAYOFF.concat(['labels','gu']).forEach(k=>{const w=on.includes(k);if(LS[k]!==w)setLens(k,w)});if(S.shops)setLens('shops',false)}
 function brReset(){if(!(BR.on&&BR.sc&&BR.sc.st&&BR.sc.st.bld)){if(BD.o)closeDrawer();else BD.job++}if(AR.on)arExit();const cp=$('#cmpP');if(cp&&!cp.hidden)cmpClose();brDeck(0);stopFlow();if(FP)stopFilm();if(document.body.classList.contains('daying'))dayClose();heatPlay=false;if(WALK.route||WALK.a){Object.assign(WALK,{a:null,b:null,route:null,stops:[],pick:null});walkDraw()}const q=$('#q');if(q&&q.value){q.value='';$('#qres').hidden=true}if($('#dBody'))$('#dBody').scrollTop=0;map.getCanvas().style.cursor=''}
 function brCinOut(){DAY.ghost=false;if(CIN.glb){CIN.glb=false;map.setProjection({type:'mercator'})}HK=1;S.yf=YMAX;map.setPaintProperty('cin2d','circle-opacity',0);$('#cinC').style.opacity=0;map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cglow','circle-opacity',.5);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));setYear(YMAX);updateCells(true);map.setPaintProperty('cell3d','fill-extrusion-height',hExpr())}
 function brCam(sc,dur=2600){const m=MQ.matches,W=innerWidth,H=innerHeight,sh=sc.show||[],has=(...a)=>a.some(x=>sh.includes(x));let k=sc.cam;if(!k)return;if(k==='end'){const {T,C,end}=CIN.K,v=C.map(c=>pch(T,c,end));map.flyTo({center:[v[0],v[1]],zoom:v[2],pitch:55,bearing:-12,duration:3000/spd.v,essential:true});return}
  const L=!m&&has('#rail')?396:0,R=!m?(has('#drawer')?412:has('#lensP','#gear','#walkP')?390:0):0,off=m&&(has('#drawer','#lensP','#gear','#walkP')||has('#rail')&&sc.st.sheet==='half')?-H*.14:0;
  map.flyTo({center:k.c,zoom:k.z-(m?(k.z<12.6?1.05:.6):0)+(W>1700&&k.z<12?.25:0),pitch:k.p,bearing:k.b,offset:[(L-R)/2,off],duration:dur/spd.v,curve:1.25,easing:EZ,essential:true})}
-function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;BR.go=BR.ff=0;map.stop();brVid(sc);
+function brGo(i){if(i<0)i=0;if(i>=BR.L.length){brEnd(true);return}const was=BR.sc,sc=BR.L[i];BR.i=i;BR.t=0;BR.sc=sc;BR.lt=0;BR.go=BR.ff=0;map.stop();brVid(sc);brVidPre(i);
  const mo=!!(was&&was.day&&sc.day);if(!mo)brReset();if(was&&was.cin&&!sc.cin)brCinOut();
  document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));
  if(sc.cin){try{tState({year:YMAX})}catch(e){}brLS(BRLS);CIN.p=0;CIN.cap=-1;CIN.hk=CIN.hy=-1;HK=.001;try{map.setProjection({type:'globe'});CIN.glb=true}catch(e){}cinFrame(0)}
@@ -3626,7 +3626,9 @@ function brArea(sc){arEnter();AR.r=sc.area.r;BU.base=sc.base?sc.base[0][1]:'heat
 // 장표: 연무장길을 재서 실제로 받은 파일의 앞 여섯 장을 두 줄로 천천히 올린다
 function brDeck(on){let v=$('#brD');if(!v){if(!on)return;v=document.createElement('div');v.id='brD';v.setAttribute('aria-hidden','true');$('#cin').prepend(v)}v.classList.toggle('on',!!on);if(on){v.innerHTML=`<div>${Array.from({length:6},(_,i)=>`<img src="intro/deck/${i+1}.webp" alt="" width="1200" height="675">`).join('')}</div>`;v.firstChild.style.animationDuration=BR.sc.d+'s';v.firstChild.getAnimations().forEach(a=>a.playbackRate=spd.v)}}
 const brNext=()=>brGo(BR.i+1);
-function brTick(dt){dt*=spd.v;const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
+// 소개가 뚝뚝 끊기는 컴퓨터에서만(초당 20장 아래가 이어질 때) 지도를 그리는 촘촘함을 화면 픽셀 1배까지 한 계단씩 낮춘다. 잘 도는 컴퓨터는 그대로고, 소개가 끝나면 되돌린다
+const brEase=()=>{const n=performance.now(),d=n-(BR.fl||n);BR.fl=n;if(!BR.play||!d||d>1500)return;const F=BR.fr??=[];F.push(d);if(F.length<40)return;const m=F.sort((a,b)=>a-b)[20],r=map.getPixelRatio();BR.fr=[];if(m>50&&r>1){BR.pr??=r;map.setPixelRatio(Math.max(1,r*.7))}};
+function brTick(dt){brEase();dt*=spd.v;const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN.p=BR.t;cinFrame(BR.t)}
   else{if(sc.day&&DAY.on){DAY.h=Math.min(28.9,DAY.h+dt*sc.day.v);dayFrame()}
    if(sc.year){const u=Math.max(0,Math.min(1,(BR.t-1)/(sc.d-2.4))),n=performance.now();if(n-BR.lt>80||u===1&&S.yf!==YMAX){BR.lt=n;S.yf=sc.year[0]+(sc.year[1]-sc.year[0])*u;syncTime();updateCells(u===1)}}
    if(sc.cam2&&BR.t>sc.cam2[0]&&BR.go!==1){BR.go=1;brCam({...sc,cam:sc.cam2[1]},3400)}
@@ -3642,7 +3644,7 @@ function brTick(dt){dt*=spd.v;const sc=BR.sc;if(BR.play){BR.t+=dt;if(sc.cin){CIN
  $('#brT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
  document.querySelectorAll('#brc nav button').forEach((b,k)=>{const L=BR.L.filter(x=>x.ch===k),T=L.reduce((a,x)=>a+x.d,0),f=k<s.ch?1:k>s.ch?0:(L.slice(0,L.indexOf(s)).reduce((a,x)=>a+x.d,0)+BR.t)/T;b.querySelector('u').style.transform=`scaleX(${Math.min(1,f)})`;b.classList.toggle('cur',k===s.ch)});
  const r=s.spot&&BR.t>.9?tRect(s.spot):null,g=$('#brS');g.style.opacity=r?1:0;if(r)Object.assign(g.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:Math.min(r.height+12,innerHeight-r.top-72)+'px'})}
-function brEnd(full){if(!BR.on)return;brVid(null);const was=BR.sc;if(was.cin)brCinOut();BR.sc=null;brReset();try{tState({year:YMAX,pane:'today'})}catch(e){}map.stop();BR.on=false;BR.sc=null;document.body.classList.remove('brief');document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));const el=$('#cin');el.classList.remove('ui','dimmed','slim');el.dataset.pos='';$('#brS').style.opacity=0;
+function brEnd(full){if(!BR.on)return;if(BR.pr){map.setPixelRatio(BR.pr);BR.pr=0}brVid(null);const was=BR.sc;if(was.cin)brCinOut();BR.sc=null;brReset();try{tState({year:YMAX,pane:'today'})}catch(e){}map.stop();BR.on=false;BR.sc=null;document.body.classList.remove('brief');document.querySelectorAll('.bshow').forEach(e=>e.classList.remove('bshow'));const el=$('#cin');el.classList.remove('ui','dimmed','slim');el.dataset.pos='';$('#brS').style.opacity=0;
  Object.assign(WALK,BR.w);if(WALK.route)walkDraw();CMP.splice(0,9,...(BR.cmp||[]));cmpTray();brLS(BRLS);try{localStorage.setItem('cfm-brief','1')}catch(e){}CIN.brief=true;cinEnd(full);
  if(window.CFM_TOUR)try{history.replaceState(null,'',new URL('./',document.baseURI).href)}catch(e){}}
 const brFirst=()=>{try{return !localStorage.getItem('cfm-brief')}catch(e){return false}};
@@ -3652,7 +3654,8 @@ function brVid(sc){let v=$('#brV');const f=sc&&sc.vid;if(!v){if(!f)return;v=docu
  v.classList.toggle('on',!!f);const old=[...v.children];if(f){const e=document.createElement('video');Object.assign(e,{muted:true,playsInline:true,preload:'auto',poster:`model/v/${f}.jpg`,src:`model/v/${f}.mp4`});e.setAttribute('muted','');e.setAttribute('aria-hidden','true');v.append(e);e.defaultPlaybackRate=e.playbackRate=spd.v;void e.offsetWidth;e.classList.add('on');if(BR.play)e.play().catch(()=>{})}
  setTimeout(()=>old.forEach(e=>{e.pause();e.remove()}),900)}
 const brVidPlay=on=>document.querySelectorAll('#brV video').forEach(e=>on?e.play().catch(()=>{}):e.pause());
-function brVidPre(){['in','walk','day','city',...(MQ.matches?['laym','lay2m']:['lay','lay2']),'kr','kr2','kr3','kr4'].forEach(n=>{const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)})}
+// 영상 열 편(약 34MB)을 시작하자마자 다 받으면 느린 인터넷에서 지도 자료와 다퉈 소개가 멈칫한다(12/30 락원 "더 라이트하게"). 곧 나올 것만 25초쯤 앞서 받는다
+function brVidPre(i){let t=0;for(let k=i+1;k<BR.L.length&&t<25;k++){const n=BR.L[k].vid;if(n&&!BR.vp?.has(n)){(BR.vp??=new Set()).add(n);const l=document.createElement('link');l.rel='prefetch';l.href=`model/v/${n}.mp4`;document.head.append(l)}t+=BR.L[k].d}}
 
 window.CFM={BU,lyOpen,arShape,buLive,openBld,BD,bAt,adrFind,ensureAdr,bGet,guide:v=>ONB.find(o=>o.v===v)?.b[1](),setYear,setLens,AR,CMP,arEnter,arExit,arSet,arGhost,measure,still,cmpAdd,cmpOpen,cmpClose,cmpTray,deck,paperMap,ensureFind,doSearch,pick,BR,brGo,brPlay,brEnd,brTick,dayOpen,dayClose,dayPick,DAY,cinStart,cinEnd,CIN,cinFrame,dayFrame,dayPlay,openMK,playFilm,get map(){return map},openCell:(id,t)=>openCell(byId[id],t),fly:id=>flyCell(byId[id]),setPane,fitB,SEOUL,setMode,startFlowId:id=>startFlow(byId[id])};
 init();
