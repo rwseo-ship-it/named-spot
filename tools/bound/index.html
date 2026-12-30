@@ -107,8 +107,8 @@ button{margin-top:10px;border:0;background:#FF6A3C;color:#1A0A05;font-weight:650
   send.disabled=false})})();
 </script>
 <script>
-(()=>{const S="Tq+senS7V4e0q7RnndtfvA==",V="zL2G3rlnRmslM/CK",K="tcTs0QYoj0ccMpN2ndTkzvHp3g0AMIha4SqtMJTbkfRVoR44vjCieEFjMa6vg86j",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=f272cf5264').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
+(()=>{const S="sKMO+3D4G/d78n3To9Ptdw==",V="zsFnA6SmeRX4PCit",K="DMc8tgj4dVFzEKe6oh9lrAaf9RXSEAiXZAaaKhBpYTAjE8EvRdpbEzWBy7tctp5H",N=310000,$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let bin,busy=false;const load=()=>bin??=fetch('app.bin?v=2e8688e8ab').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;throw new Error('net')});load().catch(()=>{});
 // 앱 열쇠로 화면을 풀어 이 자리에 편다. 비밀번호는 저장하지 않고, 열쇠만 이 창이 닫힐 때까지 둔다(폰은 뒤에 둔 창을 자주 다시 읽는다)
 async function show(raw){
  const c=new Uint8Array(await load()),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),
