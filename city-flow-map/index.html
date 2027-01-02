@@ -7,9 +7,9 @@
 <title>CITY FLOW MAP</title>
 <script src="/named-spot/tools/back.js" defer></script>
 <meta name="claude:search" content="서울 골목 26년을 음식점 인허가와 생활이동 자료로 다시 보는 지도 서비스. 3D 기둥으로 독립 가게가 모이는 곳을 보고, 동네를 누르면 시기별 이야기와 유동 인구 흐름, 기획자 판정 칸이 열립니다. 상권 분석 지도, 동네 관측소.">
-<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798643466">
+<link rel="preload" as="fetch" crossorigin href="d/manifest.json?v=1798855061">
 <link rel="preload" as="fetch" crossorigin href="d/base.wasm">
-<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798643466">
+<link rel="preload" as="fetch" crossorigin href="grid.json?v=1798855061">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -110,13 +110,13 @@ body.dopen .timebar{right:424px}
 .lit{margin-left:auto;font:500 13px/1.2 var(--font);color:var(--ink2);display:flex;align-items:center;gap:8px}
 .lit b{font:700 20px/1 var(--cond);color:var(--ink)}
 .ring{width:15px;height:9px;border-radius:50%;border:2px solid var(--accent);flex:none}
-.hist{position:relative;display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px;height:52px;margin-top:10px;align-items:end}
+.hist{position:relative;display:grid;grid-template-columns:repeat(var(--yn,27),minmax(0,1fr));gap:3px;height:52px;margin-top:10px;align-items:end}
 .hist button{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px;border-radius:3px;position:relative}
 .hist button i{display:block;width:40%;border-radius:2px 2px 0 0;transition:opacity .2s}
 .hist button i.a{background:var(--a)}.hist button i.b{background:var(--b)}
 .hist button.cur::after{content:"";position:absolute;left:-1px;right:-1px;top:-4px;bottom:-2px;border:1.5px solid var(--ink);border-radius:5px}
 .win{position:absolute;top:-6px;bottom:-4px;background:rgba(214,236,232,.07);border-radius:6px;pointer-events:none;transition:left .15s,width .15s}
-.ticks{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px;font:500 11px/1 var(--semi);color:var(--ink3);margin-top:5px;font-variant-numeric:tabular-nums}
+.ticks{display:grid;grid-template-columns:repeat(var(--yn,27),minmax(0,1fr));gap:3px;font:500 11px/1 var(--semi);color:var(--ink3);margin-top:5px;font-variant-numeric:tabular-nums}
 .ticks span{text-align:center;white-space:nowrap;overflow:visible}
 .hl{font-size:11.5px;color:var(--ink3);margin-top:2px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:2px 0 0;--p:0%;cursor:pointer}
@@ -1141,8 +1141,8 @@ body.laying{overflow:hidden}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VER='1798643466';
-const Y0=1996,YMIN=2000,YMAX=2026;
+const VER='1798855061';
+const Y0=1996,YMIN=2000;let YMAX=2026;   // YMAX는 init에서 grid.json의 마지막 해로 바뀐다
 const COL={A:'#3FC3B4',B:'#BB93E6'},ACC='#FF6A3C';
 const TN={A:'취향 가게',B:'야간 주점'};
 const NOISE=[['A','대학가'],['B','신축 상가·지산'],['C','역세권 복합개발'],['D','정비구역'],['E','외국인 상권'],['F','오피스 점심']];
@@ -1505,7 +1505,7 @@ function buildHist(){const h=$('#hist');const mA=Math.max(...HIST.A.slice(4),...
  h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture(e.pointerId);stopIntro();want=at(e);go();e.preventDefault()});
  h.addEventListener('pointermove',e=>{if(!drag)return;want=at(e);if(!raf)raf=requestAnimationFrame(go)});
  const end=()=>{if(!drag)return;drag=false;setYear(Math.round(S.yf))};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);h.style.cursor='ew-resize';h.style.touchAction='none';
- $('#ticks').innerHTML=Array.from({length:YMAX-YMIN+1},(_,i)=>{const y=YMIN+i;return `<span>${[2000,2005,2010,2015,2020,2026].includes(y)?y:''}</span>`}).join('');
+ $('#ticks').innerHTML=Array.from({length:YMAX-YMIN+1},(_,i)=>{const y=YMIN+i;return `<span>${[2000,2005,2010,2015,2020,YMAX].includes(y)?y:''}</span>`}).join('');
  syncHistTrack()}
 function syncHistTrack(){$('#hist').querySelectorAll('i.a').forEach(i=>i.style.opacity=S.t==='B'?.22:1);$('#hist').querySelectorAll('i.b').forEach(i=>i.style.opacity=S.t==='A'?.22:1)}
 
@@ -1713,7 +1713,7 @@ function spark(c){
  const X=y=>(y-YMIN)/(YMAX-YMIN)*w,Yv=v=>h-4-v/mx*(h-12);
  const line=t=>c[t]?`<path d="${ys.map((y,i)=>(i?'L':'M')+X(y).toFixed(1)+' '+Yv(c[t].s[y-Y0]).toFixed(1)).join('')}" fill="none" stroke="${COL[t]}" stroke-width="2" vector-effect="non-scaling-stroke" opacity="${tracks().includes(t)?1:.3}"/>`:'';
  const Y=Yi();
- return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="영업 중 독립 점포 수 추이"><rect x="${X(Math.max(YMIN,Y-4))}" y="0" width="${X(Y)-X(Math.max(YMIN,Y-4))}" height="${h}" fill="#16262A"/>${line('A')}${line('B')}<line x1="${X(Y)}" x2="${X(Y)}" y1="0" y2="${h}" stroke="#E6EEEC" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="sx"><span>${YMIN}</span><span>영업 중 독립 점포 · 최고 ${mx}곳</span><span>2026</span></div>`}
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="영업 중 독립 점포 수 추이"><rect x="${X(Math.max(YMIN,Y-4))}" y="0" width="${X(Y)-X(Math.max(YMIN,Y-4))}" height="${h}" fill="#16262A"/>${line('A')}${line('B')}<line x1="${X(Y)}" x2="${X(Y)}" y1="0" y2="${h}" stroke="#E6EEEC" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="sx"><span>${YMIN}</span><span>영업 중 독립 점포 · 최고 ${mx}곳</span><span>${YMAX}</span></div>`}
 function judgeHTML(c){
  const dk=DESK[c.id];const j=judg(c.id)||{v:null,z:[],m:'',a:'',d:TODAY,src:'new'};const age=j.d?(new Date(TODAY)-new Date(j.d))/864e5:0;
  return `<div class="sec p"><div class="sh"><h3>기획자의 눈</h3><span>1분 인터뷰 · 판정은 사람이 합니다</span></div><p class="mini" style="margin:0 0 8px">탭 몇 번이면 끝납니다. 숫자가 못 보는 걸 남겨 주시면 다음 사람이 이 동네를 더 빨리 읽습니다.</p>
@@ -2016,8 +2016,9 @@ async function buildInd(){if(!map)return;await Promise.all([ensureBiz(),ensureFl
  else{map.getSource('ind').setData(fc);map.setPaintProperty('ind','fill-color',col);map.setLayoutProperty('ind','visibility','visible')}
  $('#indTx').textContent=tx+` (${F.length.toLocaleString()}칸)`;$('#indLeg').innerHTML=[V[0],...q,V[V.length-1]].map((v,i)=>i<5?`<span style="border-top:4px solid ${IC[i]}">${fmt(v)}~</span>`:'').join('');updateLegend()}
 // ---- 지하철
-let SUB=null,subY=0;function subFC(){const Y=Math.max(SUB.y0,Math.min(YMAX,Yi()));subY=Y;const i=Y-SUB.y0,F=[];for(const [n,lon,lat,,, ,ev,h,yr] of SUB.s){const t=yr[i];if(!t)continue;let b=0;for(let k=4;k<=6&&!b;k++)b=yr[i-k]||0;F.push({type:'Feature',properties:{n,t,g:b?(t/b-1)*100:0,y4:b,ev,h:JSON.stringify(h)},geometry:{type:'Point',coordinates:[lon,lat]}})}return {type:'FeatureCollection',features:F}}
-function updateSub(){if(!SUB||!map.getSource('sub'))return;const Y=Math.max(SUB.y0,Math.min(YMAX,Yi()));if(Y!==subY)map.getSource('sub').setData(subFC())}
+let SUB=null,subY=0;const subMax=()=>SUB.y0+SUB.s[0][8].length-1;   // 지하철 자료의 마지막 해
+function subFC(){const Y=Math.max(SUB.y0,Math.min(subMax(),Yi()));subY=Y;const i=Y-SUB.y0,F=[];for(const [n,lon,lat,,, ,ev,h,yr] of SUB.s){const t=yr[i];if(!t)continue;let b=0;for(let k=4;k<=6&&!b;k++)b=yr[i-k]||0;F.push({type:'Feature',properties:{n,t,g:b?(t/b-1)*100:0,y4:b,ev,h:JSON.stringify(h)},geometry:{type:'Point',coordinates:[lon,lat]}})}return {type:'FeatureCollection',features:F}}
+function updateSub(){if(!SUB||!map.getSource('sub'))return;const Y=Math.max(SUB.y0,Math.min(subMax(),Yi()));if(Y!==subY)map.getSource('sub').setData(subFC())}
 async function buildSub(){if(!map)return;if(!SUB)SUB=await getJSON('subway.json').catch(()=>null);if(!SUB||map.getSource('sub'))return;
  map.addSource('sub',{type:'geojson',data:subFC()});
  map.addLayer({id:'sub',type:'circle',source:'sub',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,['interpolate',['linear'],['sqrt',['get','t']],0,1.5,150,4,400,12],14,['interpolate',['linear'],['sqrt',['get','t']],0,4,150,12,400,34]],'circle-color':['interpolate',['linear'],['get','g'],-30,'#4a7bd6',0,'#cfd8d6',30,'#ff8a3c'],'circle-opacity':.75,'circle-stroke-color':'#0b1517','circle-stroke-width':1}},map.getLayer('pin')?'pin':undefined);
@@ -2025,7 +2026,7 @@ async function buildSub(){if(!map)return;if(!SUB)SUB=await getJSON('subway.json'
  map.on('click','sub',e=>{const p=e.features[0].properties,h=JSON.parse(p.h),mx=Math.max(...h,1);const bars=h.map((v,i)=>`<i style="height:${Math.round(v/mx*40)+1}px" title="${i+4}시"></i>`).join('');
   new maplibregl.Popup({closeButton:true,maxWidth:'280px'}).setLngLat(e.lngLat).setHTML(`<div class="subp"><b>${esc(p.n)}역</b><p>${subY}년 ${SUB.asof.slice(6)} 하루 평균 ${(+p.t).toLocaleString()}명이 내립니다${+p.y4?`. 4년쯤 전보다 ${p.g>0?'+':''}${Math.round(p.g)}%`:''}. 저녁 6~10시 비중 ${p.ev}%</p><div class="hb">${bars}</div><small>시간대 그래프: ${esc(SUB.asof)} 기준 (4시~24시)</small></div>`).addTo(map)});
  map.on('mouseenter','sub',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','sub',()=>map.getCanvas().style.cursor='')}
-function yrNote(){const el=$('#yrNote');if(!el)return;const Y=Yi(),L=[];if(LS.heat&&Y<2018)L.push('유동인구 2018년');if(LS.land&&Y<2024)L.push('땅값 2024년');if(LS.sub&&Y<2015)L.push('지하철 2015년');if(LS.ind&&!['chain','risk','young','night'].includes(IND[indK][0])&&Y!==2026)L.push(IND[indK][1]+' 2026년');const sn=(LS.uni||LS.cons||LS.lodge)&&Y<2026?' 대학·공사·숙박 레이어는 2026년 지금 모습입니다.':'';el.textContent=(L.length?`${Y}년 자료가 없는 레이어는 가장 가까운 해로 보여 줍니다: ${L.join(', ')}.`:'')+sn}
+function yrNote(){const el=$('#yrNote');if(!el)return;const Y=Yi(),L=[];if(LS.heat&&Y<2018)L.push('유동인구 2018년');if(LS.land&&Y<2024)L.push('땅값 2024년');if(LS.sub&&Y<2015)L.push('지하철 2015년');if(LS.heat&&Y>POPYRS.at(-1))L.push(`유동인구 ${POPYRS.at(-1)}년`);if(LS.land&&LAND&&Y>LAND.years.at(-1))L.push(`땅값 ${LAND.years.at(-1)}년`);if(LS.sub&&SUB&&Y>subMax())L.push(`지하철 ${subMax()}년`);if(LS.ind&&!['chain','risk','young','night'].includes(IND[indK][0])&&Y!==2026)L.push(IND[indK][1]+' 2026년');const sn=(LS.uni||LS.cons||LS.lodge)&&Y<2026?' 대학·공사·숙박 레이어는 2026년 지금 모습입니다.':'';el.textContent=(L.length?`${Y}년 자료가 없는 레이어는 가장 가까운 해로 보여 줍니다: ${L.join(', ')}.`:'')+sn}
 function buildLand(){if(!LAND||!map)return;if(map.getSource('land')){['land','land-l'].forEach(l=>map.setLayoutProperty(l,'visibility',LS.land?'visible':'none'));return}
  const last=r=>{for(let i=r.length-1;i>=0;i--)if(r[i])return r[i];return null};const f=[],by={};
  for(const c of cells){const k0=(c.dong||'').split(' ').pop(),k=LAND.d[c.dong]?c.dong:k0,r=LAND.d[k];if(!r)continue;const yi=Math.max(0,Math.min(LAND.years.length-1,Yi()-LAND.years[0]));const v=r[yi]||last(r);if(!v)continue;f.push({type:'Feature',properties:{v,n:k},geometry:{type:'Polygon',coordinates:sq(c.lon,c.lat,150)}});if(!by[k])by[k]={v,c}}
@@ -2111,7 +2112,7 @@ const SEOULF={k:'seoul',n:'서울 상권 흐름',sub:'26년 동안 가게가 어
  {y:2008,ya:[2008,2026],dur:14000,c:[126.9860,37.5370],z:13.8,p:50,b:-8,ph:['yongsan',3],lb:[['이태원',126.9946,37.5345],['해방촌',126.9870,37.5435],['용리단길',126.9720,37.5300]],h:'용산권, 언덕 위와 사옥 옆',x:'이태원이 비싸지자 가게들은 두 방향으로 갔습니다. 남산 자락 해방촌의 구옥과, 용산 업무지구 옆 용리단길입니다. 해방촌은 경사 때문에 천천히 차는 동네이고, 지금도 오르는 중입니다.'},
  {y:2026,fl:['11200690','s'],dur:27000,c:[127.05829,37.54613],ph:['seongsu',1],h:'토요일, 성수로 오는 사람들',x:'2026년 11월 토요일 하루, 성수2가3동으로 들어오는 이동입니다. 선이 굵을수록 그 시간에 많이 옵니다. 하루 약 {F}건. 큰 출발지 가운데 같은 성동구 안에서 오는 몫은 {G}뿐입니다. 강 건너 먼 구에서 일부러 찾아오는 동네, 그게 목적지 상권입니다.'},
  {y:2026,fl:['11440710','s'],dur:27000,c:[126.92261,37.56237],ph:['hongdae',2],h:'같은 토요일, 연남은 다릅니다',x:'연남동으로는 하루 약 {F}건이 들어옵니다. 큰 출발지 가운데 같은 마포구 안에서 오는 몫이 {G}입니다. 걸어서, 버스 몇 정거장으로 오는 동네 손님이 받쳐 주는 상권입니다. 성수와 숫자를 나란히 놓으면 두 동네의 체질이 보입니다.'},
- {y:2026,c:[126.985,37.552],z:10.9,p:45,b:0,chart:1,sig:1,h:'다음은 어디일까',x:'지금 신호가 켜진 칸은 {L}곳입니다. 4년 전보다 독립 취향 가게의 서울 몫이 1.5배 넘게 커진 칸입니다. 지난 자료로 재 보면 이런 칸 다섯 중 하나가 6년 안에 목적지가 됐습니다. 나머지 넷을 걸러내는 건 골목을 직접 걸어 본 기획자의 몫입니다. 이야기를 닫고 오늘 탭 목록에서 한 곳을 골라 들어가 보세요.'}]};
+ {get y(){return YMAX},c:[126.985,37.552],z:10.9,p:45,b:0,chart:1,sig:1,h:'다음은 어디일까',x:'지금 신호가 켜진 칸은 {L}곳입니다. 4년 전보다 독립 취향 가게의 서울 몫이 1.5배 넘게 커진 칸입니다. 지난 자료로 재 보면 이런 칸 다섯 중 하나가 6년 안에 목적지가 됐습니다. 나머지 넷을 걸러내는 건 골목을 직접 걸어 본 기획자의 몫입니다. 이야기를 닫고 오늘 탭 목록에서 한 곳을 골라 들어가 보세요.'}]};
 FILMS.unshift(SEOULF);
 function filmN(c0,t,y){const R=.006;let n=0;const i=Math.round(y)-Y0;for(const c of cells){if(Math.abs(c.lon-c0[0])>R*1.25||Math.abs(c.lat-c0[1])>R)continue;const d=c[t];if(d)n+=d.s[i]||0}return n}
 function seoulN(t,y){const i=Math.round(y)-Y0;let s=0,o=0;for(const c of cells){const d=c[t];if(d){s+=d.s[i]||0;o+=d.o[i]||0}}return [s,o]}
@@ -2312,6 +2313,7 @@ async function init(){
   [D,IN]=await Promise.all([getJSON('grid.json',true),getJSON('insights.json',true)]);
   SCP=Promise.all([getJSON('story_cells.json').catch(()=>({})),getJSON('local.json').catch(()=>({}))]).then(([a,b])=>{for(const k in a){const v=a[k];if(v&&v.st&&v.st[0]==='과열'&&(v.n||0)<15)v.st[0]='생활상권'}SC=a;LOC=b;SCok=true;if(S.sel)renderDrawer()});await packs.base}
  catch(e){$('#loadTxt').textContent='데이터를 불러오지 못했습니다. 새로고침해 주세요.';return}
+ YMAX=D.years[D.years.length-1];S.yf=S.target=YMAX;$('#yrange').max=YMAX;$('#yrange').value=YMAX;$('#yr').textContent=YMAX;document.documentElement.style.setProperty('--yn',YMAX-YMIN+1);
  TOT=D.tot;HIST=D.hist;const n=D.years.length;const fix=a=>a.map(x=>Array.isArray(x)?x:Array(n).fill(0));
  D.cells.forEach(r=>{const mk=a=>a&&Array.isArray(a[0])?(a=fix(a),{s:a[0],f:a[1],o:a[2],c:a[3]}):null;
   const c={lon:r[0],lat:r[1],dong:r[2],short:(r[2]||'').split(' ').pop()||'이름 없는 격자',id:r[3],A:mk(r[4]),B:mk(r[5]),names:r[6]||{}};cells.push(c);byId[c.id]=c});
@@ -2623,6 +2625,7 @@ const UN={'커피숍':'카페','까페':'카페','전통찻집':'찻집','호프
 // 서울 전체를 같은 방법으로 센 값 (2026-12-16 지도 묶음, pipeline/find/stat.mjs)
 const SEO={fr:33,s3:64,age:6,night:19,g4:-9};
 const ARDATE='2026.12.16',ARMAX=4;
+const ARY=+ARDATE.slice(0,4);   // 낱개 가게 자료의 마지막 해. 묶음을 새로 구우면 ARDATE만 바꾼다
 // 인허가 자료의 프랜차이즈 표시에서 빠진 이름과, 음식점으로 신고했지만 음식점이 아닌 곳(편의점, PC방, 스터디카페 등)
 const CHAIN=/이디야|[써서]브웨이|스타벅스|투썸|메가 ?(엠지[씨시]|mgc|커피)|mega ?mgc|컴포즈커피|빽다방|파리바[게케]|파리크라상|뚜레[쥬주]르|[배베]스킨|던킨|할리스(?!코)|엔[제젤]리너스|커피빈|탐앤탐스|(^|[^가-힣])공차|요거프레소|맘스터치|롯데리아|버거킹|맥도날드|케이에프씨|kfc|노브랜드|파스쿠찌|폴 ?바셋|더벤티|the ?venti|[매메]머드 ?(커피|익)|만랩커피|설빙|크리스피 ?크림|교촌|비비큐|bbq|bhc|비에이치씨|굽네|페리카나|네네치킨|처갓집|호식이|60계|푸라닭|노랑통닭|투다리|역전할[머매]|봉구비어|생활맥주|한신포차|크라운호프|스시로|백소정|미소야|유가네|명륜진사|본죽|아웃백|빕스|애슐리|피자헛|도미노|파파존스|미스터피자|피자스쿨|피자마루|반올림피자|청년피자|고피자|이삭토스트|에그드랍|스무디킹|(^|\s)쥬씨|커피베이|커피에 ?반하다|셀렉토|빈스빈스|토프레소|카페베네|드롭탑|전광수커피|달콤커피|벌크커피|텐퍼센트|하삼동커피|바나프레소|감성커피|우지커피|카페봄봄|요아정|요거트 ?아이스크림의 ?정석|과일에 ?반하다|봉명동내커피|브루다커피|레몬그라스타이|미스터?쉐프|인쌩맥주|쏘시지요|철인7호|자담치킨|맥시카나|멕시카나|또래오래|지코바|치킨플러스|bhc|땅땅치킨|훌랄라|깐부치킨|오븐마루|오븐에 ?빠진|디델리|신전떡|엽기떡|청년다방|두찜|크라상점|쑥쑥|디저트39|파리크로와상|커피만|더리터|일리오|와플대학|명랑핫도그|명랑시대|아마스빈|팔공티|커피스미스|카페인중독|커피인류|더홀릭보드|홈플러스|롯데마트|이마트(?!24)|올리브영/i;
 const SKIP=/^씨유|^cu(\s|[가-힣])|gs ?25|지에스 ?25|세븐 ?일레븐|7-?eleven|이마트 ?24|emart ?24|미니스톱|스토리웨이|씨스페이스|편의점|pc ?(방|존|카페|cafe|zone|라운지|토랑|클럽)|피[씨시] ?(방|존|카페)|\bpc\b|스터디 ?카페|독서실|아이센스|옵티멈존|제로(백|100) ?p|무인 ?카페|노래(방|연습)|당구|볼링|스크린|영화관|cgv|메가박스|롯데시네마|찜질|사우나|키즈/i;
@@ -2679,7 +2682,7 @@ const RES=new Map();
 function measure(A){const k=arKey(A);if(!RES.has(k))RES.set(k,measure0(A).catch(e=>{RES.delete(k);throw e}));return Promise.all([RES.get(k),ensureLane()]).then(([R])=>({...R,n:arLabel(A),A}))}
 async function measure0(A){
  const [L,P,,,,sb,fd_]=await Promise.all([shopsIn(A),popNow(),ensureFlow(),ensureBiz(),ensureAdm(),ensureSub(),ensureFind().catch(()=>null)]);await SCP;
- const Y=YMAX,cen=arCen(A),ok=arIn(A),I=L.filter(s=>!s.f),Fr=L.filter(s=>s.f),nI=I.filter(s=>alive(s,Y)),nF=Fr.filter(s=>alive(s,Y));
+ const Y=ARY,cen=arCen(A),ok=arIn(A),I=L.filter(s=>!s.f),Fr=L.filter(s=>s.f),nI=I.filter(s=>alive(s,Y)),nF=Fr.filter(s=>alive(s,Y));
  const ys=[];for(let y=YMIN;y<=Y;y++)ys.push(y);const ser=Q=>ys.map(y=>Q.reduce((n,s)=>n+(alive(s,y)?1:0),0));
  const yr=[];for(let y=Y-10;y<=Y;y++)yr.push([y,I.filter(s=>s.o===y).length,I.filter(s=>s.x===y).length]);
  const sv=I.filter(s=>s.o>=2016&&s.o<=2022),age=nI.map(s=>Y-s.o).sort((a,b)=>a-b);
@@ -2716,7 +2719,7 @@ const arFrom=R=>{if(!R.f_)return [];const e=R.f_.ext;return R.f_.o.filter(o=>FL.
 
 // ---- 그림
 function arChart(R,w=360,h=110){const m=Math.max(4,...R.si,...R.sf),X=i=>i/(R.ys.length-1)*w,V=v=>h-3-v/m*(h-12),ln=(a,c)=>`<path d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+V(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
- return `<svg class="archt" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="연도별 영업 중인 가게 수"><rect x="${X(R.ys.length-5)}" width="${X(4)}" y="0" height="${h}" fill="var(--sunk)"/>${ln(R.sf,ARC.f)}${ln(R.si,ARC.i)}</svg><div class="sx"><span>${YMIN}</span><span>최고 ${m}곳</span><span>${YMAX}</span></div><div class="fleg"><span><i style="background:${ARC.i}"></i>독립 가게</span><span><i style="background:${ARC.f}"></i>프랜차이즈</span></div>`}
+ return `<svg class="archt" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="연도별 영업 중인 가게 수"><rect x="${X(R.ys.length-5)}" width="${X(4)}" y="0" height="${h}" fill="var(--sunk)"/>${ln(R.sf,ARC.f)}${ln(R.si,ARC.i)}</svg><div class="sx"><span>${YMIN}</span><span>최고 ${m}곳</span><span>${ARY}</span></div><div class="fleg"><span><i style="background:${ARC.i}"></i>독립 가게</span><span><i style="background:${ARC.f}"></i>프랜차이즈</span></div>`}
 function arBars(R){const m=Math.max(1,...R.yr.flatMap(q=>[q[1],q[2]]));return `<div class="aryr">${R.yr.map(([y,a,b])=>`<div title="${y}년 개업 ${a}곳, 폐업 ${b}곳"><span><i style="height:${a/m*100}%;background:${ARC.n}"></i><i style="height:${b/m*100}%;background:${ARC.f}"></i></span><small>${String(y).slice(2)}</small></div>`).join('')}</div><div class="fleg"><span><i style="background:${ARC.n}"></i>문 연 곳</span><span><i style="background:${ARC.f}"></i>닫은 곳</span></div>`}
 function arPop(R,w=360,h=90){const m=Math.max(1,...R.w,...R.s),X=i=>i/11*w,V=v=>h-3-v/m*(h-12),ln=(a,c,d)=>`<path d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+V(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.2" ${d||''} vector-effect="non-scaling-stroke"/>`;
  return `<svg class="archt" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="시간대별 머무는 사람">${ln(R.w,'#7E9395','stroke-dasharray="5 4"')}${ln(R.s,ARC.n)}</svg><div class="sx"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div><div class="fleg"><span><i style="background:${ARC.n}"></i>토요일</span><span><i style="background:#7E9395"></i>평일</span></div>`}
@@ -2760,7 +2763,7 @@ function arLayers(){if(map.getSource('ar'))return;['ar','arm','arg','arp','arv']
  map.addLayer({id:'arp-l',type:'symbol',source:'arp',minzoom:16.4,layout:{'text-field':['get','n'],'text-font':F.med,'text-size':12,'text-offset':[0,.9],'text-anchor':'top','text-optional':true,'text-max-width':8},paint:{'text-color':'#DCE6E4','text-halo-color':'#0B1517','text-halo-width':1.5}},'lb');
  map.addLayer({id:'arv',type:'circle',source:'arv',paint:{'circle-radius':['case',['==',['get','i'],0],7,5],'circle-color':['case',['==',['get','i'],0],ACC,'#fff'],'circle-stroke-color':'#0B1517','circle-stroke-width':2}})}
 const POLYF=R=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[R]}});
-const shopK=s=>s.f?'f':s.o>YMAX-4?'n':'i';
+const shopK=s=>s.f?'f':s.o>ARY-4?'n':'i';
 // 재고 나면 브랜드 이름표를 치워 가게 점이 보이게 한다
 const arPoi=()=>['poi1','poi','poi-l1','poi-l2','poi-l3'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',(AR.a?BU.on.poi:LS.poi)?'visible':'none'));
 function arRingDraw(A){map.getSource('ar').setData(FC(A?[POLYF(arRing(A))]:[]));map.getSource('arm').setData(FC(A?[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[126,37],[128,37],[128,38.2],[126,38.2],[126,37]],arRing(A).reverse()]}}]:[]))}
@@ -2801,7 +2804,7 @@ addEventListener('keydown',e=>{if(!AR.on||e.target.closest('input,textarea'))ret
 // ---- 내려받기
 function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
 const fname=(R,x)=>`${R.n.replace(/[\\/:*?"<>|]/g,'')}_${x}_${TODAY.replace(/-/g,'')}`;
-function shopCsv(R){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,Y=YMAX,L=R.L.filter(s=>alive(s,Y)||s.x>=Y-4).sort((a,b)=>(a.x?1:0)-(b.x?1:0)||b.o-a.o);
+function shopCsv(R){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,Y=ARY,L=R.L.filter(s=>alive(s,Y)||s.x>=Y-4).sort((a,b)=>(a.x?1:0)-(b.x?1:0)||b.o-a.o);
  const rows=[['상호','업종','구분','상태','개업연도','폐업연도','위도','경도']].concat(L.map(s=>[s.n,s.u,s.f?'프랜차이즈':'독립',s.x?'폐업':'영업 중',s.o,s.x||'',s.lat.toFixed(6),s.lon.toFixed(6)]));
  rows.push([],[`${R.n}, ${R.km.toFixed(2)}㎢. 서울시 인허가 자료 ${ARDATE} 기준. 카페·양식·일식·이국 음식·베이커리·디저트·술집만 있고 한식·분식·중식과 편의점·PC방은 없습니다. 폐업은 최근 4년치입니다.`]);
  saveBlob(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),fname(R,'가게 목록')+'.csv')}
@@ -2868,7 +2871,7 @@ async function buBld(q){await ensureBA();const T=buTiles(q.c,q.R),[G]=await Prom
  return {L,cv,k}}
 const buPop=()=>popNow().then(d=>{if(d&&!d.x)d.x=1;return d});
 // ---- 세기
-function buCount(){const A=BU.A,c=BU.c,r=BU.r,ok=arIn(A),Y=YMAX,s=BU.at.shop,b=BU.at.bld,P=BU.P;
+function buCount(){const A=BU.A,c=BU.c,r=BU.r,ok=arIn(A),Y=ARY,s=BU.at.shop,b=BU.at.bld,P=BU.P;
  if(s&&s.v){BU.now=s.v.filter(q=>alive(q,Y)&&ok(q.lon,q.lat));BU.n={n:0,i:0,f:0};BU.now.forEach(q=>BU.n[shopK(q)]++)}
  if(b&&b.v&&BU.base==='use'){const U={};let T=0;for(const q of b.v.L)if(ok(q.lon,q.lat)){U[q.u]=(U[q.u]||0)+1;T++}BU.un=Object.entries(U).sort((a,b)=>b[1]-a[1]);BU.ut=T}
  if(P){const w=new Array(12).fill(0),t=new Array(12).fill(0),R=r+380,dx=R/mlon(c[1]),dy=R/MLAT,N=[];let np=0;for(const q of P.p){if(Math.abs(q[0]-c[0])>dx||Math.abs(q[1]-c[1])>dy)continue;N.push([...buXY(q,c),q[2],q[3]]);if(ok(q[0],q[1])){np++;for(let i=0;i<12;i++){w[i]+=q[2][i];t[i]+=q[3][i]}}}
@@ -3270,12 +3273,12 @@ async function deck1(D,R,on=()=>true){const {pp}=D,T=dkTitles(R),n=R.i+R.f,u=loc
   s.addChart(pp.ChartType.line,[{name:'독립 가게',labels:R.ys.map(String),values:R.si},{name:'프랜차이즈',labels:R.ys.map(String),values:R.sf}],{x:.5,y:1.75,w:7.6,h:4.95,...AXO,chartColors:[PX.teal,PX.grey],lineSize:2.75,lineDataSymbol:'none',catAxisLabelFrequency:4});
   dkH(s,'서울과 견주면',8.6,1.42,4);const g=arGrow(R);
   s.addTable([[headT(''),headT('이 구역',{align:'right'}),headT('서울',{align:'right'})],...[['4년 사이 독립 가게',g,SEO.g4,'%'],['3년 넘게 버틴 비율',R.sn>=15?R.s3:null,SEO.s3,'%'],['프랜차이즈 비중',R.fr,SEO.fr,'%'],['가게 나이 중간값',R.age,SEO.age,'년'],['독립 가게 중 술집',R.night,SEO.night,'%']].map(([a,v,x,u_],i)=>[cellT(a),cellT(v==null?'표본 적음':(i?v:sgn(v))+u_,{align:'right',bold:true}),cellT((i?x:sgn(x))+u_,{align:'right',color:PX.sub})])],{x:8.6,y:1.8,w:4.13,colW:[2.13,1.05,.95],rowH:.42});
-  dkP(s,[`독립 가게 ${R.i4}곳(${YMAX-4}년)에서 ${R.i}곳(${YMAX}년)으로 변화`,`프랜차이즈 ${R.f4}곳에서 ${R.f}곳으로 변화`,R.on?`${YMAX}년 기준 신호 켜진 골목 칸 ${R.on}개(300m 단위, 4년 사이 서울 몫 1.5배 이상)`:'4년 사이 서울 몫이 1.5배 넘게 커진 골목 칸은 없음'],8.6,4.75,4.13,1.9)}
+  dkP(s,[`독립 가게 ${R.i4}곳(${ARY-4}년)에서 ${R.i}곳(${ARY}년)으로 변화`,`프랜차이즈 ${R.f4}곳에서 ${R.f}곳으로 변화`,R.on?`${ARY}년 기준 신호 켜진 골목 칸 ${R.on}개(300m 단위, 4년 사이 서울 몫 1.5배 이상)`:'4년 사이 서울 몫이 1.5배 넘게 커진 골목 칸은 없음'],8.6,4.75,4.13,1.9)}
  if(n&&on('c')){// 3 개업·폐업, 업종
-  const s=dkSlide(D,T.c,SRC.shop,`최근 4년 개업 ${R.o4}곳, 폐업 ${R.c4}곳입니다. ${YMAX}년은 ${ARDATE}까지의 기록입니다.`);dkH(s,'해마다 문 연 독립 가게와 닫은 가게',.6,1.42,7);
+  const s=dkSlide(D,T.c,SRC.shop,`최근 4년 개업 ${R.o4}곳, 폐업 ${R.c4}곳입니다. ${ARY}년은 ${ARDATE}까지의 기록입니다.`);dkH(s,'해마다 문 연 독립 가게와 닫은 가게',.6,1.42,7);
   s.addChart(pp.ChartType.bar,[{name:'개업',labels:R.yr.map(q=>String(q[0])),values:R.yr.map(q=>q[1])},{name:'폐업',labels:R.yr.map(q=>String(q[0])),values:R.yr.map(q=>q[2])}],{x:.5,y:1.75,w:6.7,h:4.95,...AXO,barDir:'col',barGrouping:'clustered',barGapWidthPct:55,chartColors:[PX.acc,PX.grey]});
   const K=R.kinds.slice(0,7).reverse();dkH(s,'업종별 가게 수, 4년 전과 지금',7.7,1.42,5);
-  s.addChart(pp.ChartType.bar,[{name:String(YMAX-4),labels:K.map(k=>k[0]),values:K.map(k=>k[2])},{name:String(YMAX),labels:K.map(k=>k[0]),values:K.map(k=>k[1])}],{x:7.6,y:1.75,w:5.2,h:4.95,...AXO,barDir:'bar',barGrouping:'clustered',barGapWidthPct:45,chartColors:[PX.grey,PX.teal],valAxisHidden:true,valGridLine:{style:'none'},showValue:true,dataLabelFontFace:FT,dataLabelFontSize:10,dataLabelColor:PX.sub,dataLabelFormatCode:'#,##0'})}
+  s.addChart(pp.ChartType.bar,[{name:String(ARY-4),labels:K.map(k=>k[0]),values:K.map(k=>k[2])},{name:String(ARY),labels:K.map(k=>k[0]),values:K.map(k=>k[1])}],{x:7.6,y:1.75,w:5.2,h:4.95,...AXO,barDir:'bar',barGrouping:'clustered',barGapWidthPct:45,chartColors:[PX.grey,PX.teal],valAxisHidden:true,valGridLine:{style:'none'},showValue:true,dataLabelFontFace:FT,dataLabelFontSize:10,dataLabelColor:PX.sub,dataLabelFormatCode:'#,##0'})}
  if(R.np&&on('d')){// 4 사람
   const s=dkSlide(D,T.d,SRC.pop,arPeople(R).join('\n')),lb=Array.from({length:12},(_,i)=>`${i*2}시`),o=arFrom(R);dkH(s,'시간대별 머무는 사람(2시간 평균)',.6,1.42,7);
   s.addChart(pp.ChartType.line,[{name:'토요일',labels:lb,values:R.s.map(v=>Math.round(v))},{name:'평일',labels:lb,values:R.w.map(v=>Math.round(v))}],{x:.5,y:1.75,w:7.2,h:4.95,...AXO,chartColors:[PX.acc,PX.grey],lineSize:2.75,lineDataSymbol:'none'});
@@ -3292,7 +3295,7 @@ async function deck1(D,R,on=()=>true){const {pp}=D,T=dkTitles(R),n=R.i+R.f,u=loc
   t('오래 버틴 가게',R.olds.slice(0,10),.6);if(R.news.length)t('최근 4년 안에 연 가게',R.news.slice(0,10),6.9)}
  dkEnd(D,[R],u)}
 function dkEnd(D,L,u){const s=dkSlide(D,'자료 범위와 읽을 때 주의할 점','CITY FLOW MAP에서 자동으로 만든 초안. 현장 확인 전');
- dkH(s,'무엇을 셌나',.6,1.42,5.6);dkP(s,['가게는 서울시 일반·휴게음식점 인허가에서 카페, 양식, 일식, 이국 음식, 베이커리, 디저트, 술집만 집계. 한식, 분식, 중식과 편의점, PC방은 제외',`상호와 개업·폐업 연도는 ${ARDATE} 기준. ${YMAX}년은 그날까지의 기록`,'프랜차이즈는 상호로 가려냄. 지점이 적은 새 브랜드는 독립 가게로 셀 수 있음',`머무는 사람은 서울 생활인구의 집계구 ${L.map(r=>r.np).join(', ')}곳을 더한 추정치`,'이동과 매출은 행정동 단위, 평당 거래가는 법정동 단위라 고른 범위보다 넓음'],.6,1.85,5.7,3.9,{fontSize:12.5});
+ dkH(s,'무엇을 셌나',.6,1.42,5.6);dkP(s,['가게는 서울시 일반·휴게음식점 인허가에서 카페, 양식, 일식, 이국 음식, 베이커리, 디저트, 술집만 집계. 한식, 분식, 중식과 편의점, PC방은 제외',`상호와 개업·폐업 연도는 ${ARDATE} 기준. ${ARY}년은 그날까지의 기록`,'프랜차이즈는 상호로 가려냄. 지점이 적은 새 브랜드는 독립 가게로 셀 수 있음',`머무는 사람은 서울 생활인구의 집계구 ${L.map(r=>r.np).join(', ')}곳을 더한 추정치`,'이동과 매출은 행정동 단위, 평당 거래가는 법정동 단위라 고른 범위보다 넓음'],.6,1.85,5.7,3.9,{fontSize:12.5});
  dkH(s,'어디서 왔나',6.9,1.42,5.8);s.addTable([['가게','서울 열린데이터광장 일반·휴게음식점 인허가 정보'],['머무는 사람','서울 생활인구(집계구, 2026년 7월)'],['오는 사람','서울 생활이동(행정동)'],['매출','서울시 상권분석서비스 추정매출'],['평당 거래가','국토교통부 실거래가'],['건물','건축물대장(쓰임, 지은 해, 층수)'],['지하철','서울교통공사 역별 승하차'],['지도','OpenStreetMap 기여자, Overture Maps']].map(([a,b])=>[cellT(a,{color:PX.sub,fontSize:11}),cellT(b,{fontSize:11.5})]),{x:6.9,y:1.8,w:5.83,colW:[1.3,4.53],rowH:.38});
  s.addText([{text:'같은 화면 다시 열기',options:{hyperlink:{url:u},color:PX.teal,underline:{style:'sng'}}}],{x:.6,y:4.95,w:6,h:.35,margin:0,fontFace:FT,fontSize:12})}
 // 이름 뒤가 모두 같으면(반경 500m, 한 변 1km) 떼고 부른다
@@ -3480,11 +3483,11 @@ function cinKeys(){const mob=MQ.matches,dz=mob?-1.05:0,e=map.cameraForBounds(SEO
   [5.4, 126.99, 37.555,10.1+dz,0, 0,  0,  2000],
   [7.0, 126.99, 37.55, 10.75+dz,0, 0, 0,  2000],
   [8.6, 126.99, 37.548,10.85+dz,46,-10,.45,2006],
-  [11.8,126.995,37.546,11.0+dz,60,-24,1,  2026],
-  [14.0,127.05, 37.5438,13.4,66,0,1,2026],
-  [16.2,CINSPOT[0],CINSPOT[1],16.2,68,28,1,2026],
-  [19.0,CINSPOT[0]+.0006,CINSPOT[1],16.45,68,62,1,2026],
-  [22.2,c[0],c[1],e.zoom,55,-12,1,2026]];
+  [11.8,126.995,37.546,11.0+dz,60,-24,1,  YMAX],
+  [14.0,127.05, 37.5438,13.4,66,0,1,YMAX],
+  [16.2,CINSPOT[0],CINSPOT[1],16.2,68,28,1,YMAX],
+  [19.0,CINSPOT[0]+.0006,CINSPOT[1],16.45,68,62,1,YMAX],
+  [22.2,c[0],c[1],e.zoom,55,-12,1,YMAX]];
  return {T:K.map(k=>k[0]),C:[1,2,3,4,5,6,7].map(j=>K.map(k=>k[j])),end:22.2}}
 const CINW=()=>{const a=seoulN('A',2000)[0],n0=filmN(CINSPOT,'A',2000),n1=filmN(CINSPOT,'A',YMAX);return [
  [1.0,4.6,'','CITY FLOW MAP','서울 골목 26년'],
@@ -3525,7 +3528,7 @@ function cinEnd(full){if(!CIN.on)return;CIN.on=false;cancelAnimationFrame(CIN.ra
  if(map.getLayer('cin2d'))map.setPaintProperty('cin2d','circle-opacity',0);map.setPaintProperty('cshadow','circle-opacity',['interpolate',['linear'],['get','v'],0,.15,40,.5]);map.setPaintProperty('cell3d','fill-extrusion-opacity',zi([[10,.95],[14,.8],[15.2,.3],[16.5,.12]],1));$('#cin').hidden=true;$('#cinT').classList.remove('show');document.body.classList.remove('cining');document.body.classList.add('cinout');setTimeout(()=>document.body.classList.remove('cinout'),1400);
  cinCard()}
 function cinCard(){if($('#ccard'))return;const n=litN(),el=document.createElement('div');el.id='ccard';el.className='ccard';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','시작하기');
- el.innerHTML=`<div class="cc"><span class="lab">서울 2000~2026</span><h2>다음 성수, 다음 홍대를<br>먼저 알아보는 지도입니다</h2><p>4년 사이 독립 가게가 눈에 띄게 늘어난 골목 <b>${n}곳</b>에 주황 테두리가 켜져 있습니다. 진짜인지는 걸어 본 기획자가 정합니다.</p><div class="ccb"><button class="btn" data-a="go">지도 시작하기</button><button class="btn ghost" data-a="day">서울의 하루 보기</button>${CIN.brief?'<button class="btn ghost" data-a="again">소개 다시 보기</button>':''}<button class="btn ghost" data-a="tour">하나씩 눌러 보며 배우기</button></div><label><input type="checkbox" id="cinWk"> 일주일 동안 여는 장면 안 보기</label></div>`;
+ el.innerHTML=`<div class="cc"><span class="lab">서울 2000~${YMAX}</span><h2>다음 성수, 다음 홍대를<br>먼저 알아보는 지도입니다</h2><p>4년 사이 독립 가게가 눈에 띄게 늘어난 골목 <b>${n}곳</b>에 주황 테두리가 켜져 있습니다. 진짜인지는 걸어 본 기획자가 정합니다.</p><div class="ccb"><button class="btn" data-a="go">지도 시작하기</button><button class="btn ghost" data-a="day">서울의 하루 보기</button>${CIN.brief?'<button class="btn ghost" data-a="again">소개 다시 보기</button>':''}<button class="btn ghost" data-a="tour">하나씩 눌러 보며 배우기</button></div><label><input type="checkbox" id="cinWk"> 일주일 동안 여는 장면 안 보기</label></div>`;
  document.body.appendChild(el);const close=a=>{if($('#cinWk').checked)cinMark(7);el.remove();if(a==='day')dayOpen();else if(a==='again')cinStart(true);else if(a==='tour')startTour()};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)close(b.dataset.a);else if(e.target===el)close()});el.addEventListener('keydown',e=>{if(e.key==='Escape')close();e.stopPropagation()});el.querySelector('.btn').focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(BR.on){const k=e.key;if(k==='Tab'||((k===' '||k==='Enter')&&e.target.closest?.('#brc')))return;if(k==='Escape')brEnd();else if(k==='ArrowRight')brNext();else if(k==='ArrowLeft')brGo(BR.t>1.6?BR.i:BR.i-1);else if(k===' ')brPlay(!BR.play);e.preventDefault();e.stopImmediatePropagation();return}if(CIN.on){if(['Escape','Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cinEnd()}e.stopImmediatePropagation()}},true);
